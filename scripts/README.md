@@ -7,13 +7,13 @@ Operational helpers — **not** replacements for `docs/setup/` guides.
 - `bootstrap/` — prerequisite validation
 - `game-days/` — failure injection (Phase 7)
 - `teardown/` — pre-destroy and orphan scans (Phase 8)
-- `portfolio/` — regenerate portfolio PNG screenshots
+- `media/` — regenerate operational PNG screenshots
 
-## Portfolio media
+## Media generation
 
-| Script                                    | Purpose                                                   |
-| ----------------------------------------- | --------------------------------------------------------- |
-| `portfolio/generate-media-screenshots.py` | SLO dashboard, runbook lint, PagerDuty test incident PNGs |
+| Script                                | Purpose                                                   |
+| ------------------------------------- | --------------------------------------------------------- |
+| `media/generate-media-screenshots.py` | SLO dashboard, runbook lint, PagerDuty test incident PNGs |
 
 ## Observability / alerting (Phase 6–7)
 

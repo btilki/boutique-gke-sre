@@ -81,7 +81,7 @@ variable "enable_argocd_armor" {
   default     = false
 }
 
-# --- Phase 9-C (default false — safe with decommissioned project) ---
+# --- optional monitoring/backup IaC (default false — safe with decommissioned project) ---
 
 variable "enable_monitoring_iac" {
   description = "Provision Cloud Monitoring uptime checks (+ optional PagerDuty channel) via terraform/modules/monitoring."

@@ -1,6 +1,6 @@
 # Backup module
 
-GKE Backup plan for lifecycle and restore drills (Phase 9-C).
+GKE Backup plan for lifecycle and restore drills (optional monitoring/backup IaC).
 
 ## Purpose
 
@@ -16,7 +16,7 @@ Configures a scheduled **GKE Backup** plan for the private boutique cluster:
 | Volume data | included                              |
 | Secrets     | included                              |
 
-Supports restore procedures in [redis-restore.md](../../../docs/sre/runbooks/redis-restore.md), [cluster-rebuild.md](../../../docs/sre/runbooks/cluster-rebuild.md), and [teardown.md](../../../docs/teardown.md).
+Supports restore procedures in [redis-restore.md](../../../docs/runbooks/redis-restore.md), [cluster-rebuild.md](../../../docs/runbooks/cluster-rebuild.md), and [teardown.md](../../../docs/runbooks/teardown.md).
 
 ## Inputs
 
@@ -66,16 +66,12 @@ module "backup" {
 }
 ```
 
-Environment wiring (topic 19): `enable_backup_iac` with `count` in `environments/boutique`.
+Environment wiring (optional flags): `enable_backup_iac` with `count` in `environments/boutique`.
 
 ## Teardown notes
 
-Before `terraform destroy`, set `deactivated = true` or delete backup snapshots that would block destroy / incur storage cost. See [docs/teardown.md](../../../docs/teardown.md).
+Before `terraform destroy`, set `deactivated = true` or delete backup snapshots that would block destroy / incur storage cost. See [docs/runbooks/teardown.md](../../../docs/runbooks/teardown.md).
 
-## Setup guide
+## Notes
 
-[docs/setup/19-monitoring-backup-terraform.md](../../../docs/setup/19-monitoring-backup-terraform.md) (created in topic 19).
-
-## Implementation phase
-
-**Phase 9-C** — after GKE exists; optional on rebuild alongside topics 17–18.
+Optional module. Default off via `enable_backup_iac`. **Not** part of the closed-path proof.

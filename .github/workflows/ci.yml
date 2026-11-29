@@ -36,6 +36,9 @@ jobs:
           terraform init -backend=false
           terraform validate
 
+      - name: Docs tree check
+        run: make docs-check
+
       - name: Runbook link lint
         run: ./scripts/validate-runbook-links.sh
 

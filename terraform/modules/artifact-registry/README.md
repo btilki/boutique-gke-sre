@@ -46,4 +46,4 @@ module "artifact_registry" {
 
 ## Implementation phase
 
-**Phase 3** — WIF, Artifact Registry, CI pipeline skeleton ([docs/setup/08-artifact-registry-binary-auth.md](../../../docs/setup/08-artifact-registry-binary-auth.md)).
+**Phase 3** — WIF, Artifact Registry, CI pipeline skeleton ([docs/guides/setup/08-artifact-registry-binary-auth.md](../../../docs/guides/setup/08-artifact-registry-binary-auth.md)).

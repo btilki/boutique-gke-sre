@@ -17,7 +17,7 @@ Standardize SEV classification, response expectations, and escalation for boutiq
 
 ## Architecture
 
-Severity drives response time, communication breadth, and postmortem requirement. Cloud Monitoring alerts should document severity in policy name or labels.
+Severity drives response time, communication breadth, and whether a postmortem is required. Cloud Monitoring alerts should document severity in the policy name or labels.
 
 ```
 Alert / user report → classify SEV → response playbook → comms → resolve → postmortem (SEV1–2)
@@ -38,16 +38,16 @@ Remaining error budget at **0%** → treat as **SEV2** minimum per [error-budget
 
 ## Step-by-step implementation
 
-1. Acknowledge PagerDuty incident within 5 minutes (SEV1–2)
-2. Classify using table above; update incident title with `SEVn`
-3. Open matching runbook from `docs/sre/runbooks/`
+1. Acknowledge the PagerDuty incident within 5 minutes (SEV1–2)
+2. Classify using the table above; update the incident title with `SEVn`
+3. Open the matching runbook from `docs/runbooks/`
 4. Post initial comms if SEV1–2 ([comms.md](comms.md))
 5. Escalate per [oncall/escalation.md](../oncall/escalation.md) if not mitigated in SLA
-6. Resolve; document timeline; postmortem for SEV1–2
+6. Resolve; document the timeline; write a postmortem for SEV1–2
 
 ## Validation
 
-- Tabletop: given scenario, on-call picks correct SEV in &lt; 2 minutes
+- Tabletop: given a scenario, on-call picks the correct SEV in &lt; 2 minutes
 - Game day 04 (deferred until rebuild) covers alert → severity → runbook path
 
 ## Troubleshooting
@@ -59,7 +59,7 @@ Remaining error budget at **0%** → treat as **SEV2** minimum per [error-budget
 
 ## Common mistakes
 
-- SEV1 without customer impact evidence
+- SEV1 without evidence of customer impact
 - Skipping postmortem on repeated SEV3s
 
 ## Best practices
@@ -73,7 +73,7 @@ Remaining error budget at **0%** → treat as **SEV2** minimum per [error-budget
 
 ## Security considerations
 
-- SEV1 data-loss scenarios include secret exposure — invoke security lead
+- SEV1 data-loss scenarios include secret exposure — invoke the security lead
 
 ## Further reading
 

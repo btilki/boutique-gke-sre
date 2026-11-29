@@ -18,7 +18,7 @@ github_repo = "boutique-gke-sre"
 # Generate with: cosign generate-key-pair  (creates cosign.key + cosign.pub)
 # Paste cosign.pub contents below. Never commit cosign.key.
 # binary_authorization_enforcement_mode = "DRYRUN_AUDIT_LOG_ONLY"  # bootstrap default (topic 08)
-# binary_authorization_enforcement_mode = "ENFORCED_BLOCK_AND_AUDIT_LOG"  # post topic 16 — see docs/security/edge-hardening.md
+# binary_authorization_enforcement_mode = "ENFORCED_BLOCK_AND_AUDIT_LOG"  # post topic 16 — see docs/security.md
 # cosign_public_key_pem = <<-EOT
 # -----BEGIN PUBLIC KEY-----
 # ...
@@ -29,7 +29,7 @@ github_repo = "boutique-gke-sre"
 # enable_argocd_armor = true
 # argocd_armor_allowed_cidrs = ["203.0.113.10/32"]  # optional office/VPN IP; empty = public + WAF
 
-# Phase 9-C — Monitoring + Backup IaC (topic 19). Default false while project is torn down.
+# Optional Monitoring + Backup IaC (default false; not on closed path 01–16).
 # enable_monitoring_iac = true
 # pagerduty_service_key = ""  # set via TF_VAR_pagerduty_service_key or GSM — never commit
 # enable_backup_iac = true

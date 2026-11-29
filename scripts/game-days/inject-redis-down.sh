@@ -26,7 +26,7 @@ echo "==> Scaling ${REDIS_DEPLOY} to 0 in ${NAMESPACE}..."
 kubectl scale deployment "${REDIS_DEPLOY}" -n "${NAMESPACE}" --replicas=0
 
 echo "==> Cart/checkout should degrade. Monitor alerts and runbook:"
-echo "    docs/sre/runbooks/redis-cart-down.md"
+echo "    docs/runbooks/redis-cart-down.md"
 echo "==> Validate impact: curl -I https://boutique.biroltilki.art"
 echo ""
 echo "==> RESTORE when exercise complete:"

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Create Argo CD HTTPS uptime check (topic 18).
+# Create Argo CD HTTPS uptime check (a live rebuild).
 # Does not replace create-uptime-check.sh (storefront + initial alert policy).
 # After create: attach this check_id as a second OR condition on uptime-check-failed
 # (Console or Monitoring API). Reference: observability/monitoring/uptime-checks/argocd-ui.yaml

@@ -14,8 +14,8 @@ userLabels:
   workload: redis-cart
 
 documentation:
-  runbook: https://github.com/btilki/boutique-gke-sre/blob/main/docs/sre/runbooks/redis-cart-down.md
-  operations: https://github.com/btilki/boutique-gke-sre/blob/main/docs/operations/quick-reference.md
+  runbook: https://github.com/btilki/boutique-gke-sre/blob/main/docs/runbooks/redis-cart-down.md
+  operations: https://github.com/btilki/boutique-gke-sre/blob/main/docs/operations.md
 
 conditions:
   - displayName: redis-cart container restart or instability

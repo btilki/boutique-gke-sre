@@ -55,4 +55,4 @@ module "dns" {
 
 ## Setup guide
 
-→ [05 — Cloud DNS and NS delegation](../../../docs/setup/05-cloud-dns.md)
+→ [05 — Cloud DNS and NS delegation](../../../docs/guides/setup/05-cloud-dns.md)

@@ -4,7 +4,7 @@ Pre-destroy validation and orphan resource detection for Phase 8.
 
 ## Purpose
 
-Support safe project teardown documented in [docs/teardown.md](../../docs/teardown.md).
+Support safe project teardown documented in [docs/runbooks/teardown.md](../../docs/runbooks/teardown.md).
 
 ## Scripts
 
@@ -15,9 +15,9 @@ Support safe project teardown documented in [docs/teardown.md](../../docs/teardo
 
 ## Cadence
 
-| When                                           | Guide                                                                                  |
-| ---------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Weekly (live project) / pre- and post-teardown | [docs/operations/orphan-scan-cadence.md](../../docs/operations/orphan-scan-cadence.md) |
+| When                                           | Guide                                          |
+| ---------------------------------------------- | ---------------------------------------------- |
+| Weekly (live project) / pre- and post-teardown | [docs/operations.md](../../docs/operations.md) |
 
 Report only — **no auto-delete**.
 
@@ -32,7 +32,7 @@ export PROJECT_ID=boutique-gke
 ## Prerequisites
 
 - `gcloud` authenticated with project viewer or editor
-- Terraform destroy order followed per [docs/teardown.md](../../docs/teardown.md)
+- Terraform destroy order followed per [docs/runbooks/teardown.md](../../docs/runbooks/teardown.md)
 
 ## Further reading
 

@@ -2,11 +2,11 @@
 
 ## Purpose
 
-End-to-end verification that Cloud Monitoring alerts reach PagerDuty with correct severity and runbook links.
+End-to-end verification that Cloud Monitoring alerts reach PagerDuty with the correct severity and runbook links.
 
 ## When to use
 
-After [setup/14-pagerduty.md](../../setup/14-pagerduty.md) on a rebuild. **Deferred** on the closed path — see [STATUS](reports/STATUS.md).
+After [setup/14-pagerduty.md](../../guides/setup/14-pagerduty.md) on a rebuild. **Deferred** on the closed path — see [STATUS](reports/STATUS.md).
 
 ## Prerequisites
 
@@ -20,28 +20,28 @@ After [setup/14-pagerduty.md](../../setup/14-pagerduty.md) on a rebuild. **Defer
 Cloud Monitoring alert → notification channel → PagerDuty service → on-call engineer
 ```
 
-Each policy documentation includes runbook URL under `docs/sre/runbooks/`.
+Each policy documentation includes a runbook URL under `docs/runbooks/`.
 
 ## Step-by-step implementation
 
-1. Follow [test-alerts.md](../oncall/test-alerts.md) for synthetic alert
-2. Confirm PagerDuty incident created with runbook link
-3. Acknowledge and resolve per playbook
-4. Optionally trigger uptime check failure (brief) for `uptime-check-failed`
+1. Follow [test-alerts.md](../oncall/test-alerts.md) for a synthetic alert
+2. Confirm a PagerDuty incident is created with a runbook link
+3. Acknowledge and resolve per the playbook
+4. Optionally trigger a brief uptime check failure for `uptime-check-failed`
 5. Document latency: fire → page → ack
 
 ## Validation
 
 - PagerDuty incident visible on mobile/web
-- Runbook URL opens correct markdown in GitHub/repo browser
+- Runbook URL opens the correct markdown in GitHub/repo browser
 - No alert black holes (test + prod channels)
 
 ## Troubleshooting
 
-| Symptom         | Cause                | Fix                           |
-| --------------- | -------------------- | ----------------------------- |
-| No page         | Wrong channel        | Re-link PagerDuty integration |
-| Duplicate pages | Overlapping policies | Deduplicate alert conditions  |
+| Symptom         | Cause                | Fix                               |
+| --------------- | -------------------- | --------------------------------- |
+| No page         | Wrong channel        | Re-link the PagerDuty integration |
+| Duplicate pages | Overlapping policies | Deduplicate alert conditions      |
 
 ## Common mistakes
 
@@ -50,16 +50,16 @@ Each policy documentation includes runbook URL under `docs/sre/runbooks/`.
 
 ## Best practices
 
-- Quarterly re-test routing
-- Include secondary escalation path
+- Quarterly re-test of routing
+- Include the secondary escalation path
 
 ## Production considerations
 
-- Test alerts labeled `severity=test` to avoid SEV1 confusion
+- Label test alerts `severity=test` to avoid SEV1 confusion
 
 ## Security considerations
 
-- PagerDuty API keys in Secret Manager only
+- Keep PagerDuty API keys in Secret Manager only
 
 ## Further reading
 

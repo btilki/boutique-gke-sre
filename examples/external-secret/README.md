@@ -8,7 +8,7 @@ Demonstrate the ESO-only secrets pattern enforced by Kyverno (`block-plain-secre
 
 ## Prerequisites
 
-- ESO installed ([docs/setup/10-external-secrets.md](../../docs/setup/10-external-secrets.md))
+- ESO installed ([docs/guides/setup/10-external-secrets.md](../../docs/guides/setup/10-external-secrets.md))
 - ClusterSecretStore pointing at GCP Secret Manager
 - Secret `boutique-example-config` created in Secret Manager (placeholder value)
 

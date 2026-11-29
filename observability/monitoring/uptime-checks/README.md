@@ -11,7 +11,7 @@ Detect total storefront and Argo CD edge failures independent of in-cluster metr
 | Check                 | URL                                      | Interval | Status                                               |
 | --------------------- | ---------------------------------------- | -------- | ---------------------------------------------------- |
 | `boutique-storefront` | `boutique.biroltilki.art`                | 60s      | Applied historically (topic 13); recreate on rebuild |
-| `argocd-ui`           | `argocd.boutique.biroltilki.art/healthz` | 300s     | **Ready in repo** — apply via topic 18               |
+| `argocd-ui`           | `argocd.boutique.biroltilki.art/healthz` | 300s     | **Ready in repo** — apply via a live rebuild         |
 
 Reference YAML:
 
@@ -20,12 +20,12 @@ Reference YAML:
 
 ## Alert linkage
 
-Both checks feed **`uptime-check-failed`** (OR combiner) → PagerDuty → [uptime-check-failed.md](../../../docs/sre/runbooks/uptime-check-failed.md).
+Both checks feed **`uptime-check-failed`** (OR combiner) → PagerDuty → [uptime-check-failed.md](../../../docs/runbooks/uptime-check-failed.md).
 
-| Script                                  | Role                                                              |
-| --------------------------------------- | ----------------------------------------------------------------- |
-| `scripts/create-uptime-check.sh`        | Storefront check + initial alert policy (topic 13)                |
-| `scripts/create-argocd-uptime-check.sh` | Argo CD check; add second condition to existing policy (topic 18) |
+| Script                                  | Role                                                                    |
+| --------------------------------------- | ----------------------------------------------------------------------- |
+| `scripts/create-uptime-check.sh`        | Storefront check + initial alert policy (topic 13)                      |
+| `scripts/create-argocd-uptime-check.sh` | Argo CD check; add second condition to existing policy (a live rebuild) |
 
 ## Validation
 
@@ -39,4 +39,4 @@ curl -I https://argocd.boutique.biroltilki.art/healthz
 ## Further reading
 
 - [../README.md](../README.md)
-- [docs/setup/18-sre-operability-game-days.md](../../../docs/setup/18-sre-operability-game-days.md) — topic 18
+- docs/guides/setup/ — a live rebuild

@@ -21,7 +21,7 @@ Receive OTLP from application workloads and export to Google Cloud observability
 
 ## Deployment
 
-Synced via Argo CD `observability` Application. See [docs/setup/13-observability-slos.md](../../docs/setup/13-observability-slos.md).
+Synced via Argo CD `observability` Application. See [docs/guides/setup/13-observability-slos.md](../../docs/guides/setup/13-observability-slos.md).
 
 ## Validation
 

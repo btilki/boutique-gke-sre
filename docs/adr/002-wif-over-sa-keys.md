@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-GitHub Actions needs GCP access for Artifact Registry push and Terraform plan.
+GitHub Actions must reach GCP for Artifact Registry pushes and Terraform plan. Long-lived service account JSON keys in GitHub Secrets create rotation burden and a lasting credential that can leak.
 
 ## Decision
 
@@ -14,6 +14,6 @@ Use **Workload Identity Federation** with GitHub OIDC. **Prohibit** long-lived G
 
 ## Consequences
 
-- **Positive:** No key rotation burden; short-lived tokens; auditable trust binding
-- **Negative:** More initial setup (pool, provider, attribute conditions)
-- **Mitigation:** Terraform `wif` module and setup guide 07
+- **Positive:** No key rotation burden, short-lived tokens, and an auditable trust binding between GitHub and GCP.
+- **Negative:** More initial setup (pool, provider, and attribute conditions).
+- **Mitigation:** Terraform `wif` module plus setup guide [07](../guides/setup/07-github-wif.md).

@@ -13,7 +13,7 @@ During Game day 03 (Redis / cart down), scaling `redis-cart` to zero correctly b
 
 - **Duration:** ~7 minutes user-visible impact (18:31–18:38 UTC), including BA workaround
 - **Users affected:** Anyone hitting `boutique.biroltilki.art` during the window (reference environment; solo exercise)
-- **SLO / error budget consumed:** Browse and checkout availability would have burned during 5xx window; not formally measured in this exercise
+- **SLO / error budget consumed:** Browse and checkout availability would have burned during the 5xx window; not formally measured in this exercise
 - **Secondary impact:** Temporary BA policy softening (`DRYRUN_AUDIT_LOG_ONLY`) — accepted risk for restore, then reversed
 
 ## Timeline (UTC)
@@ -44,9 +44,9 @@ During Game day 03 (Redis / cart down), scaling `redis-cart` to zero correctly b
 ### Why restore was delayed (unexpected)
 
 1. Why was the new pod denied? → Binary Authorization enforce requires attested images.
-2. Why no attestation? → `redis-cart` image in AR was not signed/attested by the trusted attestor in CI/mirror path.
+2. Why no attestation? → `redis-cart` image in AR was not signed/attested by the trusted attestor in the CI/mirror path.
 3. Why did the old pod work? → It was created before enforce (or under a prior policy); it was not recreated until scale-to-zero.
-4. Why did scale-to-zero matter? → It forced Admission of a new pod against current BA policy.
+4. Why did scale-to-zero matter? → It forced Admission of a new pod against the current BA policy.
 5. Why was the runbook incomplete? → Restore steps assumed `kubectl scale` alone was sufficient and did not document BA / attestation as a restore prerequisite.
 
 **Blameless framing:** Policy worked as designed. The gap was operational readiness (signed images + runbook coverage), not “BA misconfiguration.”
@@ -66,12 +66,12 @@ During Game day 03 (Redis / cart down), scaling `redis-cart` to zero correctly b
 
 ## Action items
 
-| Action                                                                                                                 | Owner    | Due                      | Priority | Status |
-| ---------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------ | -------- | ------ |
-| Ensure `redis-cart` (and platform Redis image) is cosign-signed/attested in CI or mirror workflow                      | Platform | On next rebuild          | P1       | Open   |
-| Document BA + scale-to-zero in [redis-cart-down.md](../runbooks/redis-cart-down.md)                                    | SRE      | Follow-up                | P1       | Open   |
-| Add restore fallback (signed image or emergency DRYRUN) to [03-redis-cart-down.md](../game-days/03-redis-cart-down.md) | SRE      | Follow-up                | P2       | Open   |
-| Re-run Game day 03 with PagerDuty acknowledge + `redis-cart-down` alert validation                                     | On-call  | After rebuild (topic 18) | P2       | Open   |
+| Action                                                                                                                 | Owner    | Due                            | Priority | Status |
+| ---------------------------------------------------------------------------------------------------------------------- | -------- | ------------------------------ | -------- | ------ |
+| Ensure `redis-cart` (and platform Redis image) is cosign-signed/attested in CI or mirror workflow                      | Platform | On next rebuild                | P1       | Open   |
+| Document BA + scale-to-zero in [redis-cart-down.md](../../runbooks/redis-cart-down.md)                                 | SRE      | Follow-up                      | P1       | Open   |
+| Add restore fallback (signed image or emergency DRYRUN) to [03-redis-cart-down.md](../game-days/03-redis-cart-down.md) | SRE      | Follow-up                      | P2       | Open   |
+| Re-run Game day 03 with PagerDuty acknowledge + `redis-cart-down` alert validation                                     | On-call  | After rebuild (a live rebuild) | P2       | Open   |
 
 ## Lessons learned
 
@@ -84,5 +84,5 @@ During Game day 03 (Redis / cart down), scaling `redis-cart` to zero correctly b
 
 - [Game day report](../game-days/reports/2026-07-04-redis-cart-down.md)
 - [STATUS.md](../game-days/reports/STATUS.md)
-- [edge-hardening.md](../../security/edge-hardening.md)
+- [security.md](../../security.md)
 - [TEMPLATE.md](TEMPLATE.md)

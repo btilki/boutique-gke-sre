@@ -73,4 +73,4 @@ Same checks CI runs (from repo root):
 
 ## Setup guide
 
-Step-by-step deploy, bootstrap images, and validation: [docs/setup/12-boutique-deploy.md](../../../docs/setup/12-boutique-deploy.md)
+Step-by-step deploy, bootstrap images, and validation: [docs/guides/setup/12-boutique-deploy.md](../../../docs/guides/setup/12-boutique-deploy.md)

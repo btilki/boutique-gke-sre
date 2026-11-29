@@ -82,7 +82,7 @@ gitops/
 
 ## Usage
 
-1. Bootstrap platform: `bootstrap/` per [docs/setup/09-argocd-bootstrap.md](../docs/setup/09-argocd-bootstrap.md)
+1. Bootstrap platform: `bootstrap/` per [docs/guides/setup/09-argocd-bootstrap.md](../docs/guides/setup/09-argocd-bootstrap.md)
 2. Register root app: `kubectl apply -f bootstrap/root-app.yaml`
 3. Manual sync in Argo CD UI at `argocd.boutique.biroltilki.art` (when DNS is active)
 

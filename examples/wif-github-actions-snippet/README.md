@@ -14,7 +14,7 @@ Reference workflow fragment for authenticating to GCP from GitHub Actions using 
 
 ## Prerequisites
 
-- WIF pool and provider ([docs/setup/07-github-wif.md](../../docs/setup/07-github-wif.md))
+- WIF pool and provider ([docs/guides/setup/07-github-wif.md](../../docs/guides/setup/07-github-wif.md))
 - GitHub repository configured with `GCP_WORKLOAD_IDENTITY_PROVIDER` and `GCP_SERVICE_ACCOUNT` secrets
 
 ## Security

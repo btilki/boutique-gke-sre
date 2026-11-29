@@ -60,4 +60,4 @@ Grafana is cluster-internal or behind IAP; storefront SLOs are also visible in C
 - [observability/README.md](../README.md)
 - [docs/sre/slos/catalog.md](../../docs/sre/slos/catalog.md)
 - [dashboards/README.md](dashboards/README.md)
-- [docs/setup/17-latency-slos-dashboards.md](../../docs/setup/17-latency-slos-dashboards.md)
+- [docs/guides/setup/13-observability-slos.md](../../docs/guides/setup/13-observability-slos.md)

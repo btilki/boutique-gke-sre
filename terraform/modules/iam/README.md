@@ -46,4 +46,4 @@ module "iam" {
 
 ## Implementation phase
 
-**Phase 3–4** — CI identities in Phase 3 ([docs/setup/07-github-wif.md](../../../docs/setup/07-github-wif.md)); Workload Identity bindings for ESO and platform SAs in Phase 4 ([docs/setup/10-external-secrets.md](../../../docs/setup/10-external-secrets.md)).
+**Phase 3–4** — CI identities in Phase 3 ([docs/guides/setup/07-github-wif.md](../../../docs/guides/setup/07-github-wif.md)); Workload Identity bindings for ESO and platform SAs in Phase 4 ([docs/guides/setup/10-external-secrets.md](../../../docs/guides/setup/10-external-secrets.md)).

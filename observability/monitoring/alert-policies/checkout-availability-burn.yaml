@@ -14,7 +14,7 @@ userLabels:
   slo: checkout-availability
 
 documentation:
-  runbook: https://github.com/btilki/boutique-gke-sre/blob/main/docs/sre/runbooks/checkout-availability-burn.md
+  runbook: https://github.com/btilki/boutique-gke-sre/blob/main/docs/runbooks/checkout-availability-burn.md
 
 conditions:
   - displayName: Fast burn 1h (page)

@@ -2,7 +2,7 @@
 
 CI for boutique-gke-sre. Supply-chain workflows (`build-scan-sign`, `mirror-platform-images`) are manual (`workflow_dispatch`) unless you add schedule or merge triggers.
 
-The workflow id `build-scan-sign` is historical: the job **mirrors** upstream Boutique/Redis images — it does not compile Boutique from source. See [`docs/ci.md`](../../docs/ci.md).
+The workflow id `build-scan-sign` is historical: the job **mirrors** upstream Boutique/Redis images — it does not compile Boutique from source. See [`docs/guides/deployment.md`](../../docs/guides/deployment.md).
 
 | Workflow                                                 | Phase | Purpose                                                                   |
 | -------------------------------------------------------- | ----- | ------------------------------------------------------------------------- |
@@ -22,7 +22,6 @@ The workflow id `build-scan-sign` is historical: the job **mirrors** upstream Bo
 
 ## Related
 
-- [docs/ci.md](../../docs/ci.md) — CI contract (hard rules, pipeline map)
-- [docs/operations/rollback.md](../../docs/operations/rollback.md) — rollback after a bad digest
-- [docs/release/release-strategy.md](../../docs/release/release-strategy.md)
-- [CONTRIBUTING.md](../../CONTRIBUTING.md)
+- [docs/guides/deployment.md](../../docs/guides/deployment.md) — promote path and CI hard rules
+- [docs/security.md](../../docs/security.md) — supply-chain controls
+- [docs/operations.md](../../docs/operations.md) — day-2 and rollback

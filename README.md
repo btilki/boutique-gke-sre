@@ -1,55 +1,72 @@
 # boutique-gke-sre
 
-Production SRE reference for [Google Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) on private-node GKE (public API endpoint) — SLOs, burn-rate alerts, PagerDuty, GitOps.
+[![Terraform](https://img.shields.io/badge/terraform-%3E%3D1.5-purple.svg)](https://www.terraform.io/)
+[![GKE](https://img.shields.io/badge/GKE-private--node-4285F4.svg)](https://cloud.google.com/kubernetes-engine)
+[![GitHub Actions](https://img.shields.io/badge/CI-GitHub%20Actions-2088FF.svg)](https://github.com/features/actions)
+[![Argo CD](https://img.shields.io/badge/GitOps-Argo%20CD-EF7B4D.svg)](https://argo-cd.readthedocs.io/)
+[![Maturity](<https://img.shields.io/badge/maturity-reference%20(torn%20down)-blue.svg>)](docs/architecture.md)
+[![License](https://img.shields.io/badge/license-Apache%202.0-blue.svg)](LICENSE)
 
-> **Status:** Production reference closed. Phases 1–8 ran end to end; then the GCP resources were destroyed. There is no live GKE cluster or public DNS from that run. To run again, follow [`docs/setup/`](docs/setup/) (topics 01–16).
+## What this is
 
-Author: [Birol Tilki](https://www.linkedin.com/in/birol-tilki-48731326/) — designed, operated, and tore down this reference (topics 01–16; Game day 03 evidence dated 2026-07-04).
+This repository is an **SRE** reference for running [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) on GKE in GCP. The nodes are private; the Kubernetes API stays public.
+
+The point of the reference is reliability **after deployment**: availability SLOs, error budgets, multi-window burn-rate alerts, PagerDuty with runbook links, honest game-day notes, and ordered teardown. GitOps and supply-chain controls (Trivy, cosign, digest PRs, Kyverno, Binary Authorization) are how software reaches the cluster safely — they matter, but they stay secondary to the SRE story.
+
+Hard rule: reliability signals must reach a human with a **runbook** before the error budget is gone. “Cluster exists” is not success.
+
+This is a **closed reference architecture**: Setup Topics **01–16** ran end to end, then the GCP resources were destroyed. There is no live GKE cluster or public DNS from that run.
+
+Author: [Birol Tilki](https://www.linkedin.com/in/birol-tilki-48731326/) — designed, operated, and tore down this reference (Topics 01–16; Game day 03 evidence dated 2026-07-04).
 
 **Hostnames (offline until rebuild):** `boutique.biroltilki.art` · `argocd.boutique.biroltilki.art`
 
----
-
 ## Problem
 
-Shipping Online Boutique to a cluster is not the hard part. The hard part is reliability **after deployment**. You need to know when browse or checkout is burning error budget, route that signal to a human with a runbook, and prove the supply chain did not leave `:latest` or unsigned images in the path. A Terraform apply alone does not prove that story.
+Shipping Online Boutique to a cluster is not the hard part. The hard part is knowing when browse or checkout is burning error budget, routing that signal to a human with a runbook, and proving the supply chain did not leave `:latest` or unsigned images in the path. A Terraform apply alone does not prove that story.
 
-## Approach
+## SRE at a glance
 
-- **One private-node regional GKE cluster** in project `boutique-gke` (public Kubernetes API) — namespaces for isolation, not multi-cluster blast radius ([ADR-001](docs/adr/001-single-cluster.md)).
-- **Git is the deploy source of truth** — GitHub Actions mirrors, scans (Trivy), signs (cosign), and opens digest PRs. Operators sync Argo CD by hand ([ADR-003](docs/adr/003-manual-argocd-sync.md)).
-- **Admission policy blocks mutable tags and unsigned images** — Kyverno enforces digest-only images, probes, resources, NetworkPolicy labels, and ESO-only secrets. Binary Authorization checks attestations when the cluster admits images.
-- **SRE after deployment** — browse and checkout availability SLOs in Cloud Monitoring, multi-window burn alerts, PagerDuty with runbook links, Game day 03 (alert path not verified), and ordered teardown.
+Lived Topics **13–14** path (verify in files; detail: [operations](docs/operations.md)):
 
-## Result
+| Signal                    | What                           | Link                                                                                         |
+| ------------------------- | ------------------------------ | -------------------------------------------------------------------------------------------- |
+| Browse availability SLO   | 99.9% / 30d                    | [Topic 13](docs/guides/setup/13-observability-slos.md) · [catalog](docs/sre/slos/catalog.md) |
+| Checkout availability SLO | 99.95% / 30d                   | same                                                                                         |
+| Burn-rate alerts          | Multi-window → PagerDuty       | [burn-rate-alerting](docs/sre/slos/burn-rate-alerting.md)                                    |
+| Paging                    | Events API + runbook URL       | [Topic 14](docs/guides/setup/14-pagerduty.md)                                                |
+| Runbooks                  | Alert-linked procedures        | [docs/runbooks/](docs/runbooks/README.md)                                                    |
+| Error budget              | Freeze thresholds              | [error-budget-policy](docs/sre/error-budget-policy.md)                                       |
+| Game day honesty          | 03 executed; 01/02/04 deferred | [STATUS](docs/sre/game-days/reports/STATUS.md)                                               |
 
-Topics 01–16 completed, then teardown. Documentation and screenshots remain; there are no public A records. Reference claims: [`docs/reference-claims.md`](docs/reference-claims.md).
+## Architecture at a glance
 
----
+One private-node regional GKE cluster with a public API endpoint. Git is the source of truth, and operators sync Argo CD by hand. OTel and Cloud Monitoring feed the SLOs; burn alerts page PagerDuty.
 
-## At a glance
+```mermaid
+flowchart LR
+  GH[GitHub Actions] -->|digest PR only| Git[(Git)]
+  GH -->|WIF push sign| AR[Artifact Registry]
+  Git -->|pull| Argo[Argo CD]
+  Argo --> Boutique[boutique]
+  Boutique --> OBS[OTel / Monitoring]
+  OBS --> PD[PagerDuty]
+  Users((Users)) -->|HTTPS TLS + Armor| Boutique
+```
 
-| Field     | Value                                                                                                  |
-| --------- | ------------------------------------------------------------------------------------------------------ |
-| What      | SRE-focused private-node GKE (public API) for Online Boutique in `europe-west1`                        |
-| Hard rule | Reliability **after deployment** — SLOs → burn alerts → PagerDuty → runbooks                           |
-| CI model  | GitHub Actions; WIF on supply-chain jobs; **CI does not sync Argo CD** — digest PRs only               |
-| Scope     | Production reference — one project, one cluster; not multi-region HA                                   |
-| Stack     | Terraform · GKE · Argo CD · Kyverno · ESO · Binary Authorization · OTel · Cloud Monitoring · PagerDuty |
-
----
+More: [architecture](docs/architecture.md). Decisions: [ADR-001](docs/adr/001-single-cluster.md) · [002](docs/adr/002-wif-over-sa-keys.md) · [003](docs/adr/003-manual-argocd-sync.md).
 
 ## Proof
 
-These screenshots are from when the stack was live. Full catalog: [`docs/evidence/`](docs/evidence/README.md). Hostnames stay offline until you rebuild.
+Screenshots from when the stack was live. Full catalog: [`docs/evidence/`](docs/evidence/README.md). Hostnames stay offline until you rebuild — these images are history, not a live demo.
 
-| Status                        | Examples                                                                                                                                          |
-| ----------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Proven in screenshots         | Storefront HTTPS, Argo Healthy/Synced, `build-scan-sign`, availability SLOs; more in evidence (Kyverno, Binary Authorization, PagerDuty, Grafana) |
-| Documented, no screenshot yet | Digest PR diff, Kyverno deny of `:latest`, Argo OutOfSync → Sync, Binary Authorization deny on `redis-cart`, teardown console                     |
-| Deferred                      | Game days 01/02/04; latency SLOs (topic 17); topics 18–20 scaffolds                                                                               |
+| Status                        | Examples                                                                                                                      |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| Proven in screenshots         | Storefront HTTPS, Argo Healthy/Synced, `build-scan-sign`, availability SLOs; more in evidence                                 |
+| Documented, no screenshot yet | Digest PR diff, Kyverno deny of `:latest`, Argo OutOfSync → Sync, Binary Authorization deny on `redis-cart`, teardown console |
+| Not claimed on closed path    | Game days 01/02/04; latency SLOs as operated proof                                                                            |
 
-**Storefront** — `https://boutique.biroltilki.art` over HTTPS (when the reference was live):
+**Storefront** — `https://boutique.biroltilki.art` over HTTPS (when live):
 
 ![Online Boutique storefront over HTTPS](assets/diagrams/boutique-storefront-https.png)
 
@@ -67,93 +84,61 @@ These screenshots are from when the stack was live. Full catalog: [`docs/evidenc
 
 More: Kyverno, Binary Authorization, PagerDuty test incident, Grafana, Cloud Trace, Cloud Armor — [`docs/evidence/`](docs/evidence/README.md).
 
----
-
 ## Tradeoffs / what I would change for real production
 
-- **Public Kubernetes API endpoint** — nodes are private; the control plane is not. IaC today keeps `enable_private_endpoint = false`. A hardened rebuild would set a private endpoint and master authorized networks ([`SECURITY.md`](SECURITY.md)).
-- **Single cluster, one Boutique namespace** — fine for a cost-capped reference; not true env isolation.
-- **`redis-cart` attestation gap** — Game day 03 showed Binary Authorization blocking an unsigned restore; the PagerDuty acknowledge step was not exercised; postmortem actions are still open.
-- **Storefront Cloud Armor is a console procedure** — Terraform Armor for Argo CD is off by default (`enable_argocd_armor = false`); enable after topic 16. Storefront WAF was topic 15 by hand.
-- **NetworkPolicy may not be enforced by the CNI** — Kyverno requires the label; the GKE module does not pin Dataplane V2 or Calico.
+- **Public Kubernetes API** — nodes are private; the control plane is not. A hardened rebuild would use a private endpoint and master authorized networks ([security](docs/security.md)).
+- **Single cluster** — fine for a cost-capped reference; not true env isolation.
+- **`redis-cart` attestation gap** — Game day 03 showed Binary Authorization blocking an unsigned restore; PagerDuty acknowledge was not exercised.
+- **Storefront Cloud Armor** was a console procedure on the closed run; Argo Armor Terraform defaults off.
+- **NetworkPolicy** may not be enforced by the CNI until Dataplane V2 or Calico is pinned.
 
-Do **not** call this production-ready. Limits: [`SECURITY.md`](SECURITY.md). Lessons: [`docs/lessons-learned.md`](docs/lessons-learned.md).
-
----
+Do **not** call this production-ready. Limits: [security](docs/security.md).
 
 ## Where to start
 
-| I want to…                            | Read                                                                                                                                                                                                                                                                |
-| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Understand the project in ~10 minutes | This page → [`ARCHITECTURE.md`](ARCHITECTURE.md) → [ADR-003](docs/adr/003-manual-argocd-sync.md)                                                                                                                                                                    |
-| See reference proof                   | [`docs/reference-claims.md`](docs/reference-claims.md) · [`docs/evidence/`](docs/evidence/README.md)                                                                                                                                                                |
-| Review design and SRE                 | [`docs/architecture/overview.md`](docs/architecture/overview.md) · [`docs/sre/`](docs/sre/README.md) · [`docs/ci.md`](docs/ci.md) · [`docs/security/threat-model.md`](docs/security/threat-model.md) · [`docs/operations/rollback.md`](docs/operations/rollback.md) |
-| Rebuild or operate                    | [`docs/setup/`](docs/setup/README.md) (topics 01–16) · [`docs/teardown.md`](docs/teardown.md) · [`docs/operations/operations-runbook.md`](docs/operations/operations-runbook.md)                                                                                    |
+| I want to…                      | Read                                                                                                                                     |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Skim the project in ~10 minutes | This README → [architecture](docs/architecture.md) → [SRE at a glance](#sre-at-a-glance) → [ADR-003](docs/adr/003-manual-argocd-sync.md) |
+| Design / reliability review     | [operations](docs/operations.md) · [security](docs/security.md) · [evidence](docs/evidence/README.md)                                    |
+| Rebuild end to end              | [getting-started](docs/guides/getting-started.md) · [setup 01–16](docs/guides/setup/README.md) · [teardown](docs/runbooks/teardown.md)   |
 
-Full index: [`docs/README.md`](docs/README.md)
+### Documentation map
 
----
+| Doc                                                       | Job                          |
+| --------------------------------------------------------- | ---------------------------- |
+| [architecture](docs/architecture.md)                      | System map                   |
+| [security](docs/security.md)                              | Controls + non-claims        |
+| [operations](docs/operations.md)                          | Day-2 SRE ops                |
+| [getting-started](docs/guides/getting-started.md)         | Rebuild overview             |
+| [deployment](docs/guides/deployment.md)                   | Digest promote + manual sync |
+| [implementation-plan](docs/guides/implementation-plan.md) | Slim phase map (01–16)       |
+| [setup/](docs/guides/setup/README.md)                     | Rebuild ledger               |
+| [runbooks/](docs/runbooks/README.md)                      | Alert procedures             |
+| [adr/](docs/adr/README.md)                                | Decisions                    |
 
-## Stack flow (summary)
+## Tech stack
 
-```mermaid
-flowchart LR
-  GH[GitHub Actions] -->|digest PR only| Git[(Git)]
-  GH -->|WIF push sign| AR[Artifact Registry]
-  Git -->|pull| Argo[Argo CD]
-  Argo --> Boutique[boutique]
-  Boutique --> OBS[OTel / Monitoring]
-  OBS --> PD[PagerDuty]
-  Users((Users)) -->|HTTPS TLS + Armor| Boutique
-```
+| Area                | Tools used in this repo                                                               |
+| ------------------- | ------------------------------------------------------------------------------------- |
+| Cloud               | GCP `europe-west1` · Terraform ≥ 1.5 · project `boutique-gke`                         |
+| Delivery / GitOps   | Argo CD (manual sync) · Helm · GitHub Actions + WIF · Artifact Registry               |
+| Policy / edge       | Kyverno · ESO · Secret Manager · NetworkPolicy · Binary Authorization · Cloud Armor   |
+| Observability / SRE | OTel · Cloud Trace · Managed Prometheus · Grafana · Cloud Monitoring SLOs · PagerDuty |
 
-Manual Argo CD sync after merge. Details: [`ARCHITECTURE.md`](ARCHITECTURE.md) · [`docs/architecture/overview.md`](docs/architecture/overview.md).
-
----
-
-## Repository map
+## Repo map
 
 ![Boutique GKE SRE — Repository Map and Navigation](assets/boutique-gke-sre-repository-map.png)
 
 ```text
 boutique-gke-sre/
-├── terraform/       # GCP IaC (networking, GKE, WIF, AR, Binary Auth, …)
+├── terraform/       # GCP IaC
 ├── gitops/          # Argo CD apps, Kyverno, NetworkPolicy, Boutique Helm
 ├── observability/   # OTel, Grafana, SLO / alert YAML
-├── docs/            # Setup topics, SRE runbooks, security, architecture
+├── docs/            # Pillars, guides, setup 01–16, runbooks, SRE artifacts
 ├── scripts/         # Bootstrap checks, game days, teardown helpers
 ├── tests/           # Policy and manifest validation
 └── .github/         # CI workflows (WIF on supply-chain)
 ```
-
-Full tree: [`REPOSITORY_STRUCTURE.md`](REPOSITORY_STRUCTURE.md)
-
----
-
-## What the reference demonstrated
-
-- Private-node GKE with HTTPS on the storefront and Argo CD hostnames (when live)
-- Digest-only GitOps, Kyverno baseline, ESO + Secret Manager, Binary Authorization
-- Browse and checkout availability SLOs, burn-rate alerts, PagerDuty test path
-- One executed Game day (03 — `redis-cart`; PagerDuty and alert path not verified — see [`docs/sre/game-days/reports/STATUS.md`](docs/sre/game-days/reports/STATUS.md))
-- Ordered teardown with orphan-resource scans ([`docs/teardown.md`](docs/teardown.md))
-
----
-
-## Technology stack
-
-| Area                | Choices                                                                                    |
-| ------------------- | ------------------------------------------------------------------------------------------ |
-| Cloud / region      | GCP `europe-west1`, project `boutique-gke`                                                 |
-| IaC                 | Terraform ≥ 1.5                                                                            |
-| Kubernetes          | Regional private-node GKE (public API), Workload Identity                                  |
-| GitOps / delivery   | Argo CD (manual sync), Helm                                                                |
-| Policy / secrets    | Kyverno, ESO, Secret Manager, NetworkPolicy                                                |
-| Ingress / TLS       | Google-managed certs, static IP, Cloud Armor                                               |
-| CI / supply chain   | GitHub Actions, WIF (supply-chain), Artifact Registry, Trivy, cosign, Binary Authorization |
-| Observability / SRE | OTel, Cloud Trace, Managed Prometheus, Grafana, Cloud Monitoring SLOs, PagerDuty           |
-
----
 
 ## Quick clone
 
@@ -162,15 +147,11 @@ git clone https://github.com/btilki/boutique-gke-sre.git
 cd boutique-gke-sre
 ```
 
-Do not provision GCP from this file. Bootstrap and destroy live under [`docs/setup/`](docs/setup/) and [`docs/teardown.md`](docs/teardown.md). Validate local CLI with `./scripts/bootstrap/validate-prereqs.sh`.
+Do not provision GCP from this file. Rebuild under [`docs/guides/setup/`](docs/guides/setup/README.md). Destroy: [`docs/runbooks/teardown.md`](docs/runbooks/teardown.md). Validate local CLI with `./scripts/bootstrap/validate-prereqs.sh`.
 
----
+## License · Related
 
-## Contributing · License · Related
-
-- Contributing: [`CONTRIBUTING.md`](CONTRIBUTING.md)
-- Security: [`SECURITY.md`](SECURITY.md)
-- Roadmap: [`ROADMAP.md`](ROADMAP.md)
+- Security: [`docs/security.md`](docs/security.md)
 - License: [`LICENSE`](LICENSE) (Apache 2.0)
 
 | Repository             | Link                                                      |

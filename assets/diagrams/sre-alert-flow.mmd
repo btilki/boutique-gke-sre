@@ -22,9 +22,8 @@ flowchart TB
 
   subgraph Response["On-call response"]
     PD[PagerDuty incident]
-    RB[Runbook docs/sre/runbooks/]
-    QR[Quick reference]
-    OPS[Operations runbook]
+    RB[Runbook docs/runbooks/]
+    OPS[docs/operations.md]
   end
 
   LB --> SLO
@@ -37,7 +36,6 @@ flowchart TB
   UPT --> CH
   CH --> PD
   PD --> RB
-  RB --> QR
   RB --> OPS
 
   REG[(runbooks.yaml registry)]

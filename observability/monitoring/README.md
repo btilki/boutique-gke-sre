@@ -18,12 +18,12 @@ GCP-native monitoring artifacts that drive PagerDuty and error-budget policy. Co
 ## Dependencies
 
 - Terraform `monitoring` module or manual Console setup (Phase 6)
-- PagerDuty notification channel ([docs/setup/14-pagerduty.md](../../docs/setup/14-pagerduty.md))
-- Runbooks in `docs/sre/runbooks/` (linked from each policy)
+- PagerDuty notification channel ([docs/guides/setup/14-pagerduty.md](../../docs/guides/setup/14-pagerduty.md))
+- Runbooks in `docs/runbooks/` (linked from each policy)
 
 ## Phase
 
-Implemented in Phase 6. Setup guide: [docs/setup/13-observability-slos.md](../../docs/setup/13-observability-slos.md).
+Implemented in Phase 6. Setup guide: [docs/guides/setup/13-observability-slos.md](../../docs/guides/setup/13-observability-slos.md).
 
 ## Further reading
 

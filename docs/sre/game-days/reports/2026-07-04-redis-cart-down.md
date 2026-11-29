@@ -34,7 +34,7 @@ Scaled `redis-cart` deployment to **0** replicas in namespace `boutique`.
 | `cartservice` logs                  | `GetCartAsync` errors continued from live sessions              |
 | PagerDuty / `redis-cart-down` alert | Not verified in this run (manual exercise; alert policy exists) |
 
-**User impact:** Browse and checkout path broken — storefront returned 5xx while cart backend was down.
+**User impact:** Browse and checkout path broken — storefront returned 5xx while the cart backend was down.
 
 ## Timeline (UTC)
 
@@ -66,22 +66,22 @@ Expected: `redis-cart` unavailable → `cartservice` cannot persist cart state �
 - Inject script worked as documented (`CONFIRM=yes` gate).
 - Failure was immediate and visible (`HTTP 500`).
 - Runbook and game-day guide steps were clear.
-- Recovery validated end-to-end after DRYRUN window.
+- Recovery validated end-to-end after the DRYRUN window.
 
 ## What went poorly
 
 - Restore via `kubectl scale` alone is **insufficient** under BA enforce without signed images.
-- Game-day guide restore step does not mention BA / attestation prerequisite.
+- The game-day guide restore step does not mention the BA / attestation prerequisite.
 - Alert firing and the PagerDuty acknowledge step were not exercised in this run.
 
 ## Action items
 
-| Action                                                                                                  | Priority | Status |
-| ------------------------------------------------------------------------------------------------------- | -------- | ------ |
-| Sign `redis-cart` in `build-scan-sign` CI (or mirror workflow)                                          | P1       | Open   |
-| Document BA + scale-to-zero interaction in [redis-cart-down runbook](../../runbooks/redis-cart-down.md) | P1       | Open   |
-| Add restore fallback to game-day 03 guide (DRYRUN or signed image)                                      | P2       | Open   |
-| Re-run scenario 03 with PagerDuty acknowledge and `redis-cart-down` alert validation                    | P2       | Open   |
+| Action                                                                                                     | Priority | Status |
+| ---------------------------------------------------------------------------------------------------------- | -------- | ------ |
+| Sign `redis-cart` in `build-scan-sign` CI (or mirror workflow)                                             | P1       | Open   |
+| Document BA + scale-to-zero interaction in [redis-cart-down runbook](../../../runbooks/redis-cart-down.md) | P1       | Open   |
+| Add restore fallback to game-day 03 guide (DRYRUN or signed image)                                         | P2       | Open   |
+| Re-run scenario 03 with PagerDuty acknowledge and `redis-cart-down` alert validation                       | P2       | Open   |
 
 ## Commands reference
 
@@ -104,6 +104,6 @@ terraform apply -target=module.binary_authorization   # re-enforce from tfvars
 ## Related
 
 - [Game day 03 guide](../03-redis-cart-down.md)
-- [redis-cart-down runbook](../../runbooks/redis-cart-down.md)
-- [edge-hardening.md](../../../security/edge-hardening.md) — Binary Authorization enforce mode
+- [redis-cart-down runbook](../../../runbooks/redis-cart-down.md)
+- [security.md](../../../security.md) — Binary Authorization enforce mode
 - **Postmortem:** [Redis cart down — BA blocked restore](../../postmortems/2026-07-04-redis-cart-down.md)

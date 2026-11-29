@@ -4,7 +4,7 @@ Namespace, Ingress, and install references for the Argo CD GitOps control plane.
 
 ## Purpose
 
-Bootstrap manifests for Argo CD on `argocd.boutique.biroltilki.art` (**inactive** until rebuild — [dns.md](../../../docs/dns.md)). Argo CD reconciles all cluster desired state from this repository.
+Bootstrap manifests for Argo CD on `argocd.boutique.biroltilki.art` (**inactive** until rebuild — [architecture.md](../../../docs/architecture.md)). Argo CD reconciles all cluster desired state from this repository.
 
 ## Inputs
 
@@ -36,4 +36,4 @@ Bootstrap manifests for Argo CD on `argocd.boutique.biroltilki.art` (**inactive*
 
 Manual sync only — see ADR `003-manual-argocd-sync.md`.
 
-**Edge security (post topic 16):** Cloud Armor policy `argocd-edge` — [edge-hardening.md](../../../docs/security/edge-hardening.md).
+**Edge security (post topic 16):** Cloud Armor policy `argocd-edge` — [security.md](../../../docs/security.md).

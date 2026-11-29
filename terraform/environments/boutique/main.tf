@@ -116,7 +116,7 @@ module "armor_argocd" {
   depends_on = [time_sleep.wait_for_apis]
 }
 
-# Phase 9-C — optional IaC for uptime + PagerDuty channel (default off while torn down)
+# optional monitoring/backup IaC — optional IaC for uptime + PagerDuty channel (default off while torn down)
 module "monitoring" {
   count  = var.enable_monitoring_iac ? 1 : 0
   source = "../../modules/monitoring"
@@ -130,7 +130,7 @@ module "monitoring" {
   depends_on = [module.project_apis, module.dns, module.gke]
 }
 
-# Phase 9-C — optional GKE Backup plan (default off while torn down)
+# optional monitoring/backup IaC — optional GKE Backup plan (default off while torn down)
 module "backup" {
   count  = var.enable_backup_iac ? 1 : 0
   source = "../../modules/backup"

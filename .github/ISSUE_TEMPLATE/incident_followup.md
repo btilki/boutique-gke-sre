@@ -20,4 +20,4 @@ assignees: ""
 
 ## Runbook updates needed
 
-- [ ] docs/sre/runbooks/
+- [ ] docs/runbooks/

@@ -58,4 +58,4 @@ kubernetes.io/ingress.global-static-ip-name: argocd-ingress-ip
 
 ## Setup guide
 
-→ [06 — Static ingress IP and TLS](../../../docs/setup/06-ingress-tls.md)
+→ [06 — Static ingress IP and TLS](../../../docs/guides/setup/06-ingress-tls.md)

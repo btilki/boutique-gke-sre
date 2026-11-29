@@ -114,7 +114,7 @@ output "argocd_armor_policy_name" {
   value       = try(module.armor_argocd[0].policy_name, null)
 }
 
-# --- Phase 9-C (null when enable_*_iac is false) ---
+# --- optional monitoring/backup IaC (null when enable_*_iac is false) ---
 
 output "boutique_uptime_check_id" {
   description = "Cloud Monitoring uptime check ID for the storefront (when enable_monitoring_iac)."

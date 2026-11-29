@@ -91,7 +91,7 @@ File: [`kyverno-five-policies.png`](../../assets/diagrams/kyverno-five-policies.
 
 ![Binary Authorization enforced](../../assets/diagrams/binary-auth-enforced.png)
 
-Cluster admission set for attested images. For the unsigned `redis-cart` restore gap, see [`SECURITY.md`](../../SECURITY.md) and the game-day postmortem under [`../sre/game-days/`](../sre/game-days/README.md).
+Cluster admission set for attested images. For the unsigned `redis-cart` restore gap, see [`security.md`](../security.md) and the game-day postmortem under [`../sre/game-days/`](../sre/game-days/README.md).
 
 File: [`binary-auth-enforced.png`](../../assets/diagrams/binary-auth-enforced.png)
 
@@ -137,7 +137,7 @@ These items are documented, but there is no screenshot here yet. Capture them on
 | Teardown: `terraform destroy` / empty orphan scan  | Phase 8 completion                         |
 | Private endpoint / authorized networks             | Would close the public API tradeoff        |
 
-Reference claims (no cluster required): [`../reference-claims.md`](../reference-claims.md). Current limits: [`../../SECURITY.md`](../../SECURITY.md).
+Limits and non-claims: [`../security.md`](../security.md).
 
 Same PNGs plus Mermaid sources: [`../../assets/diagrams/README.md`](../../assets/diagrams/README.md).
 
@@ -145,7 +145,6 @@ Same PNGs plus Mermaid sources: [`../../assets/diagrams/README.md`](../../assets
 
 ## Related
 
-- Lessons from the reference: [`../lessons-learned.md`](../lessons-learned.md)
-- Rebuild: [`../setup/README.md`](../setup/README.md) (topics 01–16)
-- Teardown: [`../teardown.md`](../teardown.md)
+- Rebuild: [`../guides/setup/README.md`](../guides/setup/README.md) (topics 01–16)
+- Teardown: [`../runbooks/teardown.md`](../runbooks/teardown.md)
 - Game days: [`../sre/game-days/`](../sre/game-days/README.md)

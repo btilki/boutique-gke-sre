@@ -1,6 +1,6 @@
 # Monitoring module
 
-Cloud Monitoring uptime checks and PagerDuty notification channel (Phase 9-C).
+Cloud Monitoring uptime checks and PagerDuty notification channel (optional monitoring/backup IaC).
 
 ## Purpose
 
@@ -58,7 +58,7 @@ module "monitoring" {
 }
 ```
 
-Environment wiring (topic 19): `enable_monitoring_iac` with `count` in `environments/boutique`.
+Environment wiring (optional flags): `enable_monitoring_iac` with `count` in `environments/boutique`.
 
 ## Dual path with scripts
 
@@ -70,10 +70,6 @@ Environment wiring (topic 19): `enable_monitoring_iac` with `count` in `environm
 
 Reference YAML under `observability/monitoring/uptime-checks/` remains documentation of intent; Terraform is the recreate path when IaC is enabled.
 
-## Setup guide
+## Notes
 
-[docs/setup/19-monitoring-backup-terraform.md](../../../docs/setup/19-monitoring-backup-terraform.md) (created in topic 19).
-
-## Implementation phase
-
-**Phase 9-C** — after rebuild topics 12–14; optional alongside topics 17–18.
+Optional module. Default off via `enable_monitoring_iac` in `environments/boutique`. Lived Topics 13–14 used scripts/console for uptime and paging — this module is **not** part of the closed-path proof.

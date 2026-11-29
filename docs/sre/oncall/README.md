@@ -6,27 +6,27 @@ Orient engineers holding the boutique-gke-sre production on-call rotation.
 
 ## When to use
 
-- Start of on-call shift
-- Handoff from previous primary
-- After game day or incident
+- Start of an on-call shift
+- Handoff from the previous primary
+- After a game day or incident
 
 ## Prerequisites
 
 - PagerDuty mobile app configured
 - `kubectl` and `gcloud` access to project `boutique-gke`
-- Bookmarks (when live): `boutique.biroltilki.art`, `argocd.boutique.biroltilki.art` — DNS currently **inactive** ([dns.md](../../dns.md))
+- Bookmarks (when live): `boutique.biroltilki.art`, `argocd.boutique.biroltilki.art` — DNS currently **inactive** ([architecture.md](../../architecture.md))
 
 ## Architecture
 
-On-call responds to Cloud Monitoring → PagerDuty pages. Runbooks in `docs/sre/runbooks/` are linked from alert policies. Severity taxonomy: [incident-response/severity.md](../incident-response/severity.md).
+On-call responds to Cloud Monitoring → PagerDuty pages. Runbooks in `docs/runbooks/` are linked from alert policies. Severity taxonomy: [incident-response/severity.md](../incident-response/severity.md).
 
 ## Shift checklist
 
 1. Read [playbook.md](playbook.md) and open incidents in PagerDuty
-2. Verify test alert path ([test-alerts.md](test-alerts.md)) at shift start if first rotation
+2. Verify the test alert path ([test-alerts.md](test-alerts.md)) at shift start if this is your first rotation
 3. Check Argo CD app health and recent merges
 4. Review open SLO burn in Cloud Monitoring
-5. Hand off notes to next primary (open incidents, deploys in flight)
+5. Hand off notes to the next primary (open incidents, deploys in flight)
 
 ## Tooling
 
@@ -59,12 +59,12 @@ curl -I https://boutique.biroltilki.art
 
 ## Common mistakes
 
-- Acknowledging without opening runbook
-- Syncing Argo CD without understanding diff
+- Acknowledging without opening the runbook
+- Syncing Argo CD without understanding the diff
 
 ## Best practices
 
-- Update incident timeline in PagerDuty
+- Update the incident timeline in PagerDuty
 - Blameless postmortem for SEV1–SEV2
 
 ## Production considerations
@@ -74,7 +74,7 @@ curl -I https://boutique.biroltilki.art
 
 ## Security considerations
 
-- No production changes from personal accounts without audit trail
+- No production changes from personal accounts without an audit trail
 - Secrets via ESO/Secret Manager only
 
 ## Further reading

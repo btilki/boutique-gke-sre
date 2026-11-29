@@ -1,4 +1,4 @@
-# Grafana bundle — datasource + dashboard provisioning + Deployment (Phase 6 / topic 17).
+# Grafana bundle — datasource + dashboard provisioning + Deployment (Phase 6 / latency design intent).
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 

@@ -35,4 +35,4 @@ Bootstrap the GitOps control plane and secret integration layer. Everything unde
 3. root-app.yaml    — kubectl apply once; sync children from Argo CD UI
 ```
 
-See [docs/setup/09-argocd-bootstrap.md](../../docs/setup/09-argocd-bootstrap.md) for the ordered bootstrap sequence (Argo CD → ESO → root app).
+See [docs/guides/setup/09-argocd-bootstrap.md](../../docs/guides/setup/09-argocd-bootstrap.md) for the ordered bootstrap sequence (Argo CD → ESO → root app).

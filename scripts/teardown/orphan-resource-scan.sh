@@ -56,4 +56,4 @@ scan "GCS buckets" \
 scan "Secret Manager secrets" \
   gcloud secrets list --project="${PROJECT_ID}" --format="table(name,createTime)"
 
-echo "==> Compare with docs/teardown.md destroy order. Re-run after terraform destroy."
+echo "==> Compare with docs/runbooks/teardown.md destroy order. Re-run after terraform destroy."

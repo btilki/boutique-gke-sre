@@ -1,5 +1,5 @@
 # Reference: browse-latency SLO (Cloud Monitoring)
-# Created via Monitoring API — topic 17.
+# Created via Monitoring API — latency design intent.
 # Service: boutique-frontend | Goal: 95% of requests ≤ 500ms (p95 < 500ms) | Window: 30 days
 #
 # Console: https://console.cloud.google.com/monitoring/services/service/boutique-frontend/slos/browse-latency?project=boutique-gke
@@ -29,4 +29,4 @@ serviceLevelIndicator:
         resource.label.url_map_name="k8s2-um-jbuc2mne-boutique-boutique-frontend-lvll6m53"
 
 # Catalog: Browse latency p95 < 500ms / 30-day rolling.
-# Alert policy (topic 17): browse-latency-burn → docs/sre/runbooks/browse-latency-burn.md
+# Alert policy (latency design intent): browse-latency-burn → docs/runbooks/browse-latency-burn.md

@@ -15,7 +15,7 @@ userLabels:
   slo: browse-availability
 
 documentation:
-  runbook: https://github.com/btilki/boutique-gke-sre/blob/main/docs/sre/runbooks/browse-availability-burn.md
+  runbook: https://github.com/btilki/boutique-gke-sre/blob/main/docs/runbooks/browse-availability-burn.md
 
 conditions:
   - displayName: Fast burn 1h (page)

@@ -63,18 +63,18 @@ Rough upper bound: up to ~9 nodes (3 zones × 3) before hitting pool max — con
 
 - To “fix” burn alerts without a hypothesis
 - Redis replica count (use restore/runbook instead)
-- During freeze without platform lead exception
+- During freeze without a platform lead exception
 
 ## Baseline load profile (repo stub)
 
 Light synthetic browse traffic: [scripts/load/smoke-browse.sh](../../../scripts/load/smoke-browse.sh).
 
-| Profile                  | Tool        | Use                                               |
-| ------------------------ | ----------- | ------------------------------------------------- |
-| Smoke browse             | `curl` loop | Sanity / generate LB latency samples              |
-| Heavier (optional later) | k6 / Locust | Document targets in PR; run only in agreed window |
+| Profile                  | Tool        | Use                                                    |
+| ------------------------ | ----------- | ------------------------------------------------------ |
+| Smoke browse             | `curl` loop | Sanity / generate LB latency samples                   |
+| Heavier (optional later) | k6 / Locust | Document targets in a PR; run only in an agreed window |
 
-**Guardrails:** Prefer low-traffic windows; respect error-budget band; no destructive checkout floods in shared envs without approval.
+**Guardrails:** Prefer low-traffic windows; respect the error-budget band; no destructive checkout floods in shared envs without approval.
 
 ## Validation commands
 
@@ -87,7 +87,5 @@ kubectl get nodes -o wide
 
 ## Related
 
-- [operations-runbook.md — Scaling](../../operations/operations-runbook.md)
-- [day-2-ops.md](../../operations/day-2-ops.md)
+- [operations.md](../../operations.md)
 - [game-days/02-zone-pod-failure.md](../game-days/02-zone-pod-failure.md)
-- [setup/20-sre-practices-capacity-toil.md](../../setup/20-sre-practices-capacity-toil.md) (topic 20)

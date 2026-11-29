@@ -1,5 +1,5 @@
 # Reference: checkout-latency SLO (Cloud Monitoring)
-# Created via Monitoring API — topic 17.
+# Created via Monitoring API — latency design intent.
 # Service: boutique-checkout | Goal: 95% of checkouts ≤ 1000ms (p95 < 1s) | Window: 30 days
 #
 # Console: https://console.cloud.google.com/monitoring/services/service/boutique-checkout/slos/checkout-latency?project=boutique-gke
@@ -7,7 +7,7 @@
 # SLI: checkout PlaceOrder latency distribution — “good” = duration ≤ 1000ms.
 # Primary metric: logging.googleapis.com/user/boutique/checkout_latency (DISTRIBUTION)
 # Fallback (if log metric not ready): Cloud Trace span duration for checkoutservice
-#   PlaceOrder — document in topic 17; do not invent LB-only checkout latency.
+#   PlaceOrder — document in latency design intent; do not invent LB-only checkout latency.
 #
 # Prerequisite: create the log-based DISTRIBUTION metric from
 # observability/monitoring/log-based-metrics/checkout-latency.yaml before the SLO.
@@ -34,4 +34,4 @@ logBasedMetrics:
   - observability/monitoring/log-based-metrics/checkout-latency.yaml
 
 # Catalog: Checkout latency p95 < 1000ms / 30-day rolling.
-# Alert policy (topic 17): checkout-latency-burn → docs/sre/runbooks/checkout-latency-burn.md
+# Alert policy (latency design intent): checkout-latency-burn → docs/runbooks/checkout-latency-burn.md

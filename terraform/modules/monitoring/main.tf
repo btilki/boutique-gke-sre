@@ -1,4 +1,4 @@
-# Cloud Monitoring primitives for boutique-gke-sre (Phase 9-C).
+# Cloud Monitoring primitives for boutique-gke-sre (optional monitoring/backup IaC).
 # Owns HTTPS uptime checks + optional PagerDuty notification channel.
 # SLO definitions and multi-window burn-rate alert policies remain script/YAML-driven
 # (observability/ + scripts/create-*-burn-rate-policies.sh) until a future C2 migration.

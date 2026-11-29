@@ -53,5 +53,5 @@ Fill this checklist in the weekly platform sync (or async). Policy: [../error-bu
 ## Links
 
 - [SLO catalog](../slos/catalog.md)
-- [Day-2 ops](../../operations/day-2-ops.md)
+- [Day-2 ops](../../operations.md)
 - [On-call](../oncall/README.md)

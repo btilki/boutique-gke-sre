@@ -13,7 +13,7 @@ Supplement LB and GKE metrics with application-level signals (e.g. checkout erro
 | `boutique/checkout_attempts` | `checkout-attempts.yaml` | Checkout availability SLO denominator |
 | `boutique/checkout_success`  | `checkout-success.yaml`  | Checkout availability SLO numerator   |
 
-## Ready in repo (topic 17)
+## Ready in repo (latency design intent)
 
 | Metric                      | File                    | Use                                                      |
 | --------------------------- | ----------------------- | -------------------------------------------------------- |
@@ -48,4 +48,4 @@ If checkout logs require redaction, update filters in GCP and sync reference YAM
 
 - [../README.md](../README.md)
 - [docs/sre/slos/catalog.md](../../../docs/sre/slos/catalog.md)
-- [docs/setup/13-observability-slos.md](../../../docs/setup/13-observability-slos.md) — Security notes
+- [docs/guides/setup/13-observability-slos.md](../../../docs/guides/setup/13-observability-slos.md) — Security notes

@@ -1,5 +1,5 @@
 # Reference: argocd-ui HTTPS uptime check
-# Created via scripts/create-argocd-uptime-check.sh — topic 18.
+# Created via scripts/create-argocd-uptime-check.sh — a live rebuild.
 #
 # Console: https://console.cloud.google.com/monitoring/uptime?project=boutique-gke
 #
@@ -28,4 +28,4 @@ selectedRegions:
   - ASIA_PACIFIC
 
 alertPolicy: uptime-check-failed
-runbook: docs/sre/runbooks/uptime-check-failed.md
+runbook: docs/runbooks/uptime-check-failed.md

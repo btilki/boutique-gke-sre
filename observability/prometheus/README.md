@@ -40,4 +40,4 @@ kubectl get pods -n observability -l app.kubernetes.io/name=grafana
 ## Further reading
 
 - [observability/README.md](../README.md)
-- [docs/setup/13-observability-slos.md](../../docs/setup/13-observability-slos.md)
+- [docs/guides/setup/13-observability-slos.md](../../docs/guides/setup/13-observability-slos.md)

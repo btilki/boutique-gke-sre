@@ -13,7 +13,7 @@ Do **not** delete rows. When a freeze ends, add an **Exit** row referencing the 
 
 ## How to use
 
-1. Budget &lt; 25% or 0% → open issue from [.github/ISSUE_TEMPLATE/error_budget_freeze.md](../../../.github/ISSUE_TEMPLATE/error_budget_freeze.md)
+1. Budget &lt; 25% or 0% → open an issue from [.github/ISSUE_TEMPLATE/error_budget_freeze.md](../../../.github/ISSUE_TEMPLATE/error_budget_freeze.md)
 2. Add a row here with a new **Freeze ID** (`EB-YYYYMMDD-N`)
 3. On recovery (&gt; 25% + platform lead sign-off): set **Exited**, close the issue, note resume of normal velocity
 4. Link related postmortems under Notes

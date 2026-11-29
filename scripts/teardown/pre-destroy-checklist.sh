@@ -26,7 +26,7 @@ check() {
   fi
 }
 
-echo "1. Confirm backups exported if needed (GKE Backup when topic 19 enabled, or manual Redis export) — manual step"
+echo "1. Confirm backups exported if needed (GKE Backup when enable_backup_iac is true, or manual Redis export) — manual step"
 echo "2. Confirm Argo CD apps scaled or removed — manual step"
 echo "3. Scanning for common orphan-prone resources..."
 
@@ -37,9 +37,9 @@ check "Artifact Registry repos" "gcloud artifacts repositories list --project=${
 
 echo ""
 if [[ "${FAIL}" -eq 0 ]]; then
-  echo "Checklist scan complete. Review manual steps in docs/teardown.md before destroy."
+  echo "Checklist scan complete. Review manual steps in docs/runbooks/teardown.md before destroy."
 else
-  echo "Resources still present — follow destroy order in docs/teardown.md"
+  echo "Resources still present — follow destroy order in docs/runbooks/teardown.md"
 fi
 
 exit "${FAIL}"

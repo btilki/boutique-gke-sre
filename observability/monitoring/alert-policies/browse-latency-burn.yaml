@@ -1,5 +1,5 @@
 # Reference: browse-latency-burn alert policy
-# Created via scripts/create-latency-burn-rate-policies.sh — topic 17.
+# Created via scripts/create-latency-burn-rate-policies.sh — latency design intent.
 #
 # SLO: projects/<PROJECT_NUMBER>/services/boutique-frontend/serviceLevelObjectives/browse-latency
 # Combiner: OR (any condition fires)
@@ -16,7 +16,7 @@ userLabels:
   slo: browse-latency
 
 documentation:
-  runbook: https://github.com/btilki/boutique-gke-sre/blob/main/docs/sre/runbooks/browse-latency-burn.md
+  runbook: https://github.com/btilki/boutique-gke-sre/blob/main/docs/runbooks/browse-latency-burn.md
 
 conditions:
   - displayName: Fast burn 1h (page)

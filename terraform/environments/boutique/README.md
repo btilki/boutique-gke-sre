@@ -14,14 +14,14 @@ See `variables.tf` and `terraform.tfvars.example`.
 
 See `outputs.tf`:
 
-| Phase                | Outputs                                                                                                                               |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| **1** (topic 03)     | `network_name`, `subnet_name`, `pods_range_name`, `services_range_name`, `enabled_apis`                                               |
-| **2** (topics 04–06) | `cluster_name`, `cluster_location`, `ingress_static_ip`, `argocd_ingress_static_ip`, `dns_name_servers`, `boutique_url`, `argocd_url` |
-| **3** (topic 07)     | `wif_provider_name`, `ci_service_account_email`                                                                                       |
-| **9-C** (topic 19)   | `boutique_uptime_check_id`, `argocd_uptime_check_id`, `backup_plan_id` — only when `enable_*_iac=true`                                |
+| Phase                        | Outputs                                                                                                                               |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| **1** (topic 03)             | `network_name`, `subnet_name`, `pods_range_name`, `services_range_name`, `enabled_apis`                                               |
+| **2** (topics 04–06)         | `cluster_name`, `cluster_location`, `ingress_static_ip`, `argocd_ingress_static_ip`, `dns_name_servers`, `boutique_url`, `argocd_url` |
+| **3** (topic 07)             | `wif_provider_name`, `ci_service_account_email`                                                                                       |
+| Optional flags (default off) | `boutique_uptime_check_id`, `argocd_uptime_check_id`, `backup_plan_id` — only when `enable_*_iac=true`                                |
 
-Phase 2 outputs return `null` until the corresponding modules are applied. Monitoring/backup modules default **off** (`enable_monitoring_iac` / `enable_backup_iac` = `false`).
+Phase 2 outputs return `null` until the corresponding modules are applied. Monitoring/backup modules default **off** (`enable_monitoring_iac` / `enable_backup_iac` = `false`). Lived Topics 13–14 used scripts/console for uptime and paging — these flags are **not** part of the closed-path proof.
 
 ## Monitoring and backup IaC flags
 
@@ -31,7 +31,7 @@ Phase 2 outputs return `null` until the corresponding modules are applied. Monit
 | `pagerduty_service_key` | `""`    | Sensitive; never commit; empty = no channel |
 | `enable_backup_iac`     | `false` | GKE Backup plan `boutique-daily`            |
 
-Apply path: [docs/setup/19-monitoring-backup-terraform.md](../../../docs/setup/19-monitoring-backup-terraform.md) (topic 19).
+Keep flags **false** unless you deliberately want declarative uptime/backup on a rebuild. There is no setup topic for enabling them.
 
 ## Dependencies
 
@@ -59,4 +59,4 @@ terraform plan -out=tfplan
 terraform apply tfplan
 ```
 
-Setup guides: [docs/setup/README.md](../../../docs/setup/README.md)
+Setup guides: [docs/guides/setup/README.md](../../../docs/guides/setup/README.md)

@@ -27,4 +27,4 @@ STOREFRONT_URL=https://boutique.biroltilki.art REQUESTS=50 ./scripts/load/smoke-
 ## Related
 
 - [docs/sre/capacity/baseline.md](../../docs/sre/capacity/baseline.md)
-- [docs/setup/20-sre-practices-capacity-toil.md](../../docs/setup/20-sre-practices-capacity-toil.md)
+- [docs/sre/capacity/baseline.md](../../docs/sre/capacity/baseline.md) (capacity notes)

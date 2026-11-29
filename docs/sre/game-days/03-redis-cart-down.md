@@ -6,7 +6,7 @@ Exercise checkout/cart degradation when Redis cart is unavailable.
 
 ## When to use
 
-Scheduled game day; alert `redis-cart-down` and runbook [redis-cart-down.md](../runbooks/redis-cart-down.md).
+Scheduled game day; alert `redis-cart-down` and runbook [redis-cart-down.md](../../runbooks/redis-cart-down.md).
 
 ## Prerequisites
 
@@ -16,7 +16,7 @@ Scheduled game day; alert `redis-cart-down` and runbook [redis-cart-down.md](../
 
 ## Architecture
 
-Cart service depends on `redis-cart` Deployment. Scaling to zero simulates datastore outage; checkout path should fail or degrade measurably.
+Cart service depends on the `redis-cart` Deployment. Scaling to zero simulates a datastore outage; the checkout path should fail or degrade measurably.
 
 ## Step-by-step implementation
 
@@ -49,17 +49,17 @@ kubectl get deploy redis-cart -n boutique
 
 ## Common mistakes
 
-- Forgetting restore step (leaves cart broken)
-- Running outside game-day window
+- Forgetting the restore step (leaves cart broken)
+- Running outside the game-day window
 
 ## Best practices
 
-- Time-box exercise; explicit restore in run log
-- Secondary validates checkout path
+- Time-box the exercise; explicit restore in the run log
+- Secondary validates the checkout path
 
 ## Production considerations
 
-- Checkout SLO most sensitive; prefer low-traffic window
+- Checkout SLO is most sensitive; prefer a low-traffic window
 
 ## Security considerations
 
@@ -67,8 +67,8 @@ kubectl get deploy redis-cart -n boutique
 
 ## Further reading
 
-- [runbooks/redis-cart-down.md](../runbooks/redis-cart-down.md)
-- [runbooks/redis-restore.md](../runbooks/redis-restore.md)
+- [runbooks/redis-cart-down.md](../../runbooks/redis-cart-down.md)
+- [runbooks/redis-restore.md](../../runbooks/redis-restore.md)
 - Executed report: [Redis cart down](reports/2026-07-04-redis-cart-down.md)
 - Postmortem: [Redis cart down — BA blocked restore](../postmortems/2026-07-04-redis-cart-down.md)
 - Matrix: [reports/STATUS.md](reports/STATUS.md) · template: [reports/TEMPLATE.md](reports/TEMPLATE.md)

@@ -18,9 +18,10 @@ Illustrate ESO, Kyverno testing, and GitHub Actions WIF without embedding secret
 
 - No real credentials or secret values
 - Image references use digest in production; examples may show tags only where testing denial
-- Follow [docs/setup/README.md](../docs/setup/README.md) for full implementation
+- Follow [docs/guides/setup/README.md](../docs/guides/setup/README.md) for full implementation
 
 ## Further reading
 
-- [CONTRIBUTING.md](../CONTRIBUTING.md)
+- [README.md](../README.md)
+- [docs/guides/getting-started.md](../docs/guides/getting-started.md)
 - [gitops/README.md](../gitops/README.md)

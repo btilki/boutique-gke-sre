@@ -19,7 +19,7 @@ done < <(pagerduty_policies)
 
 if ! gcloud secrets describe pagerduty-integration-key --project="${PROJECT}" >/dev/null 2>&1; then
   echo "ERROR: Secret pagerduty-integration-key not found in Secret Manager." >&2
-  echo "Create it per docs/setup/14-pagerduty.md step 2 before running this script." >&2
+  echo "Create it per docs/guides/setup/14-pagerduty.md step 2 before running this script." >&2
   exit 1
 fi
 

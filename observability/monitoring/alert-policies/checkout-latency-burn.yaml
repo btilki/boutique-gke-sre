@@ -1,11 +1,11 @@
 # Reference: checkout-latency-burn alert policy
-# Created via scripts/create-latency-burn-rate-policies.sh — topic 17.
+# Created via scripts/create-latency-burn-rate-policies.sh — latency design intent.
 #
 # SLO: projects/<PROJECT_NUMBER>/services/boutique-checkout/serviceLevelObjectives/checkout-latency
 # Combiner: OR (any condition fires)
 # Notification channels: pagerduty-boutique-production (topic 14)
 #
-# Prerequisite: browse/checkout latency SLOs from topic 17 (see observability/monitoring/slos/).
+# Prerequisite: browse/checkout latency SLOs from latency design intent (see observability/monitoring/slos/).
 # API note: burn-rate lookback max 24h; 3d/1x from catalog uses 24h/1x approximation.
 
 displayName: checkout-latency-burn
@@ -17,7 +17,7 @@ userLabels:
   slo: checkout-latency
 
 documentation:
-  runbook: https://github.com/btilki/boutique-gke-sre/blob/main/docs/sre/runbooks/checkout-latency-burn.md
+  runbook: https://github.com/btilki/boutique-gke-sre/blob/main/docs/runbooks/checkout-latency-burn.md
 
 conditions:
   - displayName: Fast burn 1h (page)

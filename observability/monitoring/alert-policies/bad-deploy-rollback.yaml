@@ -15,8 +15,8 @@ userLabels:
   severity: sev2-sev3
 
 documentation:
-  runbook: https://github.com/btilki/boutique-gke-sre/blob/main/docs/sre/runbooks/bad-deploy-rollback.md
-  operations: https://github.com/btilki/boutique-gke-sre/blob/main/docs/operations/quick-reference.md
+  runbook: https://github.com/btilki/boutique-gke-sre/blob/main/docs/runbooks/bad-deploy-rollback.md
+  operations: https://github.com/btilki/boutique-gke-sre/blob/main/docs/operations.md
 
 conditions:
   - displayName: boutique namespace container restart spike

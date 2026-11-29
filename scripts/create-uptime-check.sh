@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Create HTTPS uptime check + uptime-check-failed alert policy (topic 13 step 6).
-# Argo CD second check: scripts/create-argocd-uptime-check.sh (topic 18).
+# Argo CD second check: scripts/create-argocd-uptime-check.sh (a live rebuild).
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -57,7 +57,7 @@ runbook = os.environ["RUNBOOK"]
 filt = os.environ["FILTER"]
 host = os.environ["HOST"]
 doc = os.environ["DOC"]
-ops = "https://github.com/btilki/boutique-gke-sre/blob/main/docs/operations/quick-reference.md"
+ops = "https://github.com/btilki/boutique-gke-sre/blob/main/docs/operations.md"
 print(json.dumps({
     "displayName": "uptime-check-failed",
     "combiner": "OR",

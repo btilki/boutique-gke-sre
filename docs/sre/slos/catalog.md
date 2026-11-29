@@ -13,43 +13,43 @@ Define SLOs from SLIs, targets, and alert linkages for Online Boutique on `bouti
 ## Prerequisites
 
 - Workloads running with metrics in Cloud Monitoring or Managed Prometheus
-- [architecture/overview.md](../../architecture/overview.md) §13
+- [architecture.md](../../architecture.md) §13
 
 ## Architecture
 
-SLOs are defined in **Cloud Monitoring** from LB, custom, or log-based metrics. Burn-rate alerts route to PagerDuty with runbook URLs. Dashboards in **Grafana** support triage; **Cloud Trace** supports checkout latency debugging.
+SLOs live in **Cloud Monitoring**, built from LB, custom, or log-based metrics. Burn-rate alerts route to PagerDuty with runbook URLs. **Grafana** dashboards support triage; **Cloud Trace** supports checkout latency debugging.
 
 ## Service objectives
 
-Availability SLOs below were on the closed reference path (topic 13). Latency SLOs are optional after rebuild (topic 17) — not claimed as operated.
+Availability SLOs below were on the closed reference path (topic 13). Latency SLOs are **not** claimed on the closed path — design intent only.
 
 ### Browse (frontend)
 
-| SLI          | Definition                                             | Target      | Window         | Path                   |
-| ------------ | ------------------------------------------------------ | ----------- | -------------- | ---------------------- |
-| Availability | Successful HTTP responses / total requests to frontend | **99.9%**   | 30-day rolling | Closed path (topic 13) |
-| Latency      | p95 request duration (frontend)                        | **< 500ms** | 30-day rolling | Optional (topic 17)    |
+| SLI          | Definition                                             | Target         | Window         | Path                   |
+| ------------ | ------------------------------------------------------ | -------------- | -------------- | ---------------------- |
+| Availability | Successful HTTP responses / total requests to frontend | **99.9%**      | 30-day rolling | Closed path (topic 13) |
+| Latency      | p95 request duration (frontend)                        | **&lt; 500ms** | 30-day rolling | Design intent only     |
 
 **User journey:** Home, product browse, cart view (pre-checkout).
 
 **SLI sources (indicative):**
 
-- Availability: HTTPS LB request count + 5xx ratio, or custom metric from frontend
-- Latency: LB backend latency p95 or log-based metric from structured access logs (apply via topic 17)
+- Availability: HTTPS LB request count + 5xx ratio, or a custom metric from frontend
+- Latency: LB backend latency p95 or a log-based metric from structured access logs (apply via latency design intent)
 
 ### Checkout
 
-| SLI          | Definition                                 | Target       | Window         | Path                   |
-| ------------ | ------------------------------------------ | ------------ | -------------- | ---------------------- |
-| Availability | Successful checkout completions / attempts | **99.95%**   | 30-day rolling | Closed path (topic 13) |
-| Latency      | p95 checkout path duration                 | **< 1000ms** | 30-day rolling | Optional (topic 17)    |
+| SLI          | Definition                                 | Target          | Window         | Path                   |
+| ------------ | ------------------------------------------ | --------------- | -------------- | ---------------------- |
+| Availability | Successful checkout completions / attempts | **99.95%**      | 30-day rolling | Closed path (topic 13) |
+| Latency      | p95 checkout path duration                 | **&lt; 1000ms** | 30-day rolling | Design intent only     |
 
 **User journey:** Place order via `checkoutservice`.
 
 **SLI sources (indicative):**
 
 - Availability: gRPC/HTTP success rate on `checkoutservice` (OTel or log-based metric)
-- Latency: Cloud Trace span p95 for checkout path (frontend → checkout → payment) (apply via topic 17)
+- Latency: Cloud Trace span p95 for the checkout path (frontend → checkout → payment) (apply via latency design intent)
 
 ## Error budget
 
@@ -73,15 +73,15 @@ Multi-window burn rates per [burn-rate-alerting.md](burn-rate-alerting.md):
 
 ## Alert → runbook mapping
 
-| Alert policy                 | Runbook                                                                    | Path                |
-| ---------------------------- | -------------------------------------------------------------------------- | ------------------- |
-| `browse-availability-burn`   | [browse-availability-burn.md](../runbooks/browse-availability-burn.md)     | Closed path         |
-| `checkout-availability-burn` | [checkout-availability-burn.md](../runbooks/checkout-availability-burn.md) | Closed path         |
-| `browse-latency-burn`        | [browse-latency-burn.md](../runbooks/browse-latency-burn.md)               | Optional (topic 17) |
-| `checkout-latency-burn`      | [checkout-latency-burn.md](../runbooks/checkout-latency-burn.md)           | Optional (topic 17) |
-| `uptime-check-failed`        | [uptime-check-failed.md](../runbooks/uptime-check-failed.md)               | Closed path         |
-| `bad-deploy-rollback`        | [bad-deploy-rollback.md](../runbooks/bad-deploy-rollback.md)               | Closed path         |
-| `redis-cart-down`            | [redis-cart-down.md](../runbooks/redis-cart-down.md)                       | Closed path         |
+| Alert policy                 | Runbook                                                                       | Path               |
+| ---------------------------- | ----------------------------------------------------------------------------- | ------------------ |
+| `browse-availability-burn`   | [browse-availability-burn.md](../../runbooks/browse-availability-burn.md)     | Closed path        |
+| `checkout-availability-burn` | [checkout-availability-burn.md](../../runbooks/checkout-availability-burn.md) | Closed path        |
+| `browse-latency-burn`        | [browse-latency-burn.md](../../runbooks/browse-latency-burn.md)               | Design intent only |
+| `checkout-latency-burn`      | [checkout-latency-burn.md](../../runbooks/checkout-latency-burn.md)           | Design intent only |
+| `uptime-check-failed`        | [uptime-check-failed.md](../../runbooks/uptime-check-failed.md)               | Closed path        |
+| `bad-deploy-rollback`        | [bad-deploy-rollback.md](../../runbooks/bad-deploy-rollback.md)               | Closed path        |
+| `redis-cart-down`            | [redis-cart-down.md](../../runbooks/redis-cart-down.md)                       | Closed path        |
 
 ## Observability ownership
 
@@ -97,19 +97,19 @@ Multi-window burn rates per [burn-rate-alerting.md](burn-rate-alerting.md):
 
 ## Step-by-step implementation
 
-- Availability SLOs + burn alerts: [setup/13-observability-slos.md](../../setup/13-observability-slos.md)
-- Latency SLOs + burn alerts + Grafana dashboards: [setup/17-latency-slos-dashboards.md](../../setup/17-latency-slos-dashboards.md) (apply on rebuild)
+- Availability SLOs + burn alerts: [setup/13-observability-slos.md](../../guides/setup/13-observability-slos.md)
+- Latency SLOs: design intent only under `observability/monitoring/slos/` (not claimed on the closed path)
 
 ## Validation
 
-**After rebuild only** (hostnames are offline until then — [dns.md](../../dns.md)):
+**After rebuild only** (hostnames are offline until then — [architecture.md](../../architecture.md)):
 
 ```bash
 gcloud monitoring slos list --project=boutique-gke
 curl -I https://boutique.biroltilki.art
 ```
 
-SLO dashboards show data after traffic; burn alerts tested via [test-alerts.md](../oncall/test-alerts.md).
+SLO dashboards show data after traffic; burn alerts are tested via [test-alerts.md](../oncall/test-alerts.md).
 
 ## Troubleshooting
 
@@ -120,8 +120,8 @@ SLO dashboards show data after traffic; burn alerts tested via [test-alerts.md](
 
 ## Common mistakes
 
-- SLO on lagging indicator only (no user-facing SLI)
-- Missing runbook URL on alert policy
+- SLO on a lagging indicator only (no user-facing SLI)
+- Missing runbook URL on the alert policy
 
 ## Best practices
 
@@ -134,10 +134,10 @@ SLO dashboards show data after traffic; burn alerts tested via [test-alerts.md](
 
 ## Security considerations
 
-- SLO data is operational metadata; no PII in log-based SLI filters
+- SLO data is operational metadata; keep PII out of log-based SLI filters
 
 ## Further reading
 
 - [burn-rate-alerting.md](burn-rate-alerting.md)
-- [setup/13-observability-slos.md](../../setup/13-observability-slos.md)
+- [setup/13-observability-slos.md](../../guides/setup/13-observability-slos.md)
 - [Google SRE SLO chapter](https://sre.google/sre-book/service-level-objectives/)

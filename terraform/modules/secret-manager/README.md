@@ -48,4 +48,4 @@ module "secret_manager" {
 
 ## Implementation phase
 
-**Phase 4** — Argo CD + policies + ESO + NetworkPolicy (**required gate**, [docs/setup/10-external-secrets.md](../../../docs/setup/10-external-secrets.md)).
+**Phase 4** — Argo CD + policies + ESO + NetworkPolicy (**required gate**, [docs/guides/setup/10-external-secrets.md](../../../docs/guides/setup/10-external-secrets.md)).

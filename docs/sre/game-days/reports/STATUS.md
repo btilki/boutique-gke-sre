@@ -11,23 +11,23 @@ Honest status of boutique-gke-sre failure exercises. Do **not** mark a scenario 
 
 ## Status definitions
 
-| Status       | Meaning                                                                |
-| ------------ | ---------------------------------------------------------------------- |
-| **Executed** | Live inject (or approved tabletop) with dated report committed         |
-| **Deferred** | Guide exists; run blocked until cluster rebuild / topic 18             |
-| **Partial**  | Run happened but success criteria incomplete (document gaps in report) |
+| Status       | Meaning                                                                    |
+| ------------ | -------------------------------------------------------------------------- |
+| **Executed** | Live inject (or approved tabletop) with a dated report committed           |
+| **Deferred** | Guide exists; run blocked until a live rebuild                             |
+| **Partial**  | Run happened but success criteria incomplete (document gaps in the report) |
 
-Scenario 03 is **Executed** with known gaps (PagerDuty not exercised). Re-run after rebuild may move gaps to a new report row.
+Scenario 03 is **Executed** with known gaps (PagerDuty not exercised). A re-run after rebuild may move gaps to a new report row.
 
 ## After each run
 
 1. Copy [TEMPLATE.md](TEMPLATE.md) → `YYYY-MM-DD-<slug>.md`
-2. Add row to [README.md](README.md)
+2. Add a row to [README.md](README.md)
 3. Update this STATUS table
-4. If gaps warrant: open postmortem from [postmortems/TEMPLATE.md](../../postmortems/TEMPLATE.md) (example: [Redis cart down](../../postmortems/2026-07-04-redis-cart-down.md))
+4. If gaps warrant: open a postmortem from [postmortems/TEMPLATE.md](../../postmortems/TEMPLATE.md) (example: [Redis cart down](../../postmortems/2026-07-04-redis-cart-down.md))
 
 ## Related
 
 - [Game days index](../README.md)
-- [Setup topic 18](../../../setup/18-sre-operability-game-days.md) — topic 18 apply path
-- [ROADMAP.md](../../../../ROADMAP.md) — Phase 9-B
+- [operations.md](../../../operations.md) — day-2 SRE narrative
+- [implementation-plan.md](../../../guides/implementation-plan.md) — phase map (01–16)

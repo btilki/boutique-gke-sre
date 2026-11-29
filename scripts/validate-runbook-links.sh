@@ -7,7 +7,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REGISTRY="${ROOT}/observability/monitoring/runbooks.yaml"
 ALERT_DIR="${ROOT}/observability/monitoring/alert-policies"
-RUNBOOK_DIR="${ROOT}/docs/sre/runbooks"
+RUNBOOK_DIR="${ROOT}/docs/runbooks"
 SCRIPTS_DIR="${ROOT}/scripts"
 PARSE_PY="${ROOT}/scripts/lib/parse_runbooks.py"
 
@@ -97,12 +97,12 @@ else
   fail "attach-pagerduty-channel.sh must call pagerduty_policies()"
 fi
 
-# 5. Operations quick-reference exists
-qr="${ROOT}/docs/operations/quick-reference.md"
-if [[ -f "${qr}" ]]; then
-  pass "quick-reference.md present"
+# 5. Operations pillar exists (day-2 SRE narrative)
+ops="${ROOT}/docs/operations.md"
+if [[ -f "${ops}" ]]; then
+  pass "docs/operations.md present"
 else
-  fail "Missing ${qr}"
+  fail "Missing ${ops}"
 fi
 
 echo "=== Summary ==="

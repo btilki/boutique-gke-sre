@@ -7,7 +7,7 @@ Define when and how to escalate beyond the primary on-call engineer.
 ## When to use
 
 - SEV1/SEV2 incidents
-- Primary unavailable or stuck > 15 minutes
+- Primary unavailable or stuck for more than 15 minutes
 - Security or data-integrity concerns
 
 ## Prerequisites
@@ -20,22 +20,22 @@ Define when and how to escalate beyond the primary on-call engineer.
 | Severity | Condition                                  | Escalate to                         | Target time          |
 | -------- | ------------------------------------------ | ----------------------------------- | -------------------- |
 | SEV1     | Checkout down or data loss risk            | Secondary + platform lead           | Immediate            |
-| SEV2     | Browse degraded > 15 min                   | Secondary on-call                   | 15 min               |
+| SEV2     | Browse degraded &gt; 15 min                | Secondary on-call                   | 15 min               |
 | SEV3     | Single service degraded, workaround exists | Primary continues; notify secondary | 30 min if unresolved |
 | SEV4     | Low impact / internal                      | No page escalation                  | —                    |
 
 ## Steps
 
 1. Primary acknowledges and attempts runbook mitigation
-2. If no improvement in matrix window → **escalate** in PagerDuty (next level)
-3. Platform lead joins bridge for SEV1; comms owner assigned
-4. Document decision points in incident timeline
-5. After resolution, schedule postmortem for SEV1–SEV2
+2. If no improvement in the matrix window → **escalate** in PagerDuty (next level)
+3. Platform lead joins the bridge for SEV1; comms owner assigned
+4. Document decision points in the incident timeline
+5. After resolution, schedule a postmortem for SEV1–SEV2
 
 ## Validation
 
-- Escalation policy test in PagerDuty shows correct order
-- After rebuild: secondary receives page during Game day 04 (deferred on the closed path)
+- Escalation policy test in PagerDuty shows the correct order
+- After rebuild: secondary receives a page during Game day 04 (deferred on the closed path)
 
 ## Troubleshooting
 
@@ -46,8 +46,8 @@ Define when and how to escalate beyond the primary on-call engineer.
 
 ## Common mistakes
 
-- Waiting too long on SEV1 checkout outage
-- Escalating without summary for next responder
+- Waiting too long on a SEV1 checkout outage
+- Escalating without a summary for the next responder
 
 ## Best practices
 
@@ -56,7 +56,7 @@ Define when and how to escalate beyond the primary on-call engineer.
 
 ## Production considerations
 
-- GCP support case for regional GKE control plane issues (SEV1)
+- Open a GCP support case for regional GKE control plane issues (SEV1)
 
 ## Security considerations
 

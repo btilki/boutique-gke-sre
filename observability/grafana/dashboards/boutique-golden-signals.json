@@ -2,7 +2,7 @@
   "id": null,
   "uid": "boutique-golden-signals",
   "title": "Boutique \u2014 Golden Signals",
-  "description": "Latency, traffic, errors, saturation for Online Boutique (Managed Prometheus). Aligns with Phase 9-A SRE dashboards.",
+  "description": "Latency, traffic, errors, saturation for Online Boutique (Managed Prometheus). Aligns with latency design intent SRE dashboards.",
   "tags": [
     "boutique",
     "sre",
@@ -37,13 +37,13 @@
   "links": [
     {
       "title": "Browse latency runbook",
-      "url": "https://github.com/btilki/boutique-gke-sre/blob/main/docs/sre/runbooks/browse-latency-burn.md",
+      "url": "https://github.com/btilki/boutique-gke-sre/blob/main/docs/runbooks/browse-latency-burn.md",
       "type": "link",
       "icon": "doc"
     },
     {
       "title": "Checkout latency runbook",
-      "url": "https://github.com/btilki/boutique-gke-sre/blob/main/docs/sre/runbooks/checkout-latency-burn.md",
+      "url": "https://github.com/btilki/boutique-gke-sre/blob/main/docs/runbooks/checkout-latency-burn.md",
       "type": "link",
       "icon": "doc"
     }

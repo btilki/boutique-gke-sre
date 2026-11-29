@@ -35,4 +35,4 @@ Synced via Argo CD `policies` Application (manual sync). Apply order:
 2. network-policies/  — after namespaces exist with tier labels
 ```
 
-Policy tests: `tests/kyverno/`. Troubleshooting: `docs/troubleshooting/kyverno-denials.md`.
+Policy tests: `tests/kyverno/`. Admission notes: [docs/security.md](../../docs/security.md).

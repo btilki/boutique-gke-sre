@@ -17,7 +17,7 @@ terraform/
 
 ## Dependencies
 
-- GCS state bucket (create manually per `docs/setup/02-terraform-remote-state.md`)
+- GCS state bucket (create manually per `docs/guides/setup/02-terraform-remote-state.md`)
 - `gcloud` authenticated with project owner/editor
 
 ## Usage

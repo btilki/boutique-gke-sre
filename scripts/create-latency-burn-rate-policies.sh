@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Create multi-window latency SLO burn-rate alert policies (topic 17).
+# Create multi-window latency SLO burn-rate alert policies (latency design intent).
 # Prerequisite: browse-latency and checkout-latency SLOs exist in Cloud Monitoring.
 # Idempotent: fails if policies already exist; delete in Console first to recreate.
 #
@@ -34,7 +34,7 @@ slo = os.environ["slo"]
 runbook = os.environ["runbook"]
 runbook_short = os.environ["runbook_short"]
 doc = os.environ["doc"]
-ops = "https://github.com/btilki/boutique-gke-sre/blob/main/docs/operations/quick-reference.md"
+ops = "https://github.com/btilki/boutique-gke-sre/blob/main/docs/operations.md"
 windows = [
     ("Fast burn 1h (page)", "3600s", 14.4),
     ("Fast burn 6h (page)", "21600s", 6.0),

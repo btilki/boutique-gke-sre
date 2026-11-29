@@ -27,8 +27,8 @@ Kubernetes recreates pods; PDBs limit simultaneous disruption. HPA and cluster a
      ./scripts/game-days/inject-pod-failure.sh
    ```
 3. Watch pod recovery: `kubectl get pods -n boutique -w`
-4. Confirm browse SLO stable or alert if not
-5. Optional: cordon/drain node in non-prod window (advanced)
+4. Confirm browse SLO is stable, or alert if not
+5. Optional: cordon/drain a node in a non-prod window (advanced)
 
 ## Validation
 
@@ -53,12 +53,12 @@ Expected: new pod Running; storefront HTTP 200.
 
 ## Best practices
 
-- Target single replica first
-- Document zone distribution before/after
+- Target a single replica first
+- Document zone distribution before and after
 
 ## Production considerations
 
-- GKE regional cluster survives single zone loss; validate over time
+- A GKE regional cluster survives single-zone loss; validate over time
 
 ## Security considerations
 
@@ -68,4 +68,4 @@ Expected: new pod Running; storefront HTTP 200.
 
 - [scripts/game-days/README.md](../../../scripts/game-days/README.md)
 - After run: copy [reports/TEMPLATE.md](reports/TEMPLATE.md) → dated report; update [reports/STATUS.md](reports/STATUS.md)
-- Status: **Deferred** until cluster rebuild (multi-replica frontend/checkout/cart + PDBs from topic 18) — [STATUS.md](reports/STATUS.md)
+- Status: **Deferred** until cluster rebuild (multi-replica frontend/checkout/cart + PDBs from a live rebuild) — [STATUS.md](reports/STATUS.md)

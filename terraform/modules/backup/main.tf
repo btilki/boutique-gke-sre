@@ -1,5 +1,5 @@
-# GKE Backup plan for boutique-gke-sre (Phase 9-C).
-# Supports restore drills documented in docs/sre/runbooks/ and docs/teardown.md.
+# GKE Backup plan for boutique-gke-sre (optional monitoring/backup IaC).
+# Supports restore drills documented in docs/runbooks/ and docs/runbooks/teardown.md.
 # Requires gkebackup.googleapis.com (project-apis module).
 
 resource "google_gke_backup_backup_plan" "this" {

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Create multi-window availability SLO burn-rate alert policies (topic 13 step 5).
-# Latency burn policies: scripts/create-latency-burn-rate-policies.sh (topic 17).
+# Latency burn policies: scripts/create-latency-burn-rate-policies.sh (latency design intent).
 # Idempotent: fails if policies already exist; delete in Console first to recreate.
 set -euo pipefail
 
@@ -30,7 +30,7 @@ slo = os.environ["slo"]
 runbook = os.environ["runbook"]
 runbook_short = os.environ["runbook_short"]
 doc = os.environ["doc"]
-ops = "https://github.com/btilki/boutique-gke-sre/blob/main/docs/operations/quick-reference.md"
+ops = "https://github.com/btilki/boutique-gke-sre/blob/main/docs/operations.md"
 windows = [
     ("Fast burn 1h (page)", "3600s", 14.4),
     ("Fast burn 6h (page)", "21600s", 6.0),

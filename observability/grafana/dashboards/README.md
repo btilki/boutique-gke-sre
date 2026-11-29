@@ -23,7 +23,7 @@ Version-controlled Grafana dashboards synced via ConfigMap + provisioning (GitOp
 
 - Export / author with `"id": null` for portable imports
 - Datasource UIDs must match [`../datasources.yaml`](../datasources.yaml): `gmp`, `gcm`
-- Dashboard links point at runbooks under `docs/sre/runbooks/`
+- Dashboard links point at runbooks under `docs/runbooks/`
 - Provisioned from ConfigMaps `grafana-dashboards` + `grafana-dashboard-provider` (see `kustomization.yaml`)
 
 ## Import / apply
@@ -32,7 +32,7 @@ Version-controlled Grafana dashboards synced via ConfigMap + provisioning (GitOp
 
 **Manual:** Grafana → Dashboards → Import → upload JSON from this directory.
 
-**Setup guide:** [docs/setup/17-latency-slos-dashboards.md](../../../docs/setup/17-latency-slos-dashboards.md) (topic 17).
+**Setup guide:** docs/guides/setup/ (latency design intent).
 
 ## Repo-only validation
 

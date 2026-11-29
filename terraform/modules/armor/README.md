@@ -55,4 +55,4 @@ Attach to Argo CD backend after `terraform apply`:
 
 ## Implementation phase
 
-**Post topic 16** — Argo CD edge hardening. See [docs/security/edge-hardening.md](../../../docs/security/edge-hardening.md).
+**Post topic 16** — Argo CD edge hardening. See [docs/security.md](../../../docs/security.md).

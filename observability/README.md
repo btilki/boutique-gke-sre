@@ -50,7 +50,7 @@ Online Boutique pods (OTLP)
 
 ## Phase
 
-Content implemented in **Phase 6**. See [docs/setup/13-observability-slos.md](../docs/setup/13-observability-slos.md).
+Content implemented in **Phase 6**. See [docs/guides/setup/13-observability-slos.md](../docs/guides/setup/13-observability-slos.md).
 
 ## GitOps
 
@@ -59,4 +59,4 @@ Synced via Argo CD `observability` Application under `gitops/apps/argocd-apps/`.
 ## Further reading
 
 - [docs/sre/slos/catalog.md](../docs/sre/slos/catalog.md)
-- [docs/sre/runbooks/README.md](../docs/sre/runbooks/README.md)
+- [docs/runbooks/README.md](../docs/runbooks/README.md)

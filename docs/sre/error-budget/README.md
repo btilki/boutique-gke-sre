@@ -9,4 +9,4 @@ Living artifacts for the weekly error-budget ritual.
 | [../error-budget-policy.md](../error-budget-policy.md)                              | Thresholds and responses                 |
 | [Error budget freeze issue](../../../.github/ISSUE_TEMPLATE/error_budget_freeze.md) | Track active freeze / reliability sprint |
 
-Setup cadence: [docs/setup/20-sre-practices-capacity-toil.md](../../setup/20-sre-practices-capacity-toil.md) (topic 20).
+Cadence: [weekly-review.md](weekly-review.md) · day-2: [operations.md](../../operations.md).

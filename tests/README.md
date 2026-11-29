@@ -53,5 +53,6 @@ kyverno test tests/kyverno/
 
 ## Further reading
 
-- [CONTRIBUTING.md](../CONTRIBUTING.md)
+- [README.md](../README.md)
+- [docs/guides/getting-started.md](../docs/guides/getting-started.md)
 - [examples/README.md](../examples/README.md)

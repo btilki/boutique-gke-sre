@@ -7,14 +7,14 @@ github:
   org: btilki
   repo: boutique-gke-sre
   branch: main
-  runbooks_path: docs/sre/runbooks
+  runbooks_path: docs/runbooks
 
 # Operations runbook (not alert-linked; included for PagerDuty custom details)
 operations_runbook:
-  path: docs/operations/operations-runbook.md
-  quick_reference: docs/operations/quick-reference.md
+  path: docs/operations.md
+  quick_reference: docs/operations.md
 
-# Alert policy name → runbook filename (must exist under docs/sre/runbooks/)
+# Alert policy name → runbook filename (must exist under docs/runbooks/)
 policies:
   browse-availability-burn:
     runbook: browse-availability-burn.md

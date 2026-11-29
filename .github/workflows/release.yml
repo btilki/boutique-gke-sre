@@ -89,24 +89,20 @@ jobs:
 
           ### Upgrade
 
-          1. Review [Upgrade guide](https://github.com/${REPO}/blob/main/docs/release/UPGRADE.md)
+          1. Review [deployment](https://github.com/${REPO}/blob/main/docs/guides/deployment.md) and [operations](https://github.com/${REPO}/blob/main/docs/operations.md)
           2. Merge any digest PR from CI if images were rebuilt
           3. Manual Argo CD sync: \`boutique\`, \`observability\`, \`policies\` as needed
-          4. Run [smoke validation](https://github.com/${REPO}/blob/main/docs/setup/16-smoke-validation.md)
+          4. Run [smoke validation](https://github.com/${REPO}/blob/main/docs/guides/setup/16-smoke-validation.md)
 
           ### Rollback
 
-          Revert to previous tag and sync — [Rollback strategy](https://github.com/${REPO}/blob/main/docs/release/release-strategy.md#rollback-strategy).
+          Prefer \`git revert\` of the digest commit, then manual Argo sync — [bad-deploy-rollback](https://github.com/${REPO}/blob/main/docs/runbooks/bad-deploy-rollback.md) · [operations](https://github.com/${REPO}/blob/main/docs/operations.md).
 
           ### Image digests
 
           Recorded in \`gitops/apps/boutique/values-images.yaml\` at this tag.
 
           ${COMPARE_LINE}
-
-          ---
-
-          _Curate full notes using [RELEASE_NOTES_TEMPLATE.md](https://github.com/${REPO}/blob/main/docs/release/RELEASE_NOTES_TEMPLATE.md) for release documentation._
           EOF
 
       - name: Create GitHub Release

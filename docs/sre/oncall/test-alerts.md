@@ -6,31 +6,31 @@ Verify PagerDuty and Cloud Monitoring notification routing before relying on pro
 
 ## When to use
 
-- After PagerDuty setup ([setup/14-pagerduty.md](../../setup/14-pagerduty.md))
-- Start of new on-call rotation (optional)
+- After PagerDuty setup ([setup/14-pagerduty.md](../../guides/setup/14-pagerduty.md))
+- Start of a new on-call rotation (optional)
 - Game day 04 — alert routing (deferred until rebuild; see [STATUS](../game-days/reports/STATUS.md))
 
 ## Prerequisites
 
 - Editor access to Cloud Monitoring in `boutique-gke`
-- PagerDuty service linked to notification channel
-- Mobile push enabled for on-call user
+- PagerDuty service linked to a notification channel
+- Mobile push enabled for the on-call user
 
 ## Architecture
 
-Synthetic alert or uptime check exercises the same channel path as production burn-rate alerts.
+A synthetic alert or uptime check exercises the same channel path as production burn-rate alerts.
 
 ## Step-by-step implementation
 
 1. Cloud Console → Monitoring → Alerting → **Create policy**
-2. Add condition: **Metric threshold** on a test metric OR use **Uptime check** on internal test path
-3. Set notification channel → PagerDuty boutique service
+2. Add a condition: **Metric threshold** on a test metric OR use **Uptime check** on an internal test path
+3. Set the notification channel → PagerDuty boutique service
 4. Add user label: `runbook_url=https://github.com/btilki/boutique-gke-sre/blob/main/docs/sre/oncall/test-alerts.md`
-5. Set `severity=test` in documentation or display name
-6. Trigger condition (or use **TEST NOTIFICATION** on channel if available)
-7. Confirm push/SMS/email on on-call device
+5. Set `severity=test` in documentation or the display name
+6. Trigger the condition (or use **TEST NOTIFICATION** on the channel if available)
+7. Confirm push/SMS/email on the on-call device
 8. Acknowledge and resolve in PagerDuty
-9. Delete or disable test policy after success
+9. Delete or disable the test policy after success
 
 ## Validation
 
@@ -40,20 +40,20 @@ Synthetic alert or uptime check exercises the same channel path as production bu
 
 ## Troubleshooting
 
-| Symptom       | Cause                 | Fix                                  |
-| ------------- | --------------------- | ------------------------------------ |
-| No incident   | Integration key wrong | Re-create PD notification channel    |
-| Delay > 5 min | Aggregation window    | Lower alignment period for test only |
+| Symptom          | Cause                 | Fix                                   |
+| ---------------- | --------------------- | ------------------------------------- |
+| No incident      | Integration key wrong | Re-create the PD notification channel |
+| Delay &gt; 5 min | Aggregation window    | Lower alignment period for test only  |
 
 ## Common mistakes
 
-- Leaving test policy enabled with production-like thresholds
+- Leaving a test policy enabled with production-like thresholds
 - Testing email only, not push
 
 ## Best practices
 
 - Name policies `TEST-*` clearly
-- Record test date in on-call handoff log
+- Record the test date in the on-call handoff log
 
 ## Production considerations
 
@@ -62,7 +62,7 @@ Synthetic alert or uptime check exercises the same channel path as production bu
 
 ## Security considerations
 
-- PD integration keys stored in Secret Manager / Terraform, not Git
+- Store PD integration keys in Secret Manager / Terraform, not in Git
 
 ## Further reading
 

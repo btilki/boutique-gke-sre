@@ -60,4 +60,4 @@ module "gke" {
 
 ## Setup guide
 
-→ [04 — GKE cluster](../../../docs/setup/04-gke-cluster.md)
+→ [04 — GKE cluster](../../../docs/guides/setup/04-gke-cluster.md)

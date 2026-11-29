@@ -33,4 +33,4 @@ kubectl apply --dry-run=server -f bad-latest-pod.yaml
 
 - [examples/README.md](../README.md)
 - [tests/kyverno/kyverno-test.yaml](../../tests/kyverno/kyverno-test.yaml)
-- [docs/setup/11-kyverno-policies.md](../../docs/setup/11-kyverno-policies.md)
+- [docs/guides/setup/11-kyverno-policies.md](../../docs/guides/setup/11-kyverno-policies.md)

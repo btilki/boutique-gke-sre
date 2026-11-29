@@ -25,7 +25,7 @@ build_doc() {
   runbook="$(runbook_github_url "${policy}")"
   local desc
   desc="$(runbook_description "${policy}")"
-  printf '%s\n\nRunbook: %s\nOperations: https://github.com/btilki/boutique-gke-sre/blob/main/docs/operations/quick-reference.md' \
+  printf '%s\n\nRunbook: %s\nOperations: https://github.com/btilki/boutique-gke-sre/blob/main/docs/operations.md' \
     "${desc}" "${runbook}"
 }
 

@@ -6,13 +6,13 @@ Step-by-step flow when a PagerDuty page fires for boutique-gke-sre.
 
 ## When to use
 
-- Any production alert during on-call shift
+- Any production alert during an on-call shift
 - Training for new on-call engineers
 
 ## Prerequisites
 
 - [oncall/README.md](README.md) shift checklist complete
-- Runbook URL from alert payload or [runbooks/README.md](../runbooks/README.md)
+- Runbook URL from the alert payload or [runbooks/README.md](../../runbooks/README.md)
 
 ## Architecture
 
@@ -20,33 +20,33 @@ Alert → acknowledge → triage → mitigate → communicate → resolve → fo
 
 ## Step-by-step implementation
 
-1. **Acknowledge** PagerDuty incident within 5 minutes
+1. **Acknowledge** the PagerDuty incident within 5 minutes
 2. **Assess severity** using [severity.md](../incident-response/severity.md)
-3. **Open runbook** linked from alert (e.g. `browse-availability-burn`)
-4. **Triage user impact:** `curl -I `boutique.biroltilki.art``; test checkout
+3. **Open the runbook** linked from the alert (e.g. `browse-availability-burn`)
+4. **Triage user impact:** `curl -I https://boutique.biroltilki.art`; test checkout
 5. **Check recent changes:** Argo CD sync history, last merged PR
 6. **Mitigate** per runbook (rollback, scale, restore Redis, etc.)
 7. **Communicate** per [comms.md](../incident-response/comms.md) if SEV2+
-8. **Resolve** when SLO recovered; note timeline in PagerDuty
+8. **Resolve** when the SLO has recovered; note the timeline in PagerDuty
 9. **Follow-up:** postmortem template for SEV1–SEV2
 
 ## Validation
 
 - Storefront and checkout paths healthy
-- Alert auto-resolves or manually resolved with reason
-- No ongoing burn on primary SLO
+- Alert auto-resolves or is manually resolved with a reason
+- No ongoing burn on the primary SLO
 
 ## Troubleshooting
 
-| Symptom          | Cause               | Fix                                           |
-| ---------------- | ------------------- | --------------------------------------------- |
-| Flapping alert   | Threshold too tight | Tune after incident; temporary mute with care |
-| Runbook mismatch | Renamed policy      | Update Cloud Monitoring user labels           |
+| Symptom          | Cause               | Fix                                               |
+| ---------------- | ------------------- | ------------------------------------------------- |
+| Flapping alert   | Threshold too tight | Tune after the incident; temporary mute with care |
+| Runbook mismatch | Renamed policy      | Update Cloud Monitoring user labels               |
 
 ## Common mistakes
 
-- Deep debugging before user-impact assessment
-- Closing incident before metrics green
+- Deep debugging before assessing user impact
+- Closing the incident before metrics are green
 
 ## Best practices
 
@@ -56,7 +56,7 @@ Alert → acknowledge → triage → mitigate → communicate → resolve → fo
 ## Production considerations
 
 - Prefer Git revert over in-cluster patches
-- Document manual Argo CD sync in incident log
+- Document manual Argo CD sync in the incident log
 
 ## Security considerations
 

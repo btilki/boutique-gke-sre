@@ -7,4 +7,4 @@
 | [service.yaml](service.yaml)             | ClusterIP Service for OTLP gRPC/HTTP                            |
 | [kustomization.yaml](kustomization.yaml) | ConfigMap generator + resource bundle                           |
 
-Phase 6 — see [docs/setup/13-observability-slos.md](../../../docs/setup/13-observability-slos.md).
+Phase 6 — see [docs/guides/setup/13-observability-slos.md](../../../docs/guides/setup/13-observability-slos.md).

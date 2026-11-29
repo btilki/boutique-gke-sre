@@ -8,26 +8,26 @@ Define SLIs and targets in Cloud Monitoring aligned with [docs/sre/slos/catalog.
 
 ## Reference artifacts
 
-| File                         | SLO                                       | Status                                           |
-| ---------------------------- | ----------------------------------------- | ------------------------------------------------ |
-| `browse-availability.yaml`   | Browse availability 99.9%                 | Applied (topic 13; cluster later decommissioned) |
-| `checkout-availability.yaml` | Checkout availability 99.95%              | Applied (topic 13; cluster later decommissioned) |
-| `browse-latency.yaml`        | Browse p95 &lt; 500ms (goal 0.95 ≤ 500ms) | **Ready in repo** — apply via topic 17           |
-| `checkout-latency.yaml`      | Checkout p95 &lt; 1000ms (goal 0.95 ≤ 1s) | **Ready in repo** — apply via topic 17           |
+| File                         | SLO                          | Status                                                               |
+| ---------------------------- | ---------------------------- | -------------------------------------------------------------------- |
+| `browse-availability.yaml`   | Browse availability 99.9%    | Applied on closed path (Topic 13; cluster later decommissioned)      |
+| `checkout-availability.yaml` | Checkout availability 99.95% | Applied on closed path (Topic 13; cluster later decommissioned)      |
+| `browse-latency.yaml`        | Browse p95 &lt; 500ms        | **In the repo only** — design intent; **not claimed** on closed path |
+| `checkout-latency.yaml`      | Checkout p95 &lt; 1000ms     | **In the repo only** — design intent; **not claimed** on closed path |
 
-### Latency SLI notes
+### Latency SLI notes (design intent)
 
-| SLO                | Metric source                                                                 | Prerequisite                                                                                                              |
-| ------------------ | ----------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `browse-latency`   | HTTPS LB `https/total_latencies` (same `url_map_name` as browse availability) | Ingress + traffic                                                                                                         |
-| `checkout-latency` | Log-based DISTRIBUTION `boutique/checkout_latency`                            | [../log-based-metrics/checkout-latency.yaml](../log-based-metrics/checkout-latency.yaml); fallback Trace/OTel in topic 17 |
+| SLO                | Metric source                                      | Prerequisite                                                                                                           |
+| ------------------ | -------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
+| `browse-latency`   | HTTPS LB `https/total_latencies`                   | Ingress + traffic                                                                                                      |
+| `checkout-latency` | Log-based DISTRIBUTION `boutique/checkout_latency` | [../log-based-metrics/checkout-latency.yaml](../log-based-metrics/checkout-latency.yaml); Trace/OTel fallback possible |
 
-Burn alerts for latency SLOs: `browse-latency-burn`, `checkout-latency-burn` (topic 17 — reference YAML + `scripts/create-latency-burn-rate-policies.sh`).
+Burn alerts for latency SLOs (also design intent): `browse-latency-burn`, `checkout-latency-burn` + `scripts/create-latency-burn-rate-policies.sh`.
 
 ## Implementation options
 
-- Console / Monitoring API — availability: topic 13; latency: topic 17
-- Terraform `google_monitoring_slo` in `terraform/modules/monitoring/`
+- Console / Monitoring API — **availability:** Topic [13](../../../docs/guides/setup/13-observability-slos.md)
+- Terraform `google_monitoring_slo` in `terraform/modules/monitoring/` (optional flags; default off)
 
 ## Validation
 
@@ -46,4 +46,4 @@ curl -s -H "Authorization: Bearer $(gcloud auth print-access-token)" \
 
 - [../README.md](../README.md)
 - [docs/sre/error-budget-policy.md](../../../docs/sre/error-budget-policy.md)
-- [docs/setup/17-latency-slos-dashboards.md](../../../docs/setup/17-latency-slos-dashboards.md) — topic 17
+- [docs/guides/setup/13-observability-slos.md](../../../docs/guides/setup/13-observability-slos.md)

@@ -6,25 +6,25 @@ Exercise detection and rollback when a faulty GitOps deploy degrades `boutique.b
 
 ## When to use
 
-Scheduled game day; pairs with runbook [bad-deploy-rollback.md](../runbooks/bad-deploy-rollback.md).
+Scheduled game day; pairs with runbook [bad-deploy-rollback.md](../../runbooks/bad-deploy-rollback.md).
 
 ## Prerequisites
 
 - Argo CD: `argocd.boutique.biroltilki.art`
-- Ability to merge/revert PR on `main`
+- Ability to merge/revert a PR on `main`
 - PagerDuty routing configured
 
 ## Architecture
 
-Fault injection: introduce benign misconfiguration (e.g. bad env var) via PR → merge → manual sync → observe burn/error rate → revert.
+Fault injection: introduce a benign misconfiguration (e.g. bad env var) via PR → merge → manual sync → observe burn/error rate → revert.
 
 ## Step-by-step implementation
 
-1. Record baseline: `curl -I `boutique.biroltilki.art``
-2. Open PR with intentional non-fatal misconfig (documented in game-day log)
-3. Merge; **manual Argo CD sync** `boutique` Application
-4. Confirm alert `bad-deploy-rollback` or error-rate spike
-5. On-call executes runbook: revert commit, sync, smoke test
+1. Record baseline: `curl -I https://boutique.biroltilki.art`
+2. Open a PR with an intentional non-fatal misconfig (documented in the game-day log)
+3. Merge; **manual Argo CD sync** the `boutique` Application
+4. Confirm alert `bad-deploy-rollback` or an error-rate spike
+5. On-call executes the runbook: revert commit, sync, smoke test
 6. Record time-to-detect and time-to-recover
 
 ## Validation
@@ -37,32 +37,32 @@ argocd app get boutique
 
 ## Troubleshooting
 
-| Symptom             | Cause              | Fix                                    |
-| ------------------- | ------------------ | -------------------------------------- |
-| No alert            | Threshold too high | Tune policy; see Game day 04           |
-| Sync won't rollback | Kyverno deny       | Fix manifest per troubleshooting guide |
+| Symptom             | Cause              | Fix                                            |
+| ------------------- | ------------------ | ---------------------------------------------- |
+| No alert            | Threshold too high | Tune policy; see Game day 04                   |
+| Sync won't rollback | Kyverno deny       | Fix the manifest per the troubleshooting guide |
 
 ## Common mistakes
 
-- Injecting fatal image digest (use config-only fault)
-- Skipping manual sync step
+- Injecting a fatal image digest (use a config-only fault)
+- Skipping the manual sync step
 
 ## Best practices
 
-- Pre-approve fault PR in game-day doc
+- Pre-approve the fault PR in the game-day doc
 - Secondary on-call observes
 
 ## Production considerations
 
-- Run in agreed window; comms per [incident-response/comms.md](../incident-response/comms.md)
+- Run in an agreed window; comms per [incident-response/comms.md](../incident-response/comms.md)
 
 ## Security considerations
 
-- No real secrets in fault PR
+- No real secrets in the fault PR
 
 ## Further reading
 
-- [operations/rollback.md](../../operations/rollback.md)
+- [operations](../../operations.md)
 - [ADR-003](../../adr/003-manual-argocd-sync.md)
 - After run: copy [reports/TEMPLATE.md](reports/TEMPLATE.md) → dated report; update [reports/STATUS.md](reports/STATUS.md)
 - Status: **Deferred** until cluster rebuild — [STATUS.md](reports/STATUS.md)

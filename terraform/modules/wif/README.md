@@ -48,4 +48,4 @@ module "wif" {
 
 ## Implementation phase
 
-**Phase 3** — [docs/setup/07-github-wif.md](../../../docs/setup/07-github-wif.md)
+**Phase 3** — [docs/guides/setup/07-github-wif.md](../../../docs/guides/setup/07-github-wif.md)

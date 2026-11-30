@@ -2,13 +2,13 @@
 
 ## Context and goals
 
-This repository is an **SRE** reference for running [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) on GKE in GCP. The nodes are private; the Kubernetes API stays public.
+This repository is an **SRE** reference for running [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) on GKE in GCP. Worker nodes stay private, while the Kubernetes API remains publicly reachable so operators can manage the cluster without a bastion for day-to-day work.
 
-The point of the reference is reliability **after deployment**: browse and checkout availability SLOs, multi-window burn-rate alerts, PagerDuty with runbook links, error-budget policy, and ordered teardown. GitOps, digest CI, Kyverno, and Binary Authorization are the delivery and safety vehicle — accurate and important, but secondary to the SRE story.
+The reference focuses on reliability **after deployment**: browse and checkout availability SLOs, multi-window burn-rate alerts, PagerDuty pages with runbook links, error-budget policy, and ordered teardown. GitOps, digest CI, Kyverno, and Binary Authorization are the delivery and safety layer — accurate and important, but secondary to that reliability story.
 
-Hard rule: reliability signals must reach a human with a runbook before the error budget is gone. “Cluster exists” is not success.
+The hard rule is that reliability signals must reach a human with a runbook before the error budget is gone. A cluster that merely exists is not success.
 
-This is a **closed reference architecture**. Topics **01–16** ran end to end; then GCP resources were destroyed. There is no live GKE cluster or public DNS from that run. What you see here is the design in Git.
+This is a **closed reference architecture**. Topics **01–16** ran end to end, then the GCP resources were destroyed, so there is no live GKE cluster or public DNS left from that run. What remains in Git is the design you can rebuild.
 
 Hostnames (offline until rebuild): `boutique.biroltilki.art` · `argocd.boutique.biroltilki.art`.
 
@@ -24,7 +24,7 @@ Three parts work together:
 | Control             | `gitops/`                                         | Argo CD, ESO, Kyverno, NetworkPolicy, Boutique Helm                                    |
 | Observability / SRE | `observability/` · `docs/runbooks/` · `docs/sre/` | OTel, Grafana, Cloud Monitoring SLOs/alerts, runbooks, game days                       |
 
-One regional cluster. Namespaces isolate platform vs app (`boutique`, `argocd`, `observability`, `kyverno`, `external-secrets`) — not multi-cluster ([ADR-001](adr/001-single-cluster.md)).
+The platform uses one regional cluster. Namespaces isolate platform work from the application (`boutique`, `argocd`, `observability`, `kyverno`, `external-secrets`) instead of splitting environments across multiple clusters ([ADR-001](adr/001-single-cluster.md)).
 
 ### Component diagram
 
@@ -80,7 +80,7 @@ flowchart LR
   Users((Users)) -->|HTTPS TLS + Armor| Boutique
 ```
 
-**CI never syncs Argo CD.** Operators sync by hand after merge ([ADR-003](adr/003-manual-argocd-sync.md)). Detail: [deployment](guides/deployment.md).
+**CI never syncs Argo CD.** After a merge, operators sync by hand so every production change stays deliberate ([ADR-003](adr/003-manual-argocd-sync.md)). Detail: [deployment](guides/deployment.md).
 
 ## SRE signal path (lived Topics 13–14)
 
@@ -95,11 +95,11 @@ Catalog and policy: [sre/slos/catalog.md](sre/slos/catalog.md) · [error-budget-
 
 ## Network and edge
 
-- Private nodes; egress via Cloud NAT; **public** Kubernetes API (`enable_private_endpoint = false`)
-- Dedicated static IPs and Google-managed certs for storefront and Argo CD
-- Storefront Cloud Armor: console path on the closed run (Topic [15](guides/setup/15-cloud-armor.md)); Argo Armor Terraform defaults off
+- Nodes are private and egress through Cloud NAT, while the Kubernetes API stays **public** (`enable_private_endpoint = false`).
+- Storefront and Argo CD each use a dedicated static IP with Google-managed certificates.
+- Storefront Cloud Armor followed a console path on the closed run (Topic [15](guides/setup/15-cloud-armor.md)); Argo Armor Terraform remains off by default.
 
-Limits: [security](security.md).
+Limits and non-claims: [security](security.md).
 
 ## Out of scope
 

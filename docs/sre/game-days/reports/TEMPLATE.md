@@ -83,4 +83,4 @@ _Expected failure mode for this scenario._
 
 ---
 
-Copy this file to `YYYY-MM-DD-<scenario-slug>.md` after each live or tabletop run. Update [STATUS.md](STATUS.md) and the reports index.
+After each live or tabletop run, copy this file to `YYYY-MM-DD-<scenario-slug>.md`, then update [STATUS.md](STATUS.md) and the reports index so execution status stays honest.

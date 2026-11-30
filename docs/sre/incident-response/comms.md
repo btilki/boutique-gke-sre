@@ -1,5 +1,7 @@
 # Incident communications
 
+Use these templates during SEV1–SEV2 incidents and whenever stakeholders need a structured status update.
+
 ## Status update template
 
 ```

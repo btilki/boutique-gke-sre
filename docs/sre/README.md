@@ -1,6 +1,6 @@
 # SRE artifacts
 
-Supporting reliability docs for the closed production reference. The day-2 story lives in [`../operations.md`](../operations.md). Alert procedures live in [`../runbooks/`](../runbooks/README.md).
+These documents support the closed production reference: day-2 reliability narrative is in [`../operations.md`](../operations.md), and step-by-step alert response lives under [`../runbooks/`](../runbooks/README.md).
 
 | Path                                             | Description                                                                        |
 | ------------------------------------------------ | ---------------------------------------------------------------------------------- |

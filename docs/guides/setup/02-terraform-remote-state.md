@@ -6,7 +6,7 @@ Versioned GCS bucket `boutique-gke-tfstate` exists for Terraform state with lock
 
 ## Why this step is required
 
-Remote state enables team collaboration, state locking during applies, and recovery from local disk loss. All Phase 1+ Terraform depends on this backend. State is stored separately from workload infrastructure so teardown can destroy apps before the state bucket (see [teardown.md](../../runbooks/teardown.md)).
+Remote state supports team collaboration, locks state during applies, and protects you if local disk state is lost. Every Phase 1 and later Terraform apply depends on this backend. State lives in a separate bucket from workload infrastructure so teardown can remove applications before the state bucket (see [teardown.md](../../runbooks/teardown.md)).
 
 ## Prerequisites
 
@@ -83,12 +83,12 @@ gcloud storage ls gs://boutique-gke-tfstate/boutique/
 
 ## Common problems
 
-| Symptom                      | Cause                            | Fix                                     |
-| ---------------------------- | -------------------------------- | --------------------------------------- |
-| `bucket doesn't exist`       | Bucket not created or wrong name | Create bucket; match `backend.tf`       |
-| `Error 409` on bucket create | Name globally taken              | Choose unique name; update backend      |
-| `Access denied` on init      | ADC lacks storage access         | `gcloud auth application-default login` |
-| Backend config change        | Bucket renamed                   | `terraform init -migrate-state`         |
+| Symptom                      | Cause                                                | Fix                                                              |
+| ---------------------------- | ---------------------------------------------------- | ---------------------------------------------------------------- |
+| `bucket doesn't exist`       | The bucket was never created or the name is wrong.   | Create the bucket and make sure `backend.tf` uses the same name. |
+| `Error 409` on bucket create | Bucket names must be globally unique.                | Pick a unique bucket name and update `backend.tf` accordingly.   |
+| `Access denied` on init      | Application Default Credentials lack storage access. | Re-authenticate with `gcloud auth application-default login`.    |
+| Backend config change        | You renamed the state bucket.                        | Run `terraform init -migrate-state` after updating `backend.tf`. |
 
 ## Recovery
 

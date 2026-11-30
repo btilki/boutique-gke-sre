@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Exercise detection and rollback when a faulty GitOps deploy degrades `boutique.biroltilki.art`.
+Exercise detection and rollback when a faulty GitOps deploy degrades `boutique.biroltilki.art`, including the manual Argo CD sync step on the reference path.
 
 ## When to use
 
@@ -16,7 +16,7 @@ Scheduled game day; pairs with runbook [bad-deploy-rollback.md](../../runbooks/b
 
 ## Architecture
 
-Fault injection: introduce a benign misconfiguration (e.g. bad env var) via PR → merge → manual sync → observe burn/error rate → revert.
+Fault injection introduces a benign misconfiguration (for example a bad environment variable) through a PR, merge, and manual sync. The team then observes burn or error rate and reverts through Git and sync.
 
 ## Step-by-step implementation
 
@@ -49,8 +49,8 @@ argocd app get boutique
 
 ## Best practices
 
-- Pre-approve the fault PR in the game-day doc
-- Secondary on-call observes
+- Pre-approve the fault PR in the game-day doc so inject scope is explicit before merge
+- Ask secondary on-call to observe timing and comms while primary runs the runbook
 
 ## Production considerations
 

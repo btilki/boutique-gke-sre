@@ -6,7 +6,7 @@
 
 ## Purpose
 
-Restore Redis persistence after data loss or corruption.
+Restore Redis persistence after data loss or corruption, so cart state can back checkout again.
 
 ## Prerequisites
 

@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Define how the team responds as the monthly SLO error budget is consumed — from normal velocity through freeze and SEV2 incident.
+Define how engineering responds as the rolling SLO error budget is consumed, from normal delivery velocity through cautious mode, deploy freeze, and a SEV2 when the budget is exhausted.
 
 ## When to use
 
@@ -19,7 +19,7 @@ Define how the team responds as the monthly SLO error budget is consumed — fro
 
 ## Architecture
 
-Error budget is the complement of the SLO target over a rolling window. Burn-rate alerts consume budget faster than steady-state errors. This policy connects remaining budget % to engineering behavior.
+The error budget is what remains of the allowed bad events after the SLO target is applied over a rolling window. Burn-rate alerts flag when consumption spikes above steady-state errors. This policy maps the remaining budget percentage to concrete team behavior.
 
 ```
 Cloud Monitoring SLO → remaining budget %
@@ -89,14 +89,14 @@ Full incident template: [incident-response/comms.md](incident-response/comms.md)
 
 ## Best practices
 
-- Review budget via [weekly-review.md](error-budget/weekly-review.md) every week
-- Tie deploy freeze to explicit exit criteria in the freeze issue
-- Keep freeze-log append-only
+- Review remaining budget every week using [weekly-review.md](error-budget/weekly-review.md), so the band decision is never based on memory alone
+- Tie any deploy freeze to explicit exit criteria in the GitHub freeze issue, not only an informal chat agreement
+- Keep [freeze-log.md](error-budget/freeze-log.md) append-only so historical freeze decisions stay auditable
 
 ## Production considerations
 
 - 99.9% browse ≈ 43.2 min downtime/month; 99.95% checkout ≈ 21.6 min
-- Freeze reduces change risk but does not auto-remediate — runbooks are still required
+- A freeze reduces change risk but does not auto-remediate outages, so runbooks and on-call response remain essential
 
 ## Security considerations
 

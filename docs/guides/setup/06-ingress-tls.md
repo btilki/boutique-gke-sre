@@ -6,7 +6,7 @@ Terraform has reserved **two** global static IPs (`boutique-ingress-ip` and `arg
 
 ## Why this step is required
 
-Public traffic reaches the cluster through Google Cloud external HTTP(S) load balancers. **GCE Ingress creates one load balancer per Ingress object**, so Boutique and Argo CD cannot share an IP. Dedicated static IPs keep Cloud DNS A records (topic 05) stable across Ingress reconciles. **Google-managed certificates** provision automatically when DNS points at the matching load balancer and the ManagedCertificate CR is `Active`. This avoids manual TLS secret management.
+Public traffic reaches the cluster through Google Cloud external HTTP(S) load balancers. **GCE Ingress creates one load balancer per Ingress object**, so Boutique and Argo CD cannot share a single IP. Dedicated static IPs keep Cloud DNS A records from topic 05 stable when Ingress reconciles. **Google-managed certificates** provision automatically when DNS points at the matching load balancer and the ManagedCertificate CR reaches `Active`, which avoids manual TLS secret management.
 
 HTTPS will **not** work end-to-end until:
 
@@ -205,15 +205,15 @@ Expected after topic 09 and cert Active:
 
 ## Common problems
 
-| Symptom                                   | Cause                                          | Fix                                                                     |
-| ----------------------------------------- | ---------------------------------------------- | ----------------------------------------------------------------------- |
-| ManagedCertificate `FailedNotVisible`     | DNS not pointing to **this** Ingress IP        | Re-check topic 05; Argo hostname must match `argocd-ingress-ip`         |
-| Certificate stuck `Provisioning` > 60 min | Ingress not created or wrong static IP name    | Confirm annotation `argocd-ingress-ip`; apply Ingress in topic 09       |
-| Both hostnames resolve to the same IP     | Single-IP Terraform leftover                   | Re-apply `module.ingress_edge` and `module.dns`; two addresses required |
-| `404` or default backend                  | Ingress host rule mismatch                     | Ensure `spec.rules[].host` matches cert domain exactly                  |
-| Wrong IP on LB                            | Typo in static IP annotation                   | `gcloud compute addresses list --global --project=boutique-gke`         |
-| Cert in wrong namespace                   | ManagedCertificate not co-located with Ingress | Argo cert in `argocd`; Boutique cert in `boutique`                      |
-| `curl` TLS error before topic 09          | No Ingress/backend yet                         | Expected — complete Argo CD bootstrap first                             |
+| Symptom                                   | Cause                                              | Fix                                                                              |
+| ----------------------------------------- | -------------------------------------------------- | -------------------------------------------------------------------------------- |
+| ManagedCertificate `FailedNotVisible`     | DNS does not point at **this** Ingress IP.         | Re-check topic 05 and confirm the Argo hostname resolves to `argocd-ingress-ip`. |
+| Certificate stuck `Provisioning` > 60 min | Ingress is missing or the static IP name is wrong. | Confirm the `argocd-ingress-ip` annotation and apply Ingress in topic 09.        |
+| Both hostnames resolve to the same IP     | Single-IP Terraform leftover                       | Re-apply `module.ingress_edge` and `module.dns`; two addresses required          |
+| `404` or default backend                  | Ingress host rule mismatch                         | Ensure `spec.rules[].host` matches cert domain exactly                           |
+| Wrong IP on LB                            | Typo in static IP annotation                       | `gcloud compute addresses list --global --project=boutique-gke`                  |
+| Cert in wrong namespace                   | ManagedCertificate not co-located with Ingress     | Argo cert in `argocd`; Boutique cert in `boutique`                               |
+| `curl` TLS error before topic 09          | No Ingress/backend yet                             | Expected — complete Argo CD bootstrap first                                      |
 
 ## Recovery
 

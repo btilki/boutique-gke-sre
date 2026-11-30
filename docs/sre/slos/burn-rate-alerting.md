@@ -2,11 +2,11 @@
 
 ## Purpose
 
-Define how Cloud Monitoring alert policies detect SLO error-budget burn using Google SRE multi-window, multi-burn-rate rules.
+Describe how Cloud Monitoring alert policies detect SLO error-budget burn, using Google SRE multi-window, multi-burn-rate rules so fast and slow degradations both reach on-call at the right urgency.
 
 ## When to use
 
-- Implementing SLO alerts in Phase 6 ([setup/13-observability-slos.md](../../guides/setup/13-observability-slos.md))
+- Implementing SLO alerts in Phase 6 ([guides/setup/13-observability-slos.md](../../guides/setup/13-observability-slos.md))
 - Tuning alert noise after false positives
 - On-call training; Game day 04 after rebuild (deferred on the closed path)
 
@@ -18,7 +18,7 @@ Define how Cloud Monitoring alert policies detect SLO error-budget burn using Go
 
 ## Architecture
 
-Burn-rate compares short-window SLI consumption to the allowed budget. Fast burns page immediately; slow burns open a ticket before the budget is gone.
+Burn-rate alerting compares short-window SLI consumption against the budget implied by the SLO target. Fast burns trigger a page while there is still time to act; slow burns open a ticket before the monthly budget is silently exhausted.
 
 ```
 SLI time series (Cloud Monitoring)
@@ -87,8 +87,8 @@ https://github.com/<org>/boutique-gke-sre/blob/main/docs/runbooks/browse-availab
 
 ## Best practices
 
-- Start with workbook defaults; tune after one game day
-- Document threshold changes in the postmortem when you adjust them
+- Start with the SRE workbook default multipliers and windows, then tune noise only after you have game-day or production evidence
+- When you change thresholds, document the rationale in a postmortem or change record so on-call understands the new behavior
 
 ## Production considerations
 

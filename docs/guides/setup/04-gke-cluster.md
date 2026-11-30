@@ -8,7 +8,7 @@ A regional private-node GKE cluster named `boutique-gke` runs in `europe-west1` 
 
 The cluster is the runtime for Argo CD, Online Boutique, Kyverno, External Secrets, and observability agents. Networking from [03 — VPC and Cloud NAT](03-vpc-nat.md) allocated pod and service CIDRs; the GKE module consumes those secondary ranges. Without a live cluster, DNS, ingress TLS, GitOps bootstrap, and application deploys cannot proceed.
 
-If you completed topic 03 when `terraform/environments/boutique/main.tf` contained only Phase 1 modules (`project_apis`, `networking`), pull the latest repository before this topic. Topic 04 adds the `gke` module (and may show `ingress_edge` and `dns` in plan if Phase 2 code is present but not yet applied).
+If you completed topic 03 when `terraform/environments/boutique/main.tf` held only Phase 1 modules (`project_apis`, `networking`), pull the latest repository before this topic. Topic 04 adds the `gke` module, and the plan may still list `ingress_edge` and `dns` if Phase 2 code is present but not yet applied.
 
 ## Prerequisites
 
@@ -155,8 +155,8 @@ Expected:
 
 | Symptom                                              | Cause                                              | Fix                                                                                                                       |
 | ---------------------------------------------------- | -------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------- |
-| `Error 403: Kubernetes Engine API has not been used` | Container API disabled                             | Enable `container.googleapis.com` per [01 — GCP project and APIs](01-gcp-project-apis.md); re-run `terraform apply`       |
-| `terraform plan` shows no `module.gke`               | Old `main.tf` or wrong branch                      | `git pull`; confirm `module "gke"` block exists in `terraform/environments/boutique/main.tf`                              |
+| `Error 403: Kubernetes Engine API has not been used` | The Container API is disabled on the project.      | Enable `container.googleapis.com` per [01 — GCP project and APIs](01-gcp-project-apis.md), then re-run `terraform apply`. |
+| `terraform plan` shows no `module.gke`               | You are on an old `main.tf` or the wrong branch.   | Run `git pull` and confirm the `module "gke"` block exists in `terraform/environments/boutique/main.tf`.                  |
 | `Insufficient regional quotas`                       | CPU or cluster quota                               | Request quota increase in GCP Console → IAM & Admin → Quotas; reduce `max_node_count` in module variables temporarily     |
 | `secondary range not found`                          | Phase 1 networking not applied                     | Complete topic 03; verify `boutique-pods` and `boutique-services` secondary ranges on subnet                              |
 | `kubectl` timeout / connection refused               | Wrong context or private endpoint misconfiguration | Re-run `get-credentials`; confirm cluster has public control plane endpoint (`enable_private_endpoint = false` in module) |

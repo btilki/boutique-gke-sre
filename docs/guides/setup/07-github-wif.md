@@ -8,7 +8,7 @@ Supply-chain GitHub Actions in repository `boutique-gke-sre` (`build-scan-sign`,
 
 ## Why this step is required
 
-Supply-chain CI mirrors images into Artifact Registry, runs Trivy, signs with cosign, and updates digest manifests. Long-lived JSON keys in GitHub Secrets are a critical security risk (leak = full SA compromise). WIF issues **short-lived** credentials bound to a specific GitHub repository and ref pattern. This is mandatory for the production supply-chain bar documented in [ADR 002 — WIF over SA keys](../../adr/002-wif-over-sa-keys.md).
+Supply-chain CI mirrors images into Artifact Registry, runs Trivy, signs with cosign, and updates digest manifests. Long-lived JSON keys in GitHub Secrets are a critical risk because a leak can fully compromise the service account. WIF issues **short-lived** credentials bound to a specific GitHub repository and ref pattern. This pattern is required for the production supply-chain bar documented in [ADR 002 — WIF over SA keys](../../adr/002-wif-over-sa-keys.md).
 
 ## Prerequisites
 
@@ -218,14 +218,14 @@ In GitHub:
 
 ## Common problems
 
-| Symptom                                                              | Cause                                       | Fix                                                                |
-| -------------------------------------------------------------------- | ------------------------------------------- | ------------------------------------------------------------------ |
-| `invalid_grant` / `unable to acquire impersonated credentials`       | Wrong provider name or SA email in secrets  | Re-copy from `terraform output`; no typos                          |
-| `Permission 'iam.serviceAccounts.getAccessToken' denied`             | Missing `workloadIdentityUser` on CI SA     | Re-apply `wif` module; check attribute.repository matches org/repo |
-| `id-token: write` missing                                            | Workflow permissions                        | Add `permissions: id-token: write` at job or workflow level        |
-| `denied: Permission "artifactregistry.repositories.uploadArtifacts"` | SA lacks AR writer                          | Grant `roles/artifactregistry.writer` (topic 08)                   |
-| Org policy blocks WIF                                                | Restrictive org constraint                  | Org admin allows WIF for `boutique-gke`                            |
-| Workflow read-only                                                   | GitHub **Workflow permissions** set to read | UI: Settings → Actions → General → Read and write                  |
+| Symptom                                                              | Cause                                                                  | Fix                                                                           |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `invalid_grant` / `unable to acquire impersonated credentials`       | The provider name or service account email in GitHub Secrets is wrong. | Copy values again from `terraform output` and check for typos.                |
+| `Permission 'iam.serviceAccounts.getAccessToken' denied`             | The CI service account lacks `workloadIdentityUser`.                   | Re-apply the `wif` module and verify `attribute.repository` matches org/repo. |
+| `id-token: write` missing                                            | Workflow permissions                                                   | Add `permissions: id-token: write` at job or workflow level                   |
+| `denied: Permission "artifactregistry.repositories.uploadArtifacts"` | SA lacks AR writer                                                     | Grant `roles/artifactregistry.writer` (topic 08)                              |
+| Org policy blocks WIF                                                | Restrictive org constraint                                             | Org admin allows WIF for `boutique-gke`                                       |
+| Workflow read-only                                                   | GitHub **Workflow permissions** set to read                            | UI: Settings → Actions → General → Read and write                             |
 
 ## Recovery
 

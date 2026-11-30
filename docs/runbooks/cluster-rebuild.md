@@ -6,7 +6,7 @@
 
 ## Purpose
 
-Rebuild the private-node GKE cluster (public API endpoint by default) and restore GitOps state from Git.
+Rebuild the private-node GKE cluster (public API endpoint by default) and bring workloads back under GitOps control from Git.
 
 ## Prerequisites
 

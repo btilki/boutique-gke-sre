@@ -10,7 +10,7 @@ Install Argo CD on the private-node GKE cluster (public API), expose the UI at *
 
 GitOps is the control plane for everything after infrastructure: Kyverno policies, NetworkPolicies, External Secrets, Online Boutique, and observability. Argo CD reconciles desired state from this repository against the live cluster. Manual sync (see [ADR 003](../../adr/003-manual-argocd-sync.md)) adds a human review step between merge and production — appropriate for a reference SRE environment where every deploy is intentional.
 
-Without Argo CD you would apply manifests by hand, bypassing audit trails, digest enforcement, and the single source of truth in `gitops/`.
+Without Argo CD, you would apply manifests by hand and bypass audit trails, digest enforcement, and the single source of truth in `gitops/`.
 
 ## Prerequisites
 
@@ -171,8 +171,8 @@ kubectl -n argocd get secret argocd-initial-admin-secret
 
 | Symptom                             | Cause                                                                | Fix                                                                                                                                   |
 | ----------------------------------- | -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| `connection refused` on Argo CD URL | Ingress or managed cert not ready                                    | Wait 15–60 min; check `ManagedCertificate` status is `Active`                                                                         |
-| TLS error / wrong certificate       | DNS not pointing at Argo CD static IP                                | Compare `dig +short argocd.boutique.biroltilki.art` to `terraform output argocd_ingress_static_ip`                                    |
+| `connection refused` on Argo CD URL | Ingress or the managed certificate is not ready yet.                 | Wait 15–60 minutes and check that `ManagedCertificate` status is `Active`.                                                            |
+| TLS error / wrong certificate       | DNS does not point at the Argo CD static IP.                         | Compare `dig +short argocd.boutique.biroltilki.art` with `terraform output argocd_ingress_static_ip`.                                 |
 | `502 Bad Gateway` on Argo CD URL    | `server.insecure` not set while using HTTP backend on Ingress        | Ensure `configs.params.server.insecure: true` in Helm values                                                                          |
 | `boutique-root` `InvalidSpecError`  | Wrong `repoURL` or private repo without credentials                  | Set correct Git URL; add repo credentials via Argo CD UI or `argocd repo add`                                                         |
 | `authentication required` on sync   | `repoURL` points at wrong GitHub org (e.g. `biroltilki` vs `btilki`) | Set `https://github.com/btilki/boutique-gke-sre` in `root-app.yaml` and child apps; `kubectl apply -f gitops/bootstrap/root-app.yaml` |

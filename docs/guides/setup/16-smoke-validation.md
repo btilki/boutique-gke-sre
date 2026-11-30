@@ -8,9 +8,9 @@ Run the full **reference checklist**: confirm HTTPS on both public URLs, GitOps 
 
 ## Why this step is required
 
-Individual topics validate their own layer. This topic proves the **system** works together: GitOps, policy, observability, SLOs, and paging. It closes the lived bootstrap path (topics 01–16). Anything beyond that gate — extra game days, optional IaC flags — is outside the closed reference path.
+Each earlier topic validates its own layer. This topic proves the **system** works together across GitOps, policy, observability, SLOs, and paging, and it closes the lived bootstrap path for topics 01–16. Anything beyond that gate—such as extra game days or optional IaC flags—lies outside the closed reference path.
 
-Failing smoke validation here means the reference is not complete until the gaps are closed — even if topics 01–15 were marked complete individually.
+If smoke validation fails here, the reference is not complete until you close the gaps, even when topics 01–15 were marked complete on their own.
 
 ## Prerequisites
 
@@ -318,17 +318,17 @@ Post-smoke (edge hardening — separate from topics 01–16 complete):
 
 ## Common problems
 
-| Symptom                            | Cause                          | Fix                                                                     |
-| ---------------------------------- | ------------------------------ | ----------------------------------------------------------------------- |
-| One checklist item fails           | Skipped or partial prior topic | Return to the failing topic guide                                       |
-| `curl` TLS error                   | Cert or DNS regression         | Topics 05–06                                                            |
-| Kyverno deny count ≠ 5             | Policy not applied             | Topic 11                                                                |
-| SLO missing                        | Topic 13 incomplete            | Create SLO in Console                                                   |
-| No PagerDuty test record           | Topic 14 skipped               | [test-alerts.md](../../sre/oncall/test-alerts.md)                       |
-| Images without digest              | CI not wired                   | Topic 08 + 12                                                           |
-| Argo CD `502`                      | No pods / empty endpoints      | Topic 09; Kyverno may block Helm — see [security.md](../../security.md) |
-| `dig` IP mismatch                  | Dual-IP design                 | Boutique → `boutique-ingress-ip`; Argo CD → `argocd-ingress-ip`         |
-| `gcloud monitoring services` fails | Invalid CLI subcommand         | Use Monitoring API curls in step 6 above                                |
+| Symptom                            | Cause                                                  | Fix                                                                     |
+| ---------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------- |
+| One checklist item fails           | An earlier topic was skipped or only partly completed. | Return to the setup guide for that topic and finish it.                 |
+| `curl` TLS error                   | Certificate or DNS has regressed.                      | Repeat topics 05–06.                                                    |
+| Kyverno deny count ≠ 5             | Policy not applied                                     | Topic 11                                                                |
+| SLO missing                        | Topic 13 incomplete                                    | Create SLO in Console                                                   |
+| No PagerDuty test record           | Topic 14 skipped                                       | [test-alerts.md](../../sre/oncall/test-alerts.md)                       |
+| Images without digest              | CI not wired                                           | Topic 08 + 12                                                           |
+| Argo CD `502`                      | No pods / empty endpoints                              | Topic 09; Kyverno may block Helm — see [security.md](../../security.md) |
+| `dig` IP mismatch                  | Dual-IP design                                         | Boutique → `boutique-ingress-ip`; Argo CD → `argocd-ingress-ip`         |
+| `gcloud monitoring services` fails | Invalid CLI subcommand                                 | Use Monitoring API curls in step 6 above                                |
 
 ## Recovery
 

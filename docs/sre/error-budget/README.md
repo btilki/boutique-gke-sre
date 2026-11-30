@@ -1,6 +1,6 @@
 # Error budget reviews
 
-Living artifacts for the weekly error-budget ritual.
+These living artifacts support the weekly error-budget ritual and connect dashboard numbers to team decisions.
 
 | Artifact                                                                            | Purpose                                  |
 | ----------------------------------------------------------------------------------- | ---------------------------------------- |

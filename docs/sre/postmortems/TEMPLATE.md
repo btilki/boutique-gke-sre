@@ -6,7 +6,7 @@
 
 ## Summary
 
-_One paragraph: what happened and impact._
+_One paragraph covering what happened, who was affected, and how long the impact lasted._
 
 ## Impact
 

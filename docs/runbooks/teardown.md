@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Safely decommission all boutique-gke-sre resources and stop billing with **zero orphan** forwarding rules, IPs, clusters, or disks.
+Safely decommission all boutique-gke-sre resources and stop billing, leaving **zero orphan** forwarding rules, IPs, clusters, or disks.
 
 ## When to use
 
@@ -10,7 +10,7 @@ Safely decommission all boutique-gke-sre resources and stop billing with **zero 
 - Rebuild from scratch after a failed state
 - Validate lifecycle documentation after Topics 01–16
 
-**Do not run** on a cluster you intend to keep without reading the destroy order first.
+**Do not run** this procedure on a cluster you intend to keep until you have read the destroy order below.
 
 ## Prerequisites
 
@@ -21,7 +21,7 @@ Safely decommission all boutique-gke-sre resources and stop billing with **zero 
 
 ## Architecture
 
-Teardown reverses bootstrap: GitOps workloads → load balancers → cluster → network → DNS → optional state bucket.
+Teardown reverses bootstrap in order: GitOps workloads, then load balancers, the cluster, network, DNS, and optionally the Terraform state bucket.
 
 ```
 Argo Apps deleted → Ingress/LB released → GKE cluster destroyed
@@ -95,6 +95,6 @@ dig +short argocd.boutique.biroltilki.art
 
 ## Further reading
 
-- [setup/16-smoke-validation.md](../guides/setup/16-smoke-validation.md)
+- [guides/setup/16-smoke-validation.md](../guides/setup/16-smoke-validation.md)
 - [getting-started](../guides/getting-started.md)
 - [operations](../operations.md)

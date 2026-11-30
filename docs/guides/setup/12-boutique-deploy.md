@@ -14,7 +14,7 @@ This is the first full application workload on the reference platform (Phase 4 g
 - Binary Authorization verifies signed images at deploy time
 - ESO pattern is ready for any application secrets
 
-Manual sync ensures a human explicitly promotes each revision after PR review.
+Manual sync ensures a human explicitly promotes each revision after a PR review.
 
 ## Prerequisites
 
@@ -206,17 +206,17 @@ kubectl get policyreport -n boutique
 
 ## Common problems
 
-| Symptom                          | Cause                                 | Fix                                                                                                                                                                                       |
-| -------------------------------- | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| CI Trivy fails on upstream CVEs  | New version or expanded CVE database  | Review logs; update `.github/trivy/upstream-mirror.trivyignore` per README                                                                                                                |
-| `build-scan-sign` image pull 404 | Wrong upstream registry/tag           | Use `us-central1-docker.pkg.dev/google-samples/microservices-demo/<service>:v0.10.5`, not `gcr.io`                                                                                        |
-| No digest PR after CI green      | `manifest-digest-pr` not triggered    | Confirm `build-scan-sign` completed; check Actions tab for workflow_run failure                                                                                                           |
-| Sync failed — Kyverno denied     | Missing probes, resources, or digest  | Fix Helm templates or values; re-run dry-run                                                                                                                                              |
-| `ImagePullBackOff`               | Wrong digest or missing AR permission | Verify digest in AR; check node SA has `artifactregistry.reader`                                                                                                                          |
-| Binary Authorization blocked     | Image not signed / attestor mismatch  | Re-run CI sign+attest; verify policy in topic 08                                                                                                                                          |
-| `OutOfSync` loop                 | Helm hooks or ignored differences     | Check `argocd app diff`; add ignoreDifferences if intentional                                                                                                                             |
-| 502 / storefront timeout         | Cert not Active, DNS wrong, or NetPol | Check `ManagedCertificate` Active; `dig` vs `boutique-ingress-ip`; apply `gitops/policies/network-policies/boutique-frontend-ingress.yaml`; verify `app: frontend` on frontend Deployment |
-| Cart/checkout errors             | NetworkPolicy too restrictive         | Confirm all NetPol files synced; `app.kubernetes.io/part-of: boutique` on all pods                                                                                                        |
+| Symptom                          | Cause                                                  | Fix                                                                                                                                                                                       |
+| -------------------------------- | ------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| CI Trivy fails on upstream CVEs  | You upgraded the version or the CVE database expanded. | Review workflow logs and update `.github/trivy/upstream-mirror.trivyignore` per the Trivy README.                                                                                         |
+| `build-scan-sign` image pull 404 | The workflow uses a wrong upstream registry or tag.    | Use `us-central1-docker.pkg.dev/google-samples/microservices-demo/<service>:v0.10.5`, not `gcr.io`.                                                                                       |
+| No digest PR after CI green      | `manifest-digest-pr` not triggered                     | Confirm `build-scan-sign` completed; check Actions tab for workflow_run failure                                                                                                           |
+| Sync failed — Kyverno denied     | Missing probes, resources, or digest                   | Fix Helm templates or values; re-run dry-run                                                                                                                                              |
+| `ImagePullBackOff`               | Wrong digest or missing AR permission                  | Verify digest in AR; check node SA has `artifactregistry.reader`                                                                                                                          |
+| Binary Authorization blocked     | Image not signed / attestor mismatch                   | Re-run CI sign+attest; verify policy in topic 08                                                                                                                                          |
+| `OutOfSync` loop                 | Helm hooks or ignored differences                      | Check `argocd app diff`; add ignoreDifferences if intentional                                                                                                                             |
+| 502 / storefront timeout         | Cert not Active, DNS wrong, or NetPol                  | Check `ManagedCertificate` Active; `dig` vs `boutique-ingress-ip`; apply `gitops/policies/network-policies/boutique-frontend-ingress.yaml`; verify `app: frontend` on frontend Deployment |
+| Cart/checkout errors             | NetworkPolicy too restrictive                          | Confirm all NetPol files synced; `app.kubernetes.io/part-of: boutique` on all pods                                                                                                        |
 
 ## Recovery
 

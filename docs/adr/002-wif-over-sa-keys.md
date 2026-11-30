@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-GitHub Actions must reach GCP for Artifact Registry pushes and Terraform plan. Long-lived service account JSON keys in GitHub Secrets create rotation burden and a lasting credential that can leak.
+GitHub Actions needs authenticated access to GCP for Artifact Registry pushes and Terraform plan jobs. Storing long-lived service account JSON keys in GitHub Secrets adds rotation overhead and leaves a durable credential that can leak.
 
 ## Decision
 

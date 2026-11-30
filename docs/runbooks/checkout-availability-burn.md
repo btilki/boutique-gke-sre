@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Respond when multi-window burn-rate alerts fire on the checkout availability SLI (successful checkouts divided by attempts).
+Use this runbook when multi-window burn-rate alerts fire on the checkout availability SLI (successful checkouts divided by attempts), and you need to trace failures along the checkout path.
 
 ## Initial triage
 
@@ -24,8 +24,8 @@ Respond when multi-window burn-rate alerts fire on the checkout availability SLI
 
 ## Escalation
 
-- Fast burn (1 h / 6 h windows): page on-call; consider a checkout-path freeze
-- Slow burn (24 h window): open a ticket; review the error-budget policy
+- Fast burn (1 h / 6 h windows): page on-call and consider a checkout-path deploy freeze.
+- Slow burn (24 h window): open a ticket and review actions under the error-budget policy.
 
 ## Further reading
 

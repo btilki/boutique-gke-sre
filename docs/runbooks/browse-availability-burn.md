@@ -5,14 +5,14 @@
 
 ## Purpose
 
-Respond when multi-window burn-rate alerts fire on the frontend availability SLI.
+Use this runbook when multi-window burn-rate alerts fire on the frontend availability SLI, so you can confirm storefront impact and narrow the failure quickly.
 
 ## Initial triage
 
 1. Check uptime: `curl -I https://boutique.biroltilki.art`
 2. Cloud Console → Monitoring → SLOs → browse availability
 3. `kubectl get pods -n boutique -l app=frontend`
-4. Check Ingress and Cloud Armor backend health — see [setup/15-cloud-armor.md](../guides/setup/15-cloud-armor.md) Validation
+4. Check Ingress and Cloud Armor backend health — see [guides/setup/15-cloud-armor.md](../guides/setup/15-cloud-armor.md) Validation
 
 ## Common causes
 

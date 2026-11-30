@@ -1,12 +1,12 @@
 # Getting started
 
-Short path to **rebuild** this SRE platform. The last run was **torn down**, so you create GCP resources again. System map: [architecture](../architecture.md). Controls: [security](../security.md). Day-2: [operations](../operations.md).
+This page is the short path to **rebuild** the SRE platform. The last run was **torn down**, so you create GCP resources again from Git. For the system map, see [architecture](../architecture.md). For controls, see [security](../security.md). For day-2 work, see [operations](../operations.md).
 
-**Full steps:** follow [`docs/guides/setup/`](setup/README.md) topics **01 → 16**. That is the closed reference path. This page is only the overview; the setup guides have the CLI detail.
+**Full steps:** follow [`docs/guides/setup/`](setup/README.md) topics **01 → 16**. That sequence is the closed reference path. This page is only the overview; the setup guides carry the CLI detail.
 
-SRE spine on the rebuild path: Topics **13** (availability SLOs + burn alerts), **14** (PagerDuty), and **16** (smoke). Delivery spine: Topics **07–12** (WIF, Artifact Registry / Binary Authorization, Argo CD, ESO, Kyverno, Boutique).
+On the rebuild path, the SRE spine is Topics **13** (availability SLOs + burn alerts), **14** (PagerDuty), and **16** (smoke). The delivery spine is Topics **07–12** (WIF, Artifact Registry / Binary Authorization, Argo CD, ESO, Kyverno, Boutique).
 
-Optional background on why the work was ordered this way: [implementation plan](implementation-plan.md) (phase map only — not a rebuild guide).
+For optional background on why the work was ordered this way, see the [implementation plan](implementation-plan.md). That document is a phase map only — not a rebuild guide.
 
 ## Prerequisites
 

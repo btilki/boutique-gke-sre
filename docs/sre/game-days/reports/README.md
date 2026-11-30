@@ -1,6 +1,6 @@
 # Game day reports
 
-Execution logs from scheduled failure exercises.
+These execution logs capture what happened during scheduled failure exercises, including gaps that should feed postmortems.
 
 ## Status overview
 

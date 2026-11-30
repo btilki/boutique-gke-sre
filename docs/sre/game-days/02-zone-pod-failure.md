@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Validate resilience when a pod is deleted or a zone is stressed (node loss).
+Validate resilience when a pod is deleted or a zone is stressed by node loss, and confirm PDBs and the scheduler restore capacity without breaching availability targets.
 
 ## When to use
 
@@ -16,7 +16,7 @@ Scheduled game day after PDBs and multi-replica deploys are live.
 
 ## Architecture
 
-Kubernetes recreates pods; PDBs limit simultaneous disruption. HPA and cluster autoscaler may react to capacity pressure.
+Kubernetes recreates deleted pods while PDBs limit simultaneous disruption. Under sustained pressure, HPA and the cluster autoscaler may add replicas or nodes.
 
 ## Step-by-step implementation
 
@@ -53,8 +53,8 @@ Expected: new pod Running; storefront HTTP 200.
 
 ## Best practices
 
-- Target a single replica first
-- Document zone distribution before and after
+- Target a single replica first so blast radius stays small
+- Document zone distribution before and after inject so you can verify regional spread
 
 ## Production considerations
 

@@ -6,7 +6,7 @@
 
 ## Purpose
 
-Restore service health after a faulty GitOps deploy (bad digest, config, or Helm values).
+Restore service health after a faulty GitOps deploy, whether the cause is a bad image digest, application config, or Helm values change.
 
 ## When to use
 

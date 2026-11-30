@@ -10,7 +10,7 @@ Install ESO on the cluster, bind its Kubernetes service account to a GCP service
 
 Online Boutique and platform components need runtime secrets (API keys, TLS material, integration tokens) without storing them in Git or in etcd as manually created Secrets. ESO watches `ExternalSecret` resources and materializes Kubernetes Secrets from Secret Manager at runtime.
 
-This pattern pairs with Kyverno policy `block-plain-secrets` in `gitops/policies/kyverno/block-plain-secrets.yaml`: only ESO-managed secrets are allowed. Workload Identity eliminates JSON key files — the ESO controller authenticates to GCP using its Kubernetes service account identity.
+This pattern pairs with Kyverno policy `block-plain-secrets` in `gitops/policies/kyverno/block-plain-secrets.yaml`, which allows only ESO-managed secrets. Workload Identity removes JSON key files, so the ESO controller authenticates to GCP with its Kubernetes service account identity.
 
 ## Prerequisites
 
@@ -183,14 +183,14 @@ kubectl -n external-secrets get sa external-secrets -o yaml | grep iam.gke.io
 
 ## Common problems
 
-| Symptom                                  | Cause                                                                | Fix                                                                                          |
-| ---------------------------------------- | -------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
-| `ClusterSecretStore` not Ready           | WI binding missing or wrong KSA name                                 | Re-run IAM binding; verify `kubectl get sa -n external-secrets`                              |
-| `AccessDenied` on Secret Manager         | GSA lacks `secretAccessor`                                           | Add `roles/secretmanager.secretAccessor` to GSA                                              |
-| `secret not found`                       | Wrong secret name in `remoteRef.key` or secret not created in step 4 | `gcloud secrets list --project=boutique-gke`; re-run step 4 or `gcloud secrets versions add` |
-| ExternalSecret stuck `SecretSyncedError` | Namespace not allowed / store ref wrong                              | Confirm `kind: ClusterSecretStore` and store name                                            |
-| Controller CrashLoop                     | CRDs not installed                                                   | Reinstall with `--set installCRDs=true`                                                      |
-| Wrong cluster in store spec              | Typo in `clusterLocation` / `clusterName`                            | Match `terraform output cluster_name cluster_location`                                       |
+| Symptom                                  | Cause                                                                    | Fix                                                                                          |
+| ---------------------------------------- | ------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| `ClusterSecretStore` not Ready           | Workload Identity binding is missing or the Kubernetes SA name is wrong. | Re-run the IAM binding and verify with `kubectl get sa -n external-secrets`.                 |
+| `AccessDenied` on Secret Manager         | The GCP service account lacks Secret Manager access.                     | Grant `roles/secretmanager.secretAccessor` on the ESO service account.                       |
+| `secret not found`                       | Wrong secret name in `remoteRef.key` or secret not created in step 4     | `gcloud secrets list --project=boutique-gke`; re-run step 4 or `gcloud secrets versions add` |
+| ExternalSecret stuck `SecretSyncedError` | Namespace not allowed / store ref wrong                                  | Confirm `kind: ClusterSecretStore` and store name                                            |
+| Controller CrashLoop                     | CRDs not installed                                                       | Reinstall with `--set installCRDs=true`                                                      |
+| Wrong cluster in store spec              | Typo in `clusterLocation` / `clusterName`                                | Match `terraform output cluster_name cluster_location`                                       |
 
 ## Recovery
 

@@ -1,6 +1,6 @@
 # Weekly error-budget review
 
-Fill this checklist in the weekly platform sync (or async). Policy: [../error-budget-policy.md](../error-budget-policy.md).
+Fill this checklist during the weekly platform sync or asynchronously afterward. Threshold bands and responses are defined in [../error-budget-policy.md](../error-budget-policy.md).
 
 **Week of (UTC):** YYYY-MM-DD
 **Reviewer(s):**

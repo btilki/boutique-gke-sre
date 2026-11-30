@@ -18,7 +18,7 @@ Kyverno is the policy enforcement layer between GitOps and running pods. It impl
 | `require-netpol-labels.yaml` | Namespace tier label for NetworkPolicy compliance |
 | `block-plain-secrets.yaml`   | Block plain `Secret` resources (ESO-only)         |
 
-NetworkPolicies in `gitops/policies/network-policies/` (`default-deny.yaml`, `boutique-allow.yaml`, `boutique-frontend-ingress.yaml`) restrict pod-to-pod traffic and allow storefront ingress. Together with ESO (topic 10) and Binary Authorization (topic 08), this gate ensures only hardened workloads deploy.
+NetworkPolicies in `gitops/policies/network-policies/` (`default-deny.yaml`, `boutique-allow.yaml`, `boutique-frontend-ingress.yaml`) restrict pod-to-pod traffic and allow storefront ingress. Together with ESO from topic 10 and Binary Authorization from topic 08, this gate ensures only hardened workloads can deploy.
 
 ## Prerequisites
 
@@ -168,14 +168,14 @@ kubectl apply --dry-run=server -f examples/kyverno-policy-test/bad-latest-pod.ya
 
 ## Common problems
 
-| Symptom                                   | Cause                                           | Fix                                                                                           |
-| ----------------------------------------- | ----------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| Policies not enforcing                    | Wrong webhook configuration / Kyverno not Ready | `kubectl -n kyverno logs deploy/kyverno-admission-controller`                                 |
-| `kyverno test` fails — policy not found   | Wrong test filename or path                     | Use `tests/kyverno/kyverno-test.yaml` (default for Kyverno CLI 1.6+)                          |
-| Valid pod denied                          | Missing probes, resources, or namespace label   | Compare manifest against each ClusterPolicy                                                   |
-| Argo CD sync conflict                     | Helm-installed Kyverno + GitOps overlap         | Choose one install path; prefer GitOps for policies only                                      |
-| NetworkPolicy blocks traffic unexpectedly | Missing allow rules or frontend label           | Apply all three NetPol files; frontend pods need `app: frontend`                              |
-| `block-plain-secrets` blocks ESO secrets  | Policy match too broad                          | ESO creates Secrets via controller — ensure policy exempts ESO SA or uses correct match rules |
+| Symptom                                   | Cause                                                       | Fix                                                                                           |
+| ----------------------------------------- | ----------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Policies not enforcing                    | Webhook configuration is wrong or Kyverno is not Ready yet. | Inspect logs with `kubectl -n kyverno logs deploy/kyverno-admission-controller`.              |
+| `kyverno test` fails — policy not found   | The test file name or path is incorrect.                    | Use `tests/kyverno/kyverno-test.yaml` (default for Kyverno CLI 1.6+).                         |
+| Valid pod denied                          | Missing probes, resources, or namespace label               | Compare manifest against each ClusterPolicy                                                   |
+| Argo CD sync conflict                     | Helm-installed Kyverno + GitOps overlap                     | Choose one install path; prefer GitOps for policies only                                      |
+| NetworkPolicy blocks traffic unexpectedly | Missing allow rules or frontend label                       | Apply all three NetPol files; frontend pods need `app: frontend`                              |
+| `block-plain-secrets` blocks ESO secrets  | Policy match too broad                                      | ESO creates Secrets via controller — ensure policy exempts ESO SA or uses correct match rules |
 
 ## Recovery
 

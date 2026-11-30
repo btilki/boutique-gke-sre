@@ -1,6 +1,6 @@
 # Runbooks
 
-One runbook per Cloud Monitoring alert policy where possible. Alert notifications must include the runbook URL.
+This directory aims for one runbook per Cloud Monitoring alert policy. Every alert notification should include the matching runbook URL so on-call can jump straight to response steps.
 
 Registry: [`observability/monitoring/runbooks.yaml`](../../observability/monitoring/runbooks.yaml). Day-2 overview: [operations](../operations.md).
 
@@ -24,7 +24,7 @@ Registry: [`observability/monitoring/runbooks.yaml`](../../observability/monitor
 
 ## Design intent only (not claimed on closed path)
 
-Latency burn YAML and scripts live under `observability/` and `scripts/`. These runbooks support that design — they are **not** part of Topics 01–16 proof.
+Latency burn YAML and helper scripts live under `observability/` and `scripts/`. The runbooks below document that design intent; they are **not** part of the Topics 01–16 closed-path proof.
 
 | Runbook                                              | Alert policy          |
 | ---------------------------------------------------- | --------------------- |

@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Respond when multi-window burn-rate alerts fire on the frontend request latency SLI (HTTPS LB `total_latencies`).
+Use this runbook when multi-window burn-rate alerts fire on the frontend request latency SLI (HTTPS load balancer `total_latencies`), and the storefront feels slow without a full availability drop.
 
 ## Initial triage
 

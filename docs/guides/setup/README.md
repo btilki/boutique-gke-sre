@@ -5,10 +5,7 @@ Authority: This directory is the **single source of truth** for bootstrap. If RE
 
 [Architecture](../../architecture.md) · [Getting started](../getting-started.md) · [Implementation plan](../implementation-plan.md)
 
-> **Reference status:** Closed reference. Topics **01–16** and teardown completed.
-> There is no live GKE cluster or public DNS from that run.
-> Follow topics **01 → 16** in order unless you abort early (still use [teardown](../../runbooks/teardown.md)).
-> Do not assume a cluster already exists because the repo is complete in Git.
+> **Reference status:** This is a closed reference. Topics **01–16** and teardown are complete, and there is no live GKE cluster or public DNS from that run. Follow topics **01 → 16** in order unless you stop early—in that case, still follow [teardown](../../runbooks/teardown.md). Do not assume a cluster already exists just because the repository is complete in Git.
 
 **Target DNS names** (offline until rebuild — see [architecture.md](../../architecture.md)):
 
@@ -40,11 +37,11 @@ Authority: This directory is the **single source of truth** for bootstrap. If RE
 
 Status values: Not started · In progress · Complete
 
-Each guide follows the same SETUP format: Goal, Why, Prerequisites, Commands, Expected output, Validation, Common problems, Recovery, Best practices, Security notes, Next step.
+Each guide uses the same SETUP structure: Goal, Why, Prerequisites, Commands, Expected output, Validation, Common problems, Recovery, Best practices, Security notes, and Next step.
 
 **Phase 4 gate:** Topics 09–11 (Argo CD, ESO, Kyverno) must complete before deploying Boutique (topic 12).
 
-Live execution through topic 16 is complete; teardown destroyed the stack.
+A full live execution through topic 16 was completed before teardown removed the stack.
 
 ### Dependency graph
 
@@ -78,6 +75,6 @@ There are **no** setup topics beyond **16**.
 
 ## Collaboration
 
-You run each guide step by step. Confirm completion before moving to the next topic.
+Work through each guide step by step, and confirm completion before you move on to the next topic.
 
 After topic 16, see [teardown](../../runbooks/teardown.md).

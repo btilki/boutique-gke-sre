@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Step-by-step flow when a PagerDuty page fires for boutique-gke-sre.
+Provide a step-by-step flow when a PagerDuty page fires for boutique-gke-sre, from acknowledge through resolve and follow-up.
 
 ## When to use
 
@@ -16,7 +16,7 @@ Step-by-step flow when a PagerDuty page fires for boutique-gke-sre.
 
 ## Architecture
 
-Alert → acknowledge → triage → mitigate → communicate → resolve → follow-up.
+Each page should follow a simple chain: alert, acknowledge, triage, mitigate, communicate if needed, resolve, and document follow-up.
 
 ## Step-by-step implementation
 
@@ -50,8 +50,8 @@ Alert → acknowledge → triage → mitigate → communicate → resolve → fo
 
 ## Best practices
 
-- One incident commander for SEV1
-- Capture `kubectl get events` early
+- For SEV1, designate one incident commander so decisions stay coherent under pressure
+- Capture `kubectl get events` early before pods are replaced and evidence disappears
 
 ## Production considerations
 

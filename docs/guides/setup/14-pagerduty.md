@@ -14,7 +14,7 @@ This topic completes the alerting path started in topic 13:
 SLI → SLO → burn-rate alert policy → notification channel → PagerDuty → on-call engineer → runbook
 ```
 
-Without a tested integration, the first real outage may be the first time you discover a misconfigured integration key.
+Without a tested integration, the first real outage may be when you discover a misconfigured integration key.
 
 ## Prerequisites
 
@@ -196,16 +196,16 @@ Full procedure: [test-alerts.md](../../sre/oncall/test-alerts.md)
 
 ## Common problems
 
-| Symptom                  | Cause                             | Fix                                                  |
-| ------------------------ | --------------------------------- | ---------------------------------------------------- |
-| No incident in PagerDuty | Wrong integration key             | Re-create channel; verify key matches PD integration |
-| No incident in PagerDuty | **Events API v1** selected        | Remove v1; use **Events API V2** only                |
-| Test connection fails    | Typo in service key               | Copy key again from PD → Integrations                |
-| Script permission denied | File not executable               | `bash scripts/attach-pagerduty-channel.sh`           |
-| Incident delayed > 5 min | Long aggregation alignment period | Reduce alignment period on test policy only          |
-| Duplicate pages          | Multiple channels on same policy  | Deduplicate notification channels                    |
-| Pages wrong person       | Escalation policy misconfigured   | PD → Escalation policies → verify schedule           |
-| 403 creating channel     | Insufficient IAM                  | Grant `roles/monitoring.notificationChannelEditor`   |
+| Symptom                  | Cause                                                     | Fix                                                                         |
+| ------------------------ | --------------------------------------------------------- | --------------------------------------------------------------------------- |
+| No incident in PagerDuty | The integration key in the notification channel is wrong. | Re-create the channel and verify the key matches the PagerDuty integration. |
+| No incident in PagerDuty | **Events API v1** was selected instead of V2.             | Remove v1 and use **Events API V2** only.                                   |
+| Test connection fails    | Typo in service key                                       | Copy key again from PD → Integrations                                       |
+| Script permission denied | File not executable                                       | `bash scripts/attach-pagerduty-channel.sh`                                  |
+| Incident delayed > 5 min | Long aggregation alignment period                         | Reduce alignment period on test policy only                                 |
+| Duplicate pages          | Multiple channels on same policy                          | Deduplicate notification channels                                           |
+| Pages wrong person       | Escalation policy misconfigured                           | PD → Escalation policies → verify schedule                                  |
+| 403 creating channel     | Insufficient IAM                                          | Grant `roles/monitoring.notificationChannelEditor`                          |
 
 ## Recovery
 

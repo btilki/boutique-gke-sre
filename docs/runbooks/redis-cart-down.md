@@ -7,7 +7,7 @@
 
 ## Purpose
 
-Restore cart and checkout when Redis or `cartservice` is unavailable.
+Restore cart and checkout when Redis or `cartservice` is unavailable, before availability or checkout SLOs burn further downstream.
 
 ## Initial triage
 

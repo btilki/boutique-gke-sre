@@ -7,7 +7,7 @@
 
 ## Objective
 
-Validate cart/checkout degradation when `redis-cart` is unavailable, exercise the `redis-cart-down` runbook path, and confirm service recovery after restore.
+Validate cart and checkout degradation when `redis-cart` is unavailable, walk through the `redis-cart-down` runbook path, and confirm service recovery after restore (including any Binary Authorization constraints encountered).
 
 ## Baseline (pre-inject)
 

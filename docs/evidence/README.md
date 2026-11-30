@@ -1,8 +1,8 @@
 # Reference evidence — boutique-gke-sre
 
-Screenshots from the production reference while it was live. The GKE cluster and other billable GCP resources were destroyed afterward (Phase 8). There is no live demo today. These images are the proof that the path ran once.
+This folder holds screenshots taken while the production reference was live. After Phase 8 teardown, the GKE cluster and other billable GCP resources were destroyed, so there is no live demo today. These images are the retained proof that the closed path ran once end to end.
 
-Files sit under [`assets/diagrams/`](../../assets/diagrams/). The README [Proof](../../README.md#proof) section shows a short crop of the same set.
+Files live under [`assets/diagrams/`](../../assets/diagrams/). The repository README [Proof](../../README.md#proof) section shows a shorter crop of the same set.
 
 ### What each capture omits
 
@@ -25,7 +25,7 @@ Full gap list: [Not shown yet](#not-shown-yet).
 
 ![Online Boutique storefront over HTTPS](../../assets/diagrams/boutique-storefront-https.png)
 
-`https://boutique.biroltilki.art` over Google-managed TLS (when the reference was live).
+Storefront served at `https://boutique.biroltilki.art` over Google-managed TLS while the reference was live.
 
 File: [`boutique-storefront-https.png`](../../assets/diagrams/boutique-storefront-https.png)
 
@@ -33,7 +33,7 @@ File: [`boutique-storefront-https.png`](../../assets/diagrams/boutique-storefron
 
 ![Argo CD applications healthy and synced](../../assets/diagrams/argocd-applications-healthy-synced.png)
 
-`argocd.boutique.biroltilki.art` — Boutique and platform apps Synced and Healthy at capture. Manual sync was the reference rule.
+Argo CD at `argocd.boutique.biroltilki.art`, with Boutique and platform applications Synced and Healthy at capture. Manual sync was the enforced reference rule.
 
 File: [`argocd-applications-healthy-synced.png`](../../assets/diagrams/argocd-applications-healthy-synced.png)
 
@@ -41,7 +41,7 @@ File: [`argocd-applications-healthy-synced.png`](../../assets/diagrams/argocd-ap
 
 ![GitHub Actions build-scan-sign success](../../assets/diagrams/github-actions-build-scan-sign-success.png)
 
-Green `build-scan-sign` run: Trivy → push to Artifact Registry → cosign.
+Successful `build-scan-sign` workflow: Trivy scan, push to Artifact Registry, then cosign sign.
 
 File: [`github-actions-build-scan-sign-success.png`](../../assets/diagrams/github-actions-build-scan-sign-success.png)
 
@@ -49,7 +49,7 @@ File: [`github-actions-build-scan-sign-success.png`](../../assets/diagrams/githu
 
 ![GitHub Actions Trivy scan failure](../../assets/diagrams/github-actions-trivy-scan-failure.png)
 
-Trivy stopped the pipeline on critical/high findings before the upstream-mirror ignore baseline was in place.
+Trivy failed the pipeline on critical or high findings before the upstream-mirror ignore baseline existed.
 
 File: [`github-actions-trivy-scan-failure.png`](../../assets/diagrams/github-actions-trivy-scan-failure.png)
 
@@ -57,7 +57,7 @@ File: [`github-actions-trivy-scan-failure.png`](../../assets/diagrams/github-act
 
 ![Browse and checkout SLO dashboard](../../assets/diagrams/slo-browse-checkout.png)
 
-Availability SLOs for browse and checkout in Cloud Monitoring from when the stack was live.
+Browse and checkout availability SLOs as they appeared in Cloud Monitoring while the stack was live.
 
 File: [`slo-browse-checkout.png`](../../assets/diagrams/slo-browse-checkout.png)
 
@@ -65,7 +65,7 @@ File: [`slo-browse-checkout.png`](../../assets/diagrams/slo-browse-checkout.png)
 
 ![Burn alert policy with runbook URL](../../assets/diagrams/alert-policy-runbook-link.png)
 
-Alert policy documentation label with a runbook URL in this repository (without opening PagerDuty).
+Alert policy documentation field pointing at a runbook URL in this repository, without opening PagerDuty.
 
 File: [`alert-policy-runbook-link.png`](../../assets/diagrams/alert-policy-runbook-link.png)
 
@@ -109,7 +109,7 @@ File: [`cloud-armor-ingress.png`](../../assets/diagrams/cloud-armor-ingress.png)
 
 ![Cloud Trace checkout span tree](../../assets/diagrams/cloud-trace-checkout.png)
 
-Grafana with boutique-namespace metrics, plus one checkout trace in Cloud Trace. Enough to show the observability path — not a full burn investigation.
+Grafana showing boutique-namespace metrics, plus one checkout trace in Cloud Trace. Together they illustrate the observability path, not a full burn-rate investigation.
 
 Files: [`grafana-boutique-dashboard.png`](../../assets/diagrams/grafana-boutique-dashboard.png) · [`cloud-trace-checkout.png`](../../assets/diagrams/cloud-trace-checkout.png)
 
@@ -125,7 +125,7 @@ File: [`runbook-lint-success.png`](../../assets/diagrams/runbook-lint-success.pn
 
 ## Not shown yet
 
-These items are documented, but there is no screenshot here yet. Capture them on a rebuild if you still need screenshot proof:
+The following items are documented in Git, but this folder does not yet include a screenshot for each one. Capture them during a rebuild if you still need visual proof:
 
 | Gap                                                | Why it matters                             |
 | -------------------------------------------------- | ------------------------------------------ |

@@ -10,7 +10,7 @@ At this topic, keep Binary Authorization in **dry run**. Switch the cluster rule
 
 ## Why this step is required
 
-Production deploys require immutable, scanned, and signed artifacts. Artifact Registry is the single source of truth for container images. Binary Authorization is the admission-control gate at GKE deploy time. Together with Trivy (CI), cosign (CI), and Kyverno digest policies (topic 11), this closes the supply-chain loop once Enforce is on after smoke.
+Production deploys require immutable, scanned, and signed artifacts. Artifact Registry is the single source of truth for container images, and Binary Authorization is the admission-control gate at GKE deploy time. Together with Trivy in CI, cosign in CI, and Kyverno digest policies in topic 11, this closes the supply-chain loop once you turn Enforce on after smoke validation.
 
 ## Prerequisites
 
@@ -275,15 +275,15 @@ Expected:
 
 ## Common problems
 
-| Symptom                                                              | Cause                                    | Fix                                                                               |
-| -------------------------------------------------------------------- | ---------------------------------------- | --------------------------------------------------------------------------------- |
-| `denied: Permission "artifactregistry.repositories.uploadArtifacts"` | CI SA missing writer                     | Re-apply `module.artifact_registry` or Part C IAM binding                         |
-| `ImagePullBackOff` on cluster                                        | Nodes cannot pull from AR                | Re-apply `module.artifact_registry` or grant `artifactregistry.reader` to node SA |
-| Pod denied by Binary Authorization                                   | Unsigned image or enforce without attest | Sign with cosign in CI; or use dry-run until pipeline signs                       |
-| `attestor not found`                                                 | Name mismatch in policy vs attestor      | Align names in Console and Terraform                                              |
-| cosign verify fails                                                  | Wrong key or tag used instead of digest  | Always reference `@sha256:...` digest in GitOps                                   |
-| `zsh: no matches found: -target=module.binary_authorization[0]`      | Unquoted `[0]` glob in zsh               | Quote target: `-target='module.binary_authorization[0]'`                          |
-| Binary Authorization module not created                              | Empty `cosign_public_key_pem` in tfvars  | Add public key PEM from `cosign.pub` to `terraform.tfvars`                        |
+| Symptom                                                              | Cause                                                             | Fix                                                                                    |
+| -------------------------------------------------------------------- | ----------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `denied: Permission "artifactregistry.repositories.uploadArtifacts"` | The CI service account lacks Artifact Registry writer permission. | Re-apply `module.artifact_registry` or add the IAM binding from Part C.                |
+| `ImagePullBackOff` on cluster                                        | Nodes cannot pull images from Artifact Registry.                  | Re-apply `module.artifact_registry` or grant `artifactregistry.reader` to the node SA. |
+| Pod denied by Binary Authorization                                   | Unsigned image or enforce without attest                          | Sign with cosign in CI; or use dry-run until pipeline signs                            |
+| `attestor not found`                                                 | Name mismatch in policy vs attestor                               | Align names in Console and Terraform                                                   |
+| cosign verify fails                                                  | Wrong key or tag used instead of digest                           | Always reference `@sha256:...` digest in GitOps                                        |
+| `zsh: no matches found: -target=module.binary_authorization[0]`      | Unquoted `[0]` glob in zsh                                        | Quote target: `-target='module.binary_authorization[0]'`                               |
+| Binary Authorization module not created                              | Empty `cosign_public_key_pem` in tfvars                           | Add public key PEM from `cosign.pub` to `terraform.tfvars`                             |
 
 ## Recovery
 

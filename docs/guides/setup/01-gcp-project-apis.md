@@ -8,7 +8,7 @@ GCP project `boutique-gke` exists with billing linked, default region/zone confi
 
 ## Why this step is required
 
-Every subsequent Terraform resource and console operation depends on an existing project with billing and enabled service APIs. Applying Terraform against disabled APIs produces opaque `SERVICE_DISABLED` errors. This project is the GCP tenancy boundary for all resources: VPC, GKE, DNS, IAM, WIF, and monitoring.
+Every later Terraform resource and console operation depends on a project that already has billing linked and the required service APIs enabled. If you apply Terraform while APIs are still disabled, you will see opaque `SERVICE_DISABLED` errors. Project `boutique-gke` is the GCP tenancy boundary for everything in this reference: VPC, GKE, DNS, IAM, WIF, and monitoring.
 
 ## Prerequisites
 
@@ -102,12 +102,12 @@ Expected: `boutique-gke` and `ACTIVE`.
 
 ## Common problems
 
-| Symptom                     | Cause                        | Fix                                                |
-| --------------------------- | ---------------------------- | -------------------------------------------------- |
-| `PERMISSION_DENIED`         | Wrong account or missing IAM | Use owner/editor account; check `gcloud auth list` |
-| `Billing account not found` | Invalid billing ID           | `gcloud billing accounts list`                     |
-| API enable hangs            | Org policy blocking APIs     | Request exception or use permitted project         |
-| Project ID taken            | Global uniqueness            | Choose alternate ID; update `terraform.tfvars`     |
+| Symptom                     | Cause                                                        | Fix                                                                                              |
+| --------------------------- | ------------------------------------------------------------ | ------------------------------------------------------------------------------------------------ |
+| `PERMISSION_DENIED`         | You are signed in with the wrong account or lack IAM access. | Sign in with an owner or editor account and confirm the active identity with `gcloud auth list`. |
+| `Billing account not found` | The billing account ID is invalid or not visible to you.     | List billing accounts with `gcloud billing accounts list` and use a valid ID.                    |
+| API enable hangs            | An organization policy is blocking API enablement.           | Request a policy exception or use a project where those APIs are permitted.                      |
+| Project ID taken            | GCP project IDs must be globally unique.                     | Choose another ID and update `terraform.tfvars` if you change the project.                       |
 
 ## Recovery
 
@@ -122,7 +122,7 @@ Expected: `boutique-gke` and `ACTIVE`.
 
 ## Security notes
 
-- Grant least privilege; avoid using owner SA keys locally
+- Grant least privilege, and avoid using owner service account keys on your workstation.
 - Prefer `gcloud auth application-default login` over downloaded JSON keys
 - Enable OS Login for human SSH if needed later
 

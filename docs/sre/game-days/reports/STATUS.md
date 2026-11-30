@@ -1,6 +1,6 @@
 # Game day execution status
 
-Honest status of boutique-gke-sre failure exercises. Do **not** mark a scenario executed without a dated report under this directory.
+This table is the honest status of boutique-gke-sre failure exercises. Do **not** mark a scenario executed unless a dated report exists under this directory.
 
 | #   | Scenario            | Guide                              | Status                                        | Report                                           | Notes                                                                                                                                       |
 | --- | ------------------- | ---------------------------------- | --------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |

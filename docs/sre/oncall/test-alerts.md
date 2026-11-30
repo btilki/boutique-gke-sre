@@ -2,11 +2,11 @@
 
 ## Purpose
 
-Verify PagerDuty and Cloud Monitoring notification routing before relying on production on-call.
+Verify that PagerDuty and Cloud Monitoring notification routing work end to end before you rely on production on-call.
 
 ## When to use
 
-- After PagerDuty setup ([setup/14-pagerduty.md](../../guides/setup/14-pagerduty.md))
+- After PagerDuty setup ([guides/setup/14-pagerduty.md](../../guides/setup/14-pagerduty.md))
 - Start of a new on-call rotation (optional)
 - Game day 04 — alert routing (deferred until rebuild; see [STATUS](../game-days/reports/STATUS.md))
 
@@ -18,7 +18,7 @@ Verify PagerDuty and Cloud Monitoring notification routing before relying on pro
 
 ## Architecture
 
-A synthetic alert or uptime check exercises the same channel path as production burn-rate alerts.
+A synthetic alert or uptime check should exercise the same notification channel path that production burn-rate alerts use.
 
 ## Step-by-step implementation
 
@@ -52,8 +52,8 @@ A synthetic alert or uptime check exercises the same channel path as production 
 
 ## Best practices
 
-- Name policies `TEST-*` clearly
-- Record the test date in the on-call handoff log
+- Name test policies `TEST-*` so they are never confused with production burn alerts
+- Record the test date in the on-call handoff log so the next shift knows routing was recently validated
 
 ## Production considerations
 

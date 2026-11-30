@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-Short records of the main design choices for this reference. Read an ADR when you need the “why” behind a hard rule.
+These documents record the main design choices behind this reference. When you need the reasoning for a hard rule rather than only the rule itself, open the matching ADR.
 
 | ADR                              | Title                          |
 | -------------------------------- | ------------------------------ |

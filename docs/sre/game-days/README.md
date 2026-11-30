@@ -1,12 +1,12 @@
 # Game days
 
-Scheduled failure exercises for boutique-gke-sre SRE practice.
+Game days are scheduled failure exercises for boutique-gke-sre SRE practice on a rebuilt cluster.
 
 > **Closed reference (offline):** The cluster and public DNS are torn down. Guides and scripts remain for a rebuild. Only scenario **03** was executed on the lived path — see [reports/STATUS.md](reports/STATUS.md). Scenarios 01, 02, and 04 stay **Deferred** until a live rebuild.
 
 ## Purpose
 
-Validate alerting, runbooks, on-call response, and the error-budget process under controlled faults.
+Validate alerting, runbooks, on-call response, and the error-budget process under controlled faults, with honest reporting when criteria are only partially met.
 
 ## Scenarios
 
@@ -36,7 +36,7 @@ Ideal full run (record gaps when any item fails):
 - Runbook steps restore service
 - Blameless notes captured for a postmortem if gaps are found
 
-**Partial executes are valid.** Mark **Executed** in STATUS when a dated report exists; document incomplete criteria (for example GD03: PagerDuty and alert path not verified). Do not invent PagerDuty acks.
+**Partial executes are valid.** Mark **Executed** in STATUS when a dated report exists, and document any incomplete criteria (for example GD03: PagerDuty and alert path not verified). Do not invent PagerDuty acknowledgments.
 
 ## After each execution
 
@@ -55,5 +55,5 @@ Full matrix: [reports/STATUS.md](reports/STATUS.md)
 ## Further reading
 
 - [docs/runbooks/](../../runbooks/README.md)
-- [setup/14-pagerduty.md](../../guides/setup/14-pagerduty.md)
+- [guides/setup/14-pagerduty.md](../../guides/setup/14-pagerduty.md)
 - [operations.md](../../operations.md)

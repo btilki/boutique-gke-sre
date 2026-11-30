@@ -1,8 +1,8 @@
 # Error-budget freeze log
 
-Append-only record of cautious/freeze/SEV2 decisions. Policy: [../error-budget-policy.md](../error-budget-policy.md).
+This append-only log records cautious, freeze, and SEV2 decisions driven by error-budget bands. Policy details are in [../error-budget-policy.md](../error-budget-policy.md).
 
-Do **not** delete rows. When a freeze ends, add an **Exit** row referencing the same freeze ID.
+Do **not** delete rows. When a freeze ends, add an **Exit** row that references the same freeze ID so entry and exit stay paired.
 
 ## Active / historical entries
 

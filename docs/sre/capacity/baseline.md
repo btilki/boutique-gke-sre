@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Document the intended capacity model for Online Boutique on one private-node regional GKE cluster: workload HA, HPA / PDB defaults, node pool autoscaling, and **when to scale** vs when to freeze (error budget).
+Document the intended capacity model for Online Boutique on one private-node regional GKE cluster, including workload HA, HPA and PDB defaults, node-pool autoscaling, and guidance on **when to scale** versus when to hold changes during an error-budget freeze.
 
 ## When to use
 
@@ -35,7 +35,7 @@ Source: [gitops/apps/boutique/README.md](../../../gitops/apps/boutique/README.md
 | `redis-cart`            | **1** (single-instance) | —              | `minAvailable: 1` |
 | Other Boutique services | 1                       | —              | —                 |
 
-**Do not** set `redis-cart` replicas &gt; 1 without Redis HA — ClusterIP would split cart state.
+**Do not** set `redis-cart` replicas to more than one without Redis HA, because a ClusterIP service would split cart state across unrelated instances.
 
 ## Node pool defaults (Terraform)
 

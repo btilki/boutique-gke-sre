@@ -5,7 +5,7 @@
 
 ## Purpose
 
-Respond when multi-window burn-rate alerts fire on the checkout path latency SLI (`boutique/checkout_latency` distribution, or Trace/OTel fallback).
+Use this runbook when multi-window burn-rate alerts fire on the checkout path latency SLI (`boutique/checkout_latency` distribution, or Trace/OTel fallback), and checkout completes but exceeds the latency budget.
 
 ## Initial triage
 

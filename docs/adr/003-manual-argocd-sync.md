@@ -6,11 +6,11 @@ Accepted
 
 ## Context
 
-Even on a single cluster, promotion should follow production-reference discipline: operators apply a change on purpose after review, not because a controller raced ahead of the merge.
+Even on a single cluster, promotion should follow production-reference discipline. Operators should apply a change deliberately after review, not because a controller applied it ahead of the merge.
 
 ## Decision
 
-Argo CD Applications use **manual sync**. Operators sync deliberately after a PR merges.
+Configure Argo CD Applications for **manual sync**. Operators run sync only after an intended PR has merged.
 
 ## Consequences
 

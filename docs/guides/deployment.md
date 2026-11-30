@@ -1,6 +1,6 @@
 # Deployment
 
-How images reach the cluster in this repo: CI updates Git digests; Argo CD syncs the cluster. GitHub Actions does **not** call `kubectl` or `argocd sync`.
+This page explains how images reach the cluster in this repository: CI updates digests in Git, and Argo CD syncs the cluster. GitHub Actions does **not** call `kubectl` or `argocd sync`.
 
 Supply-chain gates sit before a digest lands in Git (Trivy + cosign). Binary Authorization and Kyverno sit at admit time. Reliability after deploy is covered in [operations](../operations.md).
 
@@ -24,7 +24,7 @@ The Makefile does **not** deploy workloads. Use [`make lint` / `make docs-check`
 3. Sync the `boutique` Application in Argo CD by hand.
 4. Confirm pods and HTTPS; watch SLOs and burn alerts.
 
-Hard rules: digest-only images; **CI never deploys**; do not retag `:latest`.
+Hard rules: use digest-only images, keep **CI from deploying**, and do not retag `:latest`.
 
 ## Rollback
 

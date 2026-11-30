@@ -1,27 +1,27 @@
 # Security
 
-**Controls for this closed GKE SRE reference** — what you can verify in Git versus design intent. Security is the delivery vehicle; the product of the reference is reliability after deploy ([architecture](architecture.md) · [operations](operations.md)).
+This page describes the **controls for the closed GKE SRE reference** — what you can verify in Git versus what remains design intent. Security is the delivery vehicle; the product of the reference is reliability after deploy ([architecture](architecture.md) · [operations](operations.md)).
 
 How to read this page:
 
 - **In the repo** — you can open a file and verify it.
-- **Design intent** — aimed for this; may need a rebuild setting.
+- **Design intent** — the reference aimed for this outcome; a rebuild may still need a setting turned on.
 
 Related: [ADR-002](adr/002-wif-over-sa-keys.md) (WIF), [003](adr/003-manual-argocd-sync.md) (manual sync). See [What is intentionally not claimed](#what-is-intentionally-not-claimed).
 
 ## Threat posture
 
-**Design intent:** A cost-capped **closed SRE reference** using production-oriented GitOps and security patterns in one GCP project. Not a multi-tenant SaaS. Not a regulated production estate. The cluster was deleted after Topics 01–16. Today the repo is proof and reusable config — not a live target.
+**Design intent:** A cost-capped **closed SRE reference** that uses production-oriented GitOps and security patterns inside one GCP project. It is not a multi-tenant SaaS platform and not a regulated production estate. The cluster was deleted after Topics 01–16, so today the repository is proof and reusable configuration — not a live target.
 
 **In the repo:** Supply-chain workflows need a rebuilt WIF pool and Artifact Registry (Topics 07–08). There is no live federation after teardown.
 
-**Design intent:** People with GCP owner rights are still trusted. The focus is **who may deploy**, **how images get into Git**, and **that burn alerts page a human** — not a full zero-trust insider model.
+**Design intent:** People with GCP owner rights are still trusted. The focus is **who may deploy**, **how images get into Git**, and **that burn alerts page a human** — not a full zero-trust model against every insider.
 
 ## What the closed reference proved (Topics 01–16)
 
 - Terraform foundation: VPC, private-node GKE (public API), Cloud DNS, ingress TLS, WIF, Artifact Registry, Binary Authorization
 - Argo CD (manual sync), ESO + Secret Manager, Kyverno Enforce baseline, NetworkPolicy manifests
-- Digest-only Boutique Helm; storefront and Argo CD over HTTPS when live
+- Digest-only Boutique Helm; storefront and Argo CD over HTTPS when the stack was live
 - Browse and checkout **availability** SLOs; burn-rate alerts with runbook URLs; PagerDuty test path
 - Storefront Cloud Armor (console); Game day 03 executed (PagerDuty acknowledge / alert path not verified); ordered teardown
 
@@ -38,8 +38,8 @@ Related: [ADR-002](adr/002-wif-over-sa-keys.md) (WIF), [003](adr/003-manual-argo
 
 ### Design intent
 
-- Operators still run Terraform and hold cluster admin for bootstrap. That is on purpose and outside the CI role.
-- Cosign private key in GitHub secrets is a **reference limit** (long-lived material). Prefer a stronger key store on a hardened rebuild.
+- Operators still run Terraform and hold cluster admin for bootstrap. That split is intentional and sits outside the CI role.
+- Keeping the cosign private key in GitHub secrets is a **reference limit** (long-lived material). Prefer a stronger key store on a hardened rebuild.
 
 ## Supply chain
 
@@ -73,7 +73,7 @@ Workflows: `.github/workflows/build-scan-sign.yml`, `manifest-digest-pr.yml`. Po
 
 ### Design intent
 
-- The GKE module does **not** pin Dataplane V2 or Calico. Kyverno requires the namespace label; that does **not** prove the CNI drops packets.
+- The GKE module does **not** pin Dataplane V2 or Calico. Kyverno can require the namespace label, but that alone does **not** prove the CNI drops packets.
 
 ## Secrets
 
@@ -104,9 +104,9 @@ Workflows: `.github/workflows/build-scan-sign.yml`, `manifest-digest-pr.yml`. Po
 ## What is intentionally not claimed
 
 - “This is production-ready.” It is a **production reference** on one cluster.
-- “Reliability stops at deploy.” Lived story is SLOs → burn → PagerDuty → runbooks.
+- “Reliability stops at deploy.” The lived story is SLOs → burn → PagerDuty → runbooks.
 - “CI syncs the cluster.” CI opens digest PRs only.
-- “Binary Authorization and Kyverno closed every gap.” See `redis-cart` and NetworkPolicy CNI pin.
+- “Binary Authorization and Kyverno closed every gap.” See `redis-cart` and the NetworkPolicy CNI pin.
 - “The API is private because the nodes are private.” Nodes are private; the control plane endpoint is public.
 - Latency SLOs, extra game days (01/02/04), or GKE Backup IaC as part of the closed path — **not claimed**.
 

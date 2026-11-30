@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Exercise checkout/cart degradation when Redis cart is unavailable.
+Exercise checkout and cart degradation when the Redis cart backend is unavailable, including restore steps that respect Binary Authorization on the closed path.
 
 ## When to use
 
@@ -16,7 +16,7 @@ Scheduled game day; alert `redis-cart-down` and runbook [redis-cart-down.md](../
 
 ## Architecture
 
-Cart service depends on the `redis-cart` Deployment. Scaling to zero simulates a datastore outage; the checkout path should fail or degrade measurably.
+The cart service depends on the `redis-cart` Deployment. Scaling that deployment to zero simulates a datastore outage, so the checkout path should fail or degrade in a way you can measure.
 
 ## Step-by-step implementation
 
@@ -54,8 +54,8 @@ kubectl get deploy redis-cart -n boutique
 
 ## Best practices
 
-- Time-box the exercise; explicit restore in the run log
-- Secondary validates the checkout path
+- Time-box the exercise and record an explicit restore step in the run log so cart state is not left broken
+- Have a secondary engineer validate the checkout path independently before you close the exercise
 
 ## Production considerations
 

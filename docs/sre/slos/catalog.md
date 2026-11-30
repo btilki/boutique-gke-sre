@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Define SLOs from SLIs, targets, and alert linkages for Online Boutique on `boutique.biroltilki.art`.
+Define SLIs, SLO targets, and alert linkages for Online Boutique on `boutique.biroltilki.art`, so the team can measure user-facing reliability and tie burns to runbooks.
 
 ## When to use
 
@@ -17,11 +17,11 @@ Define SLOs from SLIs, targets, and alert linkages for Online Boutique on `bouti
 
 ## Architecture
 
-SLOs live in **Cloud Monitoring**, built from LB, custom, or log-based metrics. Burn-rate alerts route to PagerDuty with runbook URLs. **Grafana** dashboards support triage; **Cloud Trace** supports checkout latency debugging.
+SLOs are implemented in **Cloud Monitoring** from load-balancer, custom, or log-based metrics. When burn-rate policies fire, notifications go to PagerDuty with runbook URLs attached. **Grafana** supports triage dashboards, and **Cloud Trace** helps debug checkout latency when latency SLIs are in scope.
 
 ## Service objectives
 
-Availability SLOs below were on the closed reference path (topic 13). Latency SLOs are **not** claimed on the closed path — design intent only.
+The availability SLOs below were implemented on the closed reference path (topic 13). Latency SLOs are **not** claimed on the closed path; they remain design intent only.
 
 ### Browse (frontend)
 
@@ -97,7 +97,7 @@ Multi-window burn rates per [burn-rate-alerting.md](burn-rate-alerting.md):
 
 ## Step-by-step implementation
 
-- Availability SLOs + burn alerts: [setup/13-observability-slos.md](../../guides/setup/13-observability-slos.md)
+- Availability SLOs + burn alerts: [guides/setup/13-observability-slos.md](../../guides/setup/13-observability-slos.md)
 - Latency SLOs: design intent only under `observability/monitoring/slos/` (not claimed on the closed path)
 
 ## Validation
@@ -125,12 +125,12 @@ SLO dashboards show data after traffic; burn alerts are tested via [test-alerts.
 
 ## Best practices
 
-- Start with browse + checkout; add service SLOs later if needed
-- Review SLO compliance monthly
+- Start with browse and checkout user journeys, then add per-service SLOs only when you have a clear consumer need
+- Review SLO compliance monthly so drift in targets or SLI sources is caught early
 
 ## Production considerations
 
-- High-cardinality labels inflate cost — avoid per-pod SLO labels
+- High-cardinality labels inflate monitoring cost, so avoid per-pod SLO labels unless you have a strong operational reason
 
 ## Security considerations
 
@@ -139,5 +139,5 @@ SLO dashboards show data after traffic; burn alerts are tested via [test-alerts.
 ## Further reading
 
 - [burn-rate-alerting.md](burn-rate-alerting.md)
-- [setup/13-observability-slos.md](../../guides/setup/13-observability-slos.md)
+- [guides/setup/13-observability-slos.md](../../guides/setup/13-observability-slos.md)
 - [Google SRE SLO chapter](https://sre.google/sre-book/service-level-objectives/)

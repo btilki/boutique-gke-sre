@@ -1,6 +1,6 @@
 # Implementation plan (slim)
 
-Optional background: **how the build was sequenced**. This is not a rebuild guide.
+Optional background on **how the build was sequenced**. This page is not a rebuild guide.
 
 | Need                  | Go here                                                                                          |
 | --------------------- | ------------------------------------------------------------------------------------------------ |
@@ -14,7 +14,7 @@ Optional background: **how the build was sequenced**. This is not a rebuild guid
 Ship a **closed SRE reference** for Online Boutique on one private-node GKE cluster where:
 
 - Reliability **after deployment** is proven: availability SLOs → burn alerts → PagerDuty → runbooks.
-- **Git** holds desired state; Argo CD reconciles; operators sync by hand ([ADR-003](../adr/003-manual-argocd-sync.md)).
+- **Git** holds desired state, Argo CD reconciles it, and operators sync by hand ([ADR-003](../adr/003-manual-argocd-sync.md)).
 - GitHub Actions mirrors, scans, and signs images, then opens **digest PRs** — it does not sync the cluster ([ADR-002](../adr/002-wif-over-sa-keys.md)).
 - After proof, **teardown** stops GCP cost ([teardown](../runbooks/teardown.md)).
 
@@ -32,7 +32,7 @@ Proof screenshots: [README — Proof](../../README.md#proof).
 
 ## Phase map → setup topics
 
-Build order used for the reference. Use setup topics for CLI steps — not this page.
+This is the build order used for the reference. Use the setup topics for CLI steps — not this page.
 
 | Phase | What it delivered                                | Setup topics                                                                 | Key ADRs                                |
 | ----: | ------------------------------------------------ | ---------------------------------------------------------------------------- | --------------------------------------- |

@@ -10,9 +10,9 @@
 
 ## Purpose
 
-An external probe cannot reach a public HTTPS edge — storefront outage (SEV1 candidate) and/or GitOps UI / API health failure (SEV2–SEV3 depending on blast radius).
+An external probe cannot reach a public HTTPS edge. That may mean storefront outage (SEV1 candidate), GitOps UI or API health failure (SEV2–SEV3 depending on blast radius), or both.
 
-Check which condition fired in the alert (host / check display name) before assuming total storefront loss.
+Read the alert body first (host or check display name) so you do not assume total storefront loss when only one target failed.
 
 ## Initial triage
 

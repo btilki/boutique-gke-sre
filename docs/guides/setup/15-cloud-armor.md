@@ -6,7 +6,7 @@ Create a Cloud Armor security policy with an OWASP CRS baseline, attach it to th
 
 ## Why this step is required
 
-The storefront Ingress is public internet-facing. Cloud Armor adds WAF and DDoS protection at the Google Cloud load balancer — before malicious requests reach GKE nodes or application pods. OWASP CRS provides a maintained rule set for common web attacks (SQLi, XSS, path traversal).
+The storefront Ingress faces the public internet. Cloud Armor adds WAF and DDoS protection at the Google Cloud load balancer before malicious requests reach GKE nodes or application pods. OWASP CRS supplies a maintained rule set for common web attacks such as SQLi, XSS, and path traversal.
 
 This is edge hardening on the reference checklist: HTTPS (topic 06), policy enforcement (topics 11–12), and now WAF (topic 15).
 
@@ -225,14 +225,14 @@ curl -s -o /dev/null -w "sqli %{http_code}\n" \
 
 ## Common problems
 
-| Symptom                         | Cause                             | Fix                                                                                                             |
-| ------------------------------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| All requests 403                | Default deny or overly broad rule | Add default allow rule at max priority (2147483647)                                                             |
-| Policy not enforcing            | Wrong backend service             | Re-identify LB backend from Ingress status                                                                      |
-| Legitimate traffic blocked      | CRS false positive                | Tune rule sensitivity; add preview mode first                                                                   |
-| No logs                         | Logging not enabled               | `gcloud compute security-policies update boutique-owasp-crs --project=boutique-gke --log-level=NORMAL --global` |
-| `backend-services update` fails | Regional vs global mismatch       | Add `--global` for external HTTP(S) LB                                                                          |
-| Storefront 502 after attach     | Backend health check failing      | Check pod health; unrelated to Armor if probes fail                                                             |
+| Symptom                         | Cause                                                | Fix                                                                                                             |
+| ------------------------------- | ---------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| All requests 403                | Default action is deny or a rule is too broad.       | Add a default allow rule at maximum priority (2147483647).                                                      |
+| Policy not enforcing            | The policy is attached to the wrong backend service. | Re-identify the load balancer backend from Ingress status.                                                      |
+| Legitimate traffic blocked      | CRS false positive                                   | Tune rule sensitivity; add preview mode first                                                                   |
+| No logs                         | Logging not enabled                                  | `gcloud compute security-policies update boutique-owasp-crs --project=boutique-gke --log-level=NORMAL --global` |
+| `backend-services update` fails | Regional vs global mismatch                          | Add `--global` for external HTTP(S) LB                                                                          |
+| Storefront 502 after attach     | Backend health check failing                         | Check pod health; unrelated to Armor if probes fail                                                             |
 
 ## Recovery
 

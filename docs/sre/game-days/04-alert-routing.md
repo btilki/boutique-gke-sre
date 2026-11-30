@@ -2,11 +2,11 @@
 
 ## Purpose
 
-End-to-end verification that Cloud Monitoring alerts reach PagerDuty with the correct severity and runbook links.
+Provide end-to-end verification that Cloud Monitoring alerts reach PagerDuty with the correct severity context and runbook links.
 
 ## When to use
 
-After [setup/14-pagerduty.md](../../guides/setup/14-pagerduty.md) on a rebuild. **Deferred** on the closed path — see [STATUS](reports/STATUS.md).
+After [guides/setup/14-pagerduty.md](../../guides/setup/14-pagerduty.md) on a rebuild. **Deferred** on the closed path — see [STATUS](reports/STATUS.md).
 
 ## Prerequisites
 
@@ -20,7 +20,7 @@ After [setup/14-pagerduty.md](../../guides/setup/14-pagerduty.md) on a rebuild. 
 Cloud Monitoring alert → notification channel → PagerDuty service → on-call engineer
 ```
 
-Each policy documentation includes a runbook URL under `docs/runbooks/`.
+Each production policy should document a runbook URL that points under `docs/runbooks/`.
 
 ## Step-by-step implementation
 
@@ -50,8 +50,8 @@ Each policy documentation includes a runbook URL under `docs/runbooks/`.
 
 ## Best practices
 
-- Quarterly re-test of routing
-- Include the secondary escalation path
+- Re-test alert routing quarterly because PagerDuty schedules and GCP channels drift over time
+- Include the secondary escalation path in the exercise so coverage is not primary-only
 
 ## Production considerations
 

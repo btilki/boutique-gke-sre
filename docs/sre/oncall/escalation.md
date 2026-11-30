@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Define when and how to escalate beyond the primary on-call engineer.
+Define when and how to escalate beyond the primary on-call engineer so SEV1–SEV2 incidents get the right people without delay.
 
 ## When to use
 
@@ -51,8 +51,8 @@ Define when and how to escalate beyond the primary on-call engineer.
 
 ## Best practices
 
-- Handoff includes: impact, actions taken, current hypothesis
-- Use [comms.md](../incident-response/comms.md) templates
+- On escalation, hand off impact, actions already taken, and the current hypothesis so the next responder can continue without rework
+- Use [comms.md](../incident-response/comms.md) templates when stakeholders need a written status
 
 ## Production considerations
 

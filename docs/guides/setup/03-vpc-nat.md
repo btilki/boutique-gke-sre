@@ -6,7 +6,7 @@ Private network foundation is provisioned via Terraform: VPC `boutique-vpc`, GKE
 
 ## Why this step is required
 
-Private GKE nodes need a VPC with Private Google Access and NAT for outbound internet (image pulls, external APIs). Pod and service CIDRs must be allocated before the GKE cluster module (Phase 2).
+Private GKE nodes need a VPC with Private Google Access and Cloud NAT for outbound internet traffic such as image pulls and external APIs. You must allocate pod and service CIDRs before you apply the GKE cluster module in Phase 2.
 
 Network layout:
 
@@ -28,7 +28,7 @@ Cloud Router (boutique-router) + boutique-nat → internet egress for private no
 
 ## Commands
 
-**Phase 1 scope:** `main.tf` may list Phase 2 modules (`gke`, `ingress_edge`, `dns`) for later topics. This step applies **only** networking. Always run `terraform plan` first; if the plan includes GKE or DNS, use the targeted apply below.
+**Phase 1 scope:** `main.tf` may already list Phase 2 modules (`gke`, `ingress_edge`, `dns`) for later topics, but this step applies **only** networking. Always run `terraform plan` first, and if the plan includes GKE or DNS resources, use the targeted apply below.
 
 ### 1. Configure variables
 
@@ -83,7 +83,7 @@ terraform output
 
 ## Expected output
 
-Apply completes with ~15–20 resources created. Outputs include:
+Apply should finish with roughly 15–20 resources created. Outputs include:
 
 ```
 network_name = "boutique-vpc"
@@ -118,8 +118,8 @@ make install-hooks
 
 | Symptom                                    | Cause                                                        | Fix                                                                 |
 | ------------------------------------------ | ------------------------------------------------------------ | ------------------------------------------------------------------- |
-| CIDR overlap                               | Conflicts with existing VPC                                  | Change CIDRs in `variables.tf` / module defaults                    |
-| API not enabled                            | Skipped topic 01                                             | Enable compute API; re-apply                                        |
+| CIDR overlap                               | The chosen ranges conflict with an existing VPC.             | Change CIDRs in `variables.tf` or the module defaults.              |
+| API not enabled                            | Topic 01 was skipped.                                        | Enable the Compute API and re-apply.                                |
 | `cloudarmor.googleapis.com` 403            | Invalid API name (Cloud Armor uses `compute.googleapis.com`) | Use current repo; create a fresh plan — do not reuse stale `tfplan` |
 | `SERVICE_DISABLED` after API enable        | GCP API propagation lag                                      | Re-run plan/apply; repo waits 60s via `time_sleep.wait_for_apis`    |
 | Apply failed mid-run                       | Stale saved plan                                             | Delete `tfplan` and run `terraform plan` again before apply         |

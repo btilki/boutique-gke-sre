@@ -1,6 +1,6 @@
 # Postmortems
 
-Blameless postmortem reports for incidents and game-day follow-ups.
+Blameless postmortem reports for production incidents and game-day follow-ups when exercises surface real gaps.
 
 ## Template
 

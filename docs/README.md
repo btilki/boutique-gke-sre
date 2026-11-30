@@ -1,8 +1,8 @@
 # Documentation — boutique-gke-sre
 
-Closed reference — see [`security.md`](security.md) for controls and non-claims. These docs describe what was built and how to rebuild it.
+This folder describes what the closed reference built and how to rebuild it. For controls and non-claims, start with [`security.md`](security.md).
 
-If this file disagrees with [`guides/setup/`](guides/setup/README.md) on bootstrap steps, the setup guide wins.
+If this index disagrees with [`guides/setup/`](guides/setup/README.md) on bootstrap steps, the setup guide wins.
 
 ## Where to start
 

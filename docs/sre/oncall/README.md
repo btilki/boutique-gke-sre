@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Orient engineers holding the boutique-gke-sre production on-call rotation.
+Orient engineers who hold the boutique-gke-sre production on-call rotation, including tooling, shift rituals, and where to find runbooks.
 
 ## When to use
 
@@ -18,7 +18,7 @@ Orient engineers holding the boutique-gke-sre production on-call rotation.
 
 ## Architecture
 
-On-call responds to Cloud Monitoring → PagerDuty pages. Runbooks in `docs/runbooks/` are linked from alert policies. Severity taxonomy: [incident-response/severity.md](../incident-response/severity.md).
+On-call responds to pages that originate in Cloud Monitoring and land in PagerDuty. Alert policies should link to runbooks under `docs/runbooks/`, and severity classification follows [incident-response/severity.md](../incident-response/severity.md).
 
 ## Shift checklist
 
@@ -64,8 +64,8 @@ curl -I https://boutique.biroltilki.art
 
 ## Best practices
 
-- Update the incident timeline in PagerDuty
-- Blameless postmortem for SEV1–SEV2
+- Keep the incident timeline current in PagerDuty as you learn new facts
+- Open a blameless postmortem for SEV1–SEV2 so gaps in runbooks or alerting are captured
 
 ## Production considerations
 

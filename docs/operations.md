@@ -1,8 +1,8 @@
 # Operations
 
-Day-2 guide for the **boutique-gke-sre** reference. This page explains **how to operate** reliability when a cluster exists. Alert procedures live in [`docs/runbooks/`](runbooks/README.md).
+Day-2 guide for the **boutique-gke-sre** reference. This page explains **how to operate** reliability when a cluster exists. Step-by-step alert procedures live in [`docs/runbooks/`](runbooks/README.md).
 
-**Current state:** The closed reference was **torn down** (no live GKE). The steps below describe the intended lifecycle. Rebuild: [getting-started](guides/getting-started.md) · [setup 01–16](guides/setup/README.md). Phase map: [implementation plan](guides/implementation-plan.md).
+**Current state:** The closed reference was **torn down**, so there is no live GKE today. The steps below describe the intended lifecycle once you rebuild. Start with [getting-started](guides/getting-started.md) · [setup 01–16](guides/setup/README.md). Phase map: [implementation plan](guides/implementation-plan.md).
 
 Related: [architecture](architecture.md) · [security](security.md) · [deployment](guides/deployment.md).
 
@@ -17,9 +17,9 @@ Related: [architecture](architecture.md) · [security](security.md) · [deployme
 | Reliability  | Availability SLOs → multi-window burn alerts → PagerDuty → runbook                  |
 | Error budget | Thresholds and freeze rules in [error-budget-policy.md](sre/error-budget-policy.md) |
 
-**Daily rhythm:** Merge a digest PR → Sync Argo by hand → confirm storefront health → watch SLO burn and PagerDuty → open the linked runbook if you are paged.
+**Daily rhythm:** Merge a digest PR, sync Argo by hand, confirm storefront health, watch SLO burn and PagerDuty, and open the linked runbook if you are paged.
 
-Hard rule: a page without a runbook URL is incomplete ops — fix the alert documentation, not only the symptom.
+A page without a runbook URL is incomplete operations work — fix the alert documentation, not only the symptom.
 
 ## SRE signal path
 
@@ -35,7 +35,7 @@ Lived on Topics [13](guides/setup/13-observability-slos.md)–[14](guides/setup/
 
 SLO catalog: [sre/slos/catalog.md](sre/slos/catalog.md). Burn design: [sre/slos/burn-rate-alerting.md](sre/slos/burn-rate-alerting.md).
 
-**Not on the closed path:** latency burn policies and related YAML exist under `observability/` as design intent only — they are not claimed as operated. Do not treat them as rebuild gates.
+**Not on the closed path:** latency burn policies and related YAML exist under `observability/` as design intent only. They are not claimed as operated and should not be treated as rebuild gates.
 
 ## Deploy and promote
 
@@ -46,7 +46,7 @@ Short path — detail in [deployment](guides/deployment.md).
 3. **Apply:** Manual Sync of the `boutique` Application in Argo CD.
 4. **Smoke:** Topic [16](guides/setup/16-smoke-validation.md).
 
-**Do not** rely on `kubectl set image` or Argo History Rollback alone for lasting fixes — Git will win on the next sync.
+**Do not** rely on `kubectl set image` or Argo History Rollback alone for lasting fixes. On the next sync, Git wins and those hotfixes disappear.
 
 ## Rollback
 
@@ -101,7 +101,7 @@ Status table: [sre/game-days/reports/STATUS.md](sre/game-days/reports/STATUS.md)
 | Cluster rebuild notes      | [cluster-rebuild.md](runbooks/cluster-rebuild.md) |
 | Tear down again            | [teardown.md](runbooks/teardown.md)               |
 
-Terraform may include optional `enable_monitoring_iac` / `enable_backup_iac` flags (default **false**). Those modules are **not** part of the closed-path proof; lived uptime and paging used Topics 13–14 scripts/console.
+Terraform may include optional `enable_monitoring_iac` / `enable_backup_iac` flags (default **false**). Those modules are **not** part of the closed-path proof. Lived uptime and paging used the Topics 13–14 scripts and console path.
 
 This reference does **not** claim formal multi-region RTO/RPO numbers.
 

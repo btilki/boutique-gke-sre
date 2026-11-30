@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Standardize SEV classification, response expectations, and escalation for boutique-gke-sre on-call.
+Standardize SEV classification, response-time expectations, and escalation paths for boutique-gke-sre on-call so every incident is handled with consistent urgency.
 
 ## When to use
 
@@ -17,7 +17,7 @@ Standardize SEV classification, response expectations, and escalation for boutiq
 
 ## Architecture
 
-Severity drives response time, communication breadth, and whether a postmortem is required. Cloud Monitoring alerts should document severity in the policy name or labels.
+Severity determines how quickly the team responds, how widely stakeholders are informed, and whether a postmortem is mandatory. Cloud Monitoring alert policies should expose severity in the policy name or in user labels for triage.
 
 ```
 Alert / user report → classify SEV → response playbook → comms → resolve → postmortem (SEV1–2)
@@ -64,8 +64,8 @@ Remaining error budget at **0%** → treat as **SEV2** minimum per [error-budget
 
 ## Best practices
 
-- Blameless postmortems for SEV1–2 within 5 business days
-- Align alert policy names with runbooks
+- Complete blameless postmortems for SEV1–2 within five business days while context is still fresh
+- Keep alert policy names aligned with runbook filenames so on-call can jump from page to procedure without guessing
 
 ## Production considerations
 

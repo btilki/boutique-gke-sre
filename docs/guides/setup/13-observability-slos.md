@@ -14,7 +14,7 @@ Running workloads without observability is operating blind. SRE practice require
 - **SLOs** (Cloud Monitoring) aligned with [SLO catalog](../../sre/slos/catalog.md)
 - **Burn alerts** routed to PagerDuty (notification channel added in topic 14)
 
-Without SLOs and burn alerts, incidents are discovered by users before the team — unacceptable for this reference architecture.
+Without SLOs and burn alerts, users often discover incidents before the team does, which is unacceptable for this reference architecture.
 
 ## Prerequisites
 
@@ -261,16 +261,16 @@ make runbook-lint
 
 ## Common problems
 
-| Symptom                         | Cause                                    | Fix                                                                  |
-| ------------------------------- | ---------------------------------------- | -------------------------------------------------------------------- |
-| No traces in Cloud Trace        | WI not configured on collector SA        | Verify annotation and IAM roles on `otel-collector` SA               |
-| Pod logs say `Tracing disabled` | Boutique not synced after tracing change | `argocd app sync boutique`                                           |
-| gRPC timeouts in traces (~10s)  | Rollout in progress                      | Wait for rollout; re-test after all pods Ready                       |
-| SLO shows "no data"             | Insufficient metric traffic              | Generate requests; verify LB/log-based metrics                       |
-| Grafana login fails             | GSM secret or ESO not synced             | See `observability/grafana/README.md`; check `externalsecret` status |
-| Grafana datasource error        | WI missing on Grafana SA                 | Check `datasources.yaml`; verify `monitoring.viewer` on Grafana GSA  |
-| Burn alert never fires          | Threshold too high                       | Lower 1 h window multiplier for test                                 |
-| High cardinality costs          | Per-pod labels on SLI                    | Aggregate at service level per catalog guidance                      |
+| Symptom                         | Cause                                                                 | Fix                                                                          |
+| ------------------------------- | --------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| No traces in Cloud Trace        | Workload Identity is not configured on the collector service account. | Verify the annotation and IAM roles on the `otel-collector` service account. |
+| Pod logs say `Tracing disabled` | Boutique was not synced after the tracing change.                     | Run `argocd app sync boutique`.                                              |
+| gRPC timeouts in traces (~10s)  | Rollout in progress                                                   | Wait for rollout; re-test after all pods Ready                               |
+| SLO shows "no data"             | Insufficient metric traffic                                           | Generate requests; verify LB/log-based metrics                               |
+| Grafana login fails             | GSM secret or ESO not synced                                          | See `observability/grafana/README.md`; check `externalsecret` status         |
+| Grafana datasource error        | WI missing on Grafana SA                                              | Check `datasources.yaml`; verify `monitoring.viewer` on Grafana GSA          |
+| Burn alert never fires          | Threshold too high                                                    | Lower 1 h window multiplier for test                                         |
+| High cardinality costs          | Per-pod labels on SLI                                                 | Aggregate at service level per catalog guidance                              |
 
 ## Recovery
 

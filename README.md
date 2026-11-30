@@ -11,7 +11,7 @@
 
 This repository is an **SRE** reference for running [Online Boutique](https://github.com/GoogleCloudPlatform/microservices-demo) on GKE in GCP. Worker nodes stay private, while the Kubernetes API remains publicly reachable so operators can manage the cluster without a bastion for day-to-day work.
 
-The reference focuses on reliability **after deployment**: availability SLOs, error budgets, multi-window burn-rate alerts, PagerDuty pages that include runbook links, honest game-day notes, and an ordered teardown path. GitOps and supply-chain controls (Trivy, cosign, digest PRs, Kyverno, Binary Authorization) still matter — they are how software reaches the cluster safely — but they support the SRE story rather than replace it.
+The reference focuses on reliability **after deployment**: availability SLOs, error budgets, multi-window burn-rate alerts, PagerDuty pages that include runbook links, honest game-day notes, and an ordered teardown path. Shipping the app onto a cluster is rarely the hard part — knowing when browse or checkout is burning error budget, routing that signal to a person with a runbook, and proving the supply chain never left `:latest` tags or unsigned images on the path is. GitOps and supply-chain controls (Trivy, cosign, digest PRs, Kyverno, Binary Authorization) still matter — they are how software reaches the cluster safely — but they support the SRE story rather than replace it. A successful Terraform apply alone does not prove that story.
 
 The hard rule is simple: reliability signals must reach a human with a **runbook** before the error budget is gone. A cluster that merely exists is not success.
 
@@ -21,9 +21,30 @@ Author: [Birol Tilki](https://www.linkedin.com/in/birol-tilki-48731326/) — des
 
 **Hostnames (offline until rebuild):** `boutique.biroltilki.art` · `argocd.boutique.biroltilki.art`
 
-## Problem
+## Where to start
 
-Shipping Online Boutique onto a cluster is rarely the hard part. The harder problem is knowing when browse or checkout is burning error budget, routing that signal to a person who has a runbook, and proving that the supply chain never left `:latest` tags or unsigned images on the path. A successful Terraform apply alone does not prove that story.
+| I want to…                      | Read                                                                                                                                     |
+| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Skim the project in ~10 minutes | This README → [architecture](docs/architecture.md) → [SRE at a glance](#sre-at-a-glance) → [ADR-003](docs/adr/003-manual-argocd-sync.md) |
+| Design / reliability review     | [operations](docs/operations.md) · [security](docs/security.md) · [evidence](docs/evidence/README.md)                                    |
+| Rebuild end to end              | [getting-started](docs/guides/getting-started.md) · [setup 01–16](docs/guides/setup/README.md) · [teardown](docs/runbooks/teardown.md)   |
+
+Pillars and guides: [architecture](docs/architecture.md) · [security](docs/security.md) · [operations](docs/operations.md) · [getting-started](docs/guides/getting-started.md) · [deployment](docs/guides/deployment.md) · [setup/](docs/guides/setup/README.md) · [runbooks/](docs/runbooks/README.md) · [adr/](docs/adr/README.md).
+
+## Repo map
+
+![Boutique GKE SRE — Repository Map and Navigation](assets/boutique-gke-sre-repository-map.png)
+
+```text
+boutique-gke-sre/
+├── terraform/       # GCP IaC
+├── gitops/          # Argo CD apps, Kyverno, NetworkPolicy, Boutique Helm
+├── observability/   # OTel, Grafana, SLO / alert YAML
+├── docs/            # Pillars, guides, setup 01–16, runbooks, SRE artifacts
+├── scripts/         # Bootstrap checks, game days, teardown helpers
+├── tests/           # Policy and manifest validation
+└── .github/         # CI workflows (WIF on supply-chain)
+```
 
 ## SRE at a glance
 
@@ -94,28 +115,6 @@ More: Kyverno, Binary Authorization, PagerDuty test incident, Grafana, Cloud Tra
 
 Do **not** call this production-ready. The honest limits live in [security](docs/security.md).
 
-## Where to start
-
-| I want to…                      | Read                                                                                                                                     |
-| ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
-| Skim the project in ~10 minutes | This README → [architecture](docs/architecture.md) → [SRE at a glance](#sre-at-a-glance) → [ADR-003](docs/adr/003-manual-argocd-sync.md) |
-| Design / reliability review     | [operations](docs/operations.md) · [security](docs/security.md) · [evidence](docs/evidence/README.md)                                    |
-| Rebuild end to end              | [getting-started](docs/guides/getting-started.md) · [setup 01–16](docs/guides/setup/README.md) · [teardown](docs/runbooks/teardown.md)   |
-
-### Documentation map
-
-| Doc                                                       | Job                          |
-| --------------------------------------------------------- | ---------------------------- |
-| [architecture](docs/architecture.md)                      | System map                   |
-| [security](docs/security.md)                              | Controls + non-claims        |
-| [operations](docs/operations.md)                          | Day-2 SRE ops                |
-| [getting-started](docs/guides/getting-started.md)         | Rebuild overview             |
-| [deployment](docs/guides/deployment.md)                   | Digest promote + manual sync |
-| [implementation-plan](docs/guides/implementation-plan.md) | Slim phase map (01–16)       |
-| [setup/](docs/guides/setup/README.md)                     | Rebuild ledger               |
-| [runbooks/](docs/runbooks/README.md)                      | Alert procedures             |
-| [adr/](docs/adr/README.md)                                | Decisions                    |
-
 ## Tech stack
 
 | Area                | Tools used in this repo                                                               |
@@ -124,21 +123,6 @@ Do **not** call this production-ready. The honest limits live in [security](docs
 | Delivery / GitOps   | Argo CD (manual sync) · Helm · GitHub Actions + WIF · Artifact Registry               |
 | Policy / edge       | Kyverno · ESO · Secret Manager · NetworkPolicy · Binary Authorization · Cloud Armor   |
 | Observability / SRE | OTel · Cloud Trace · Managed Prometheus · Grafana · Cloud Monitoring SLOs · PagerDuty |
-
-## Repo map
-
-![Boutique GKE SRE — Repository Map and Navigation](assets/boutique-gke-sre-repository-map.png)
-
-```text
-boutique-gke-sre/
-├── terraform/       # GCP IaC
-├── gitops/          # Argo CD apps, Kyverno, NetworkPolicy, Boutique Helm
-├── observability/   # OTel, Grafana, SLO / alert YAML
-├── docs/            # Pillars, guides, setup 01–16, runbooks, SRE artifacts
-├── scripts/         # Bootstrap checks, game days, teardown helpers
-├── tests/           # Policy and manifest validation
-└── .github/         # CI workflows (WIF on supply-chain)
-```
 
 ## Quick clone
 
